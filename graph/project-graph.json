@@ -3,7 +3,7 @@
  "product": "Modbit",
  "edition": "V3.3 EPR v1.1",
  "authority_date": "2026-09-05",
- "generated_on": "2026-11-27",
+ "generated_on": "2026-11-29",
  "generator": "tools/build_graph.py",
  "status_vocabulary": [
   "NOT_STARTED",
@@ -36864,7 +36864,7 @@
    ],
    "task_card": "docs/62_PRODUCT_EXTENSION_REQUIREMENTS_TASKS_AND_QUALIFICATIONS.md#px-066",
    "audit_at_adoption": "DOCUMENTED-ONLY; no product caller present",
-   "status": "E2E_PROVEN",
+   "status": "COMPLETE",
    "evidence": [
     "artifact:evidence/m10/PX-066/TASK_CARD.md",
     "commit:e6221766",
@@ -36873,7 +36873,10 @@
     "artifact:evidence/m10/PX-066/tests-2026-11-25.log",
     "test:services/modbit-core/tests/worktrees_px.rs::qual_px_066_an_external_sigkill_while_the_apply_is_writing_recovers_whole",
     "test:services/modbit-core/tests/worktrees_px.rs::qual_px_066_a_replayed_apply_with_the_same_command_id_applies_once",
-    "artifact:evidence/m10/PX-066/mutation-check-sigkill.txt"
+    "artifact:evidence/m10/PX-066/mutation-check-sigkill.txt",
+    "run:gha-46283566160",
+    "commit:c7834e7f",
+    "artifact:evidence/m10/PX-066/ci-run-46283566160.json"
    ],
    "notes": [
     {
@@ -36883,7 +36886,7 @@
      "note": "Audit 2026-11-07 at d4c5458a, code read, not run, evidence/m10/graph-audit-2026-11-07: IMPLEMENTED-PARTIAL. Real path: services/modbit-core/src/apply_back.rs, crates/git/src/apply.rs, apps/cli/src/worktree_verbs.rs; proof tests/worktrees_px.rs px_066_*, apps/cli/tests/px_066_apply_back.rs. First missing link: UNDO_AND_APPLY is never exercised with a prior apply in force. Same-command-id replay is never sent; ack is never Replayed; PX-061 open."
     }
    ],
-   "status_changed_on": "2026-11-25T16:37:43Z"
+   "status_changed_on": "2026-11-29T18:07:44Z"
   },
   {
    "id": "PX-067",

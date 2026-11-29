@@ -74,3 +74,13 @@ A resend of `ApplyWorktree` is not answered from a command-id record. It is plan
 
 - The desktop modal and its packaged E2E are PX-068, not this row.
 - No release gate is attested.
+
+## CI and merge
+
+- PR 256, CI run 46283566160 on head d9081fca: conclusion success, every job green (`ci-run-46283566160.json`). Attempt 1 failed only in the cloud job's sandbox-substrate step, where the runner could not reach busybox.net (curl exit 28 after 136 s). Attempt 2 reran that job and the summary, and both passed.
+- The same head also fixes a desktop test race outside this row: `apps/desktop/e2e/apps-panel-state.spec.ts` waits for the Review that `TaskReadyForReview` opens before it dismisses it. The packaged Linux job of run 45897950200 failed on the one-shot check.
+- Merged to main as c7834e7f (squash), 2026-11-29.
+
+## Status
+
+E2E_PROVEN → COMPLETE through `tools/graph.py`, with evidence run:gha-46283566160, commit:c7834e7f and `ci-run-46283566160.json`. No release gate is attested.

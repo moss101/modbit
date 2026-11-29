@@ -2,12 +2,12 @@
   "product": "Modbit",
   "edition": "V3.3 EPR v1.1",
   "authority_date": "2026-09-05",
-  "generated_on": "2026-11-27",
+  "generated_on": "2026-11-29",
   "hash_algorithm": "sha256",
   "scope_rule": "docs/*.md, root *.md except MANIFEST.md, docs/decisions/*.md, graph JSON/Markdown, tools/*.py, evidence payloads; manifests exclude themselves and transient caches",
   "counts": {
     "docs": 97,
-    "root_and_tooling": 2537,
+    "root_and_tooling": 2538,
     "docs_bytes": 2409927
   },
   "sections": [
@@ -2535,8 +2535,13 @@
     },
     {
       "path": "evidence/m10/PX-066/TASK_CARD.md",
-      "bytes": 8345,
-      "sha256": "06e302b7ad6255e625fd334c8686e273c34ba8b2907cd9e38e4ed6c2d08c5825"
+      "bytes": 9154,
+      "sha256": "4643d9f98409218211b037a8a818d849fa67e03806b69cecaffbe20516b6d6c5"
+    },
+    {
+      "path": "evidence/m10/PX-066/ci-run-46283566160.json",
+      "bytes": 65329,
+      "sha256": "e58999d986253b94cf5a518d70a2634268161b7176963893e864ebf0a229bff8"
     },
     {
       "path": "evidence/m10/PX-066/clippy-2026-11-25.log",
@@ -13551,12 +13556,12 @@
     {
       "path": "graph/PROJECT_GRAPH.md",
       "bytes": 47982,
-      "sha256": "c2fe374fcc052417c455689ed0bf80abf9d1406fc5fc9a3486e6028c8a65f197"
+      "sha256": "6ecdada1edd10b18b0e1a47d88a45a58c2cbfbfaab96132f747effa5a8ed0f8f"
     },
     {
       "path": "graph/project-graph.json",
-      "bytes": 2649463,
-      "sha256": "01834379458f47715f1ee459ca374e8d03585ee0affb4354aa6e194cc207220b"
+      "bytes": 2649571,
+      "sha256": "fec2dbf4bfbaf0fd3ae0d33b0b7ee3dff1a94362feefef521186898514821c20"
     },
     {
       "path": "tools/build_graph.py",
