@@ -538,7 +538,10 @@ pub async fn scripted_model_metered(reply_fn: Reply, meter: Option<Meter>) -> (S
                     // `raw_args` is sent verbatim, as a provider may encode
                     // it (Gemini writes `>` as `\u003e`); else `args` is
                     // serialized.
-                    let arguments = c["raw_args"].as_str().map(str::to_owned).unwrap_or_else(|| c["args"].to_string());
+                    let arguments = c["raw_args"]
+                        .as_str()
+                        .map(str::to_owned)
+                        .unwrap_or_else(|| c["args"].to_string());
                     let mut call = serde_json::json!({"index":i,"id":format!("call_{results}_{i}"),"type":"function","function":{"name":c["name"],"arguments":arguments}});
                     // A call may carry what a provider attaches to it
                     // (`extra_content`, where Gemini puts its signature).
