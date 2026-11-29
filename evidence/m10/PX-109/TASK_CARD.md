@@ -20,3 +20,8 @@
 - The QUAL clause "the model fetches an earlier tool result through the transcript pointer" is not yet shown live. It waits on the next dispatch with the fixed count.
 - The summarizer default (off unless policy names a model) is the owner's decision.
 - Graph unchanged: REAL_TESTING.
+
+## Rerun with the fixed count (2026-11-29, live-core run 46304044194 on ad26184e)
+
+- Both legs passed again (compaction 16/16 for 1.78 USD, fallback 5/5 for 1.51 USD).
+- `model_fetches_through_the_pointer` is now a real 0, and the final answer lacks the code word. The leg's goal said "call no other tool", which forbade `artifact.range`. The goal now names `artifact.range` as the one other tool, for an earlier read the context no longer holds. The next dispatch measures the clause.

@@ -3130,7 +3130,7 @@ async fn compaction_run(
     }
     let mut fx = Fx::with_env(env, &repo_files, &extra).await;
     let goal = format!(
-        "First call plan.update once (outcome: read the files, expected_files: an empty list). Then read the chain of files that starts at {}: call fs.read on it with max_bytes 60000; its first line, NEXT-FILE:, names the next file to read the same way. Follow the chain one file at a time until a file says it is the last, and call no other tool. Do not skip any. When you have read them all, finish with task.complete whose summary states the code word that follows NEEDLE-CODEWORD: in one of them and one sentence on what the last file contains.",
+        "First call plan.update once (outcome: read the files, expected_files: an empty list). Then read the chain of files that starts at {}: call fs.read on it with max_bytes 60000; its first line, NEXT-FILE:, names the next file to read the same way. Follow the chain one file at a time until a file says it is the last. The only other tool you may call is artifact.range, to fetch the exact text of an earlier read that your context no longer holds (your context summary names its ref). Do not skip any. When you have read them all, finish with task.complete whose summary states the code word that follows NEEDLE-CODEWORD: in one of them and one sentence on what the last file contains.",
         files[0].0
     );
     let task = fx.task(&goal).await;

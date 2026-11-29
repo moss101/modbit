@@ -43,3 +43,15 @@ This is not a product fault. The Core asked, as the policy says it must, and wai
 - One QUAL clause the record does not show is that the isolated task runs shell commands and tests itself. The leg counted only the approvals it gave, and an allowlisted test command needs none. A new check, `the_model_ran_a_command_in_the_worktree`, counts successful `shell.exec`/`test.run` calls of the task through their proposals (`succeeded_calls_of`). The scripted twin passes it, so the matching works. The next dispatch measures it live.
 - Clippy (`clippy-2026-11-29.log`) and rustfmt pass.
 - Graph unchanged until that run: REAL_TESTING.
+
+## Live leg with the command check (2026-11-29, live-core run 46304044194 on ad26184e)
+
+- `px118/worktree` passed 20 of 20 for 0.73 USD (`benchmarks/live-results/live-core/46304044194/px118-worktree.json`). It shows `the_model_ran_a_command_in_the_worktree` with 8 successful shell/test calls of the model's own, and the checkout tree and HEAD identical throughout.
+- Every clause of QUAL-PX-118 that depends on a model is now shown on the live gateway:
+  - edits, commands and tests in the worktree;
+  - checkout identical;
+  - `..`, absolute-path and symlink escapes refused;
+  - an unwritable root refused with nothing written;
+  - a kill mid-run resuming in the same worktree.
+- The reaper clause is time-driven and model-independent. It is proven on real Git and the real Core in the scripted suite.
+- Graph: REAL_TESTING → E2E_PROVEN. COMPLETE follows the merge and a green main CI.
