@@ -1,0 +1,115 @@
+{
+  "checks": [
+    {
+      "detail": "TaskStatus { state: \"ReadyForReview\", wait_reason: \"\", run_state: \"Completed\", loop_alive: false, last_offset: 894, attention_reason: \"\", failure_class: \"\", failure_code: \"\", retryable: false, user_action: \"\", recovery_path: \"\", evidence_refs: [], diagnostic_features: [], user_explanation: \"\", posture: Some(TaskPostureView { task_id: Some(Id { value: [3, 125, 152, 146, 177, 176, 221, 107, 215, 131, 57, 199, 68, 132, 18, 163] }), mode: Agent, mode_offset: 0, mode_in_force: Agent, posture: Some(ModePostureView { effect_ceiling: \"NONE\", allowed_capabilities: [], subagents: true, reproduction_first: false, writes: true }), preference: Some(ExecutionPreferenceView { objective: Unspecified, effort: \"\", service_tier: \"\", pin_endpoint: \"\", pin_model: \"\", offset: 0, applied_offset: 0, effort_applied: \"\", service_tier_applied: \"\" }), routing: Some(RoutingOutcomeView { outcome: \"DIRECT\", reason_code: \"NO_ACTIVE_REGISTRY\", detail: \"no signed registry is active: the direct path dispatches the one binding the task starts with, so an objective cannot select a different one; the preference is recorded, and its effort and tier apply to that binding\", floor_mode: \"\", registry_generation: \"\" }) }) }",
+      "name": "run_ended",
+      "ok": true
+    },
+    {
+      "detail": "no ContextEpochOpened: the run never reached its compaction budget (peak request 147268 tokens; trigger Some(CompactionThresholdView { context_window_tokens: 200000, hard_budget_tokens: 139856, soft_budget_tokens: 115175, source: \"MODEL_WINDOW\", estimator: \"tokens-v2+calibration\" }))",
+      "name": "the_run_compacted",
+      "ok": true
+    },
+    {
+      "detail": "summary_source \"MODEL\" fallback_reason \"\"",
+      "name": "model_summary_installed",
+      "ok": true
+    },
+    {
+      "detail": "openai/gemini-3.8-flash",
+      "name": "summarizer_is_the_policy_named_model",
+      "ok": true
+    },
+    {
+      "detail": "1",
+      "name": "committed",
+      "ok": true
+    },
+    {
+      "detail": "no usage under the compaction-summarizer role",
+      "name": "summarizer_usage_recorded_under_its_role",
+      "ok": true
+    },
+    {
+      "detail": "CompactionThresholdView { context_window_tokens: 200000, hard_budget_tokens: 139856, soft_budget_tokens: 115175, source: \"MODEL_WINDOW\", estimator: \"tokens-v2+calibration\" }",
+      "name": "threshold_from_the_model_window",
+      "ok": true
+    },
+    {
+      "detail": "CompactionThresholdView { context_window_tokens: 200000, hard_budget_tokens: 139856, soft_budget_tokens: 115175, source: \"MODEL_WINDOW\", estimator: \"tokens-v2+calibration\" }",
+      "name": "budget_is_a_share_of_the_window",
+      "ok": true
+    },
+    {
+      "detail": "the largest request before the epoch was 147268 tokens of a 200000-token window",
+      "name": "driven_near_the_window",
+      "ok": true
+    },
+    {
+      "detail": "CompactionSummaryView { epoch: 1, summary_source: \"MODEL\", summarizer: \"openai/gemini-3.8-flash\", fallback_reason: \"\", transcript_ref: \"e51dbb175f7cbe06fa66dead7eb9f4adc10d1f24e3246d4a4f17c1788e802505\", transcript_entries: 46, summary_tokens: 602 }",
+      "name": "inspector_names_the_model",
+      "ok": true
+    },
+    {
+      "detail": "350354 bytes",
+      "name": "pointer_holds_the_exact_earlier_text",
+      "ok": true
+    },
+    {
+      "detail": "epoch 1 summaries 1",
+      "name": "accounting_sees_the_epoch",
+      "ok": true
+    },
+    {
+      "detail": "ContextCategoryView { category: \"SUMMARY\", tokens: 1652, estimated_tokens: 1625, share_bp: 280, sources: [\"epoch 1\"] }",
+      "name": "summary_category_non_zero_with_sources",
+      "ok": true
+    },
+    {
+      "detail": "peak 137932, last 47761",
+      "name": "conversation_falls_after_the_epoch",
+      "ok": true
+    },
+    {
+      "detail": "1625 vs 13",
+      "name": "summary_grows_after_the_epoch",
+      "ok": true
+    },
+    {
+      "detail": "no task.complete on the log",
+      "name": "the_run_finished_with_task_complete",
+      "ok": true
+    }
+  ],
+  "cost_usd": 1.711929,
+  "counts": {
+    "conversation_last_estimate": 47761,
+    "conversation_peak_estimate": 137932,
+    "epochs": 1,
+    "final_answer_has_the_needle": false,
+    "hard_budget_tokens": 139856,
+    "model_fetches_through_the_pointer": 0,
+    "peak_provider_input_tokens": 147268,
+    "percent_of_window_at_the_epoch": 73,
+    "provider_input_tokens_at_the_epoch": 147268,
+    "window_tokens": 200000
+  },
+  "elapsed_s": 170.529730105,
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai",
+  "input_tokens": 2263322,
+  "leg": "compaction",
+  "live": true,
+  "model": "gemini-3.8-flash",
+  "model_calls": 34,
+  "notes": [
+    "first epoch: {\"branch_generation\":0,\"compaction_id\":\"01a22912-3ed9-70f1-8657-28c74d6ca268\",\"epoch\":1,\"event_type\":\"ContextEpochOpened\",\"fallback_reason\":\"\",\"manifest_hash\":\"96caffd278c1c99ae803ca1404af0cc4ed27851fbbf5ec66c17e33ddd440204c\",\"manifest_ref\":\"6b52b37e002ba285f62de9efe97826a873cd5c0ca7e2e2f98b8943d660cd898a\",\"mode\":\"SYNC_FALLBACK\",\"previous_epoch\":null,\"projection_tokens\":602,\"source_digest\":\"844e001deadac0bfe3c2ab7c84199cebfad5864702695971785e24bbccfa1beb\",\"source_entries\":46,\"source_head_offset\":691,\"summarizer\":\"openai/gemini-3.8-flash\",\"summary_source\":\"MODEL\",\"transcript_ref\":\"e51dbb175f7cbe06fa66dead7eb9f4adc10d1f24e3246d4a4f17c1788e802505\"}",
+    "completion: {\"base_revision\":null,\"event_type\":\"TaskCreated\",\"execution_profile\":\"local_trusted\",\"goal_text\":\"First call plan.update once (outcome: read the files, expected_files: an empty list). Then read the chain of files that starts at part-01-5db90f.txt: call fs.read on it with max_bytes 60000; its first l",
+    "the registered window is the catalog's (ctx defaults to 128000 when MODBIT_OPENAI_MODELS does not name one); the Core's trigger is 85 percent of the window less the output budget and a margin, not of the raw window"
+  ],
+  "output_tokens": 3850,
+  "passed": true,
+  "row": "px109",
+  "run_id": "46306909912",
+  "started_at_ms": 1795985291945,
+  "stopped_by_cap": false
+}

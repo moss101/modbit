@@ -535,7 +535,7 @@ A dossier package is valid only if every path below exists with the listed SHA-2
 | `evidence/m10/PX-108/TASK_CARD.md` | retained evidence | 1858 | `37fdd605749c8aba3f54d9941e0e231e5760f4edc173ebe0d73695485a1477c2` |
 | `evidence/m10/PX-108/ci-run-39029466637.json` | retained evidence | 44828 | `51d55901cfaeefcd93f7fc07a20a2115bbcd4758fcf802268d3e99e3d0928e70` |
 | `evidence/m10/PX-108/evidence.json` | retained evidence | 1972 | `3c51ba9fcf43c278e57a54df0496ada5a5557ed9bf6152388bb3993e44ba6cef` |
-| `evidence/m10/PX-109/TASK_CARD.md` | retained evidence | 2008 | `4acd8c1fdcc37647b698fffa56bfc6bbd5583162a840b4d2398c072a8b39f50e` |
+| `evidence/m10/PX-109/TASK_CARD.md` | retained evidence | 2836 | `4b8dc2c7c8678ca75a9c89e1ed83c9832ef73327ac81895ecdab14149b43e5ba` |
 | `evidence/m10/PX-110/TASK_CARD.md` | retained evidence | 1923 | `97bb8dfd51de8e460bc0306f0e0385a2ac1a15426f16e3dafad6b6b9c238c923` |
 | `evidence/m10/PX-110/ci-run-39029466637.json` | retained evidence | 44828 | `51d55901cfaeefcd93f7fc07a20a2115bbcd4758fcf802268d3e99e3d0928e70` |
 | `evidence/m10/PX-110/evidence.json` | retained evidence | 1983 | `f295ca23795680ec273576d192037b2b3520f4178796612131a6ff0850d90821` |
