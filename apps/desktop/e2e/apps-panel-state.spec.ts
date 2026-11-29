@@ -22,8 +22,11 @@ const SCRIPT = [
 async function runToReview(page: Page, goal: string, repo: string): Promise<string> {
   const taskId = await runTask(page, goal, repo);
   await expectTaskState(page, taskId, "ReadyForReview");
-  // The first result opens the Review itself; leave it for the conversation.
-  if ((await page.getByTestId("review").count()) > 0) await page.keyboard.press("Escape");
+  // Every TaskReadyForReview event opens the Review itself, and the event can
+  // land after the state above is shown; wait for it, then leave it for the
+  // conversation (checking once raced it on CI and left the Review open).
+  await expect(page.getByTestId("review")).toBeVisible({ timeout: 15_000 });
+  await page.keyboard.press("Escape");
   await expect(page.getByTestId("review")).toHaveCount(0);
   return taskId;
 }
