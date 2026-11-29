@@ -2599,6 +2599,29 @@ async fn spawn_approver_for(
     generation: Option<u64>,
     allow: fn(&str) -> bool,
 ) -> (tokio::task::JoinHandle<()>, Approved) {
+    spawn_decider_for(core, session, generation, allow, true).await
+}
+
+/// Declines, as a person does from the card, every approval of a tool for
+/// which `which` holds. A leg whose acceptance is not about the approval
+/// uses it so that an effect the model chose to ask for (a deletion, say)
+/// is answered and the run goes on instead of waiting for nobody.
+async fn spawn_decliner_for(
+    core: &CoreProcess,
+    session: &Id,
+    generation: Option<u64>,
+    which: fn(&str) -> bool,
+) -> (tokio::task::JoinHandle<()>, Approved) {
+    spawn_decider_for(core, session, generation, which, false).await
+}
+
+async fn spawn_decider_for(
+    core: &CoreProcess,
+    session: &Id,
+    generation: Option<u64>,
+    allow: fn(&str) -> bool,
+    approve: bool,
+) -> (tokio::task::JoinHandle<()>, Approved) {
     let approved: Approved = Arc::new(Mutex::new(Vec::new()));
     let log = Arc::clone(&approved);
     let mut c = core.client().await;
@@ -2631,8 +2654,12 @@ async fn spawn_approver_for(
                             "ResolveApproval",
                             ResolveApproval {
                                 approval_id: Some(id),
-                                approve: true,
-                                reason: "live leg: the person approves this tool".into(),
+                                approve,
+                                reason: if approve {
+                                    "live leg: the person approves this tool".into()
+                                } else {
+                                    "live leg: the person declines this effect".into()
+                                },
                                 intent_hash: a.intent_hash.clone(),
                             }
                             .encode_to_vec(),
@@ -2903,6 +2930,11 @@ async fn leg_px118_worktree(env: Arc<LiveEnv>) {
         .path()
         .join("worktrees")
         .join(uuid_text(&second.value));
+    // Nothing in this phase is about approvals, so an effect the model asks
+    // for (run 45221342126 asked to delete with shell.exec before writing
+    // anything, and waited for nobody) is declined as a person would, and the
+    // run goes on. Every decline is recorded.
+    let (decliner, declined) = spawn_decliner_for(&fx.core, &fx.session, fx.g, |_| true).await;
     let feed = collect_live(&fx.core, &fx.session, 0).await;
     fx.start(&second, 25, 6).await;
     until_events(&feed, 180, "the first file", |e| {
@@ -2912,6 +2944,7 @@ async fn leg_px118_worktree(env: Arc<LiveEnv>) {
     })
     .await;
     drop(feed);
+    decliner.abort();
     fx.restart().await;
     let view2 = fx.task_view(&second).await;
     leg.check(
@@ -2919,8 +2952,14 @@ async fn leg_px118_worktree(env: Arc<LiveEnv>) {
         same_dir(&view2.workspace_root, &wt2) && view2.isolation == TaskIsolation::Worktree as i32,
         view2.workspace_root.clone(),
     );
+    let (decliner2, declined2) = spawn_decliner_for(&fx.core, &fx.session, fx.g, |_| true).await;
     fx.start(&second, 25, 6).await;
     let st = fx.wait(&second, 360).await;
+    decliner2.abort();
+    leg.count(
+        "approvals_declined_in_the_second_task",
+        declined.lock().unwrap().len() + declined2.lock().unwrap().len(),
+    );
     leg.check("second_run_ended", !st.loop_alive, format!("{st:?}"));
     let in_wt = (1..=4)
         .filter(|i| wt2.join(format!("f{i}.txt")).exists())

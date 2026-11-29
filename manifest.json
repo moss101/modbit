@@ -7,7 +7,7 @@
   "scope_rule": "docs/*.md, root *.md except MANIFEST.md, docs/decisions/*.md, graph JSON/Markdown, tools/*.py, evidence payloads; manifests exclude themselves and transient caches",
   "counts": {
     "docs": 97,
-    "root_and_tooling": 2538,
+    "root_and_tooling": 2540,
     "docs_bytes": 2409927
   },
   "sections": [
@@ -3047,6 +3047,16 @@
       "path": "evidence/m10/PX-117/mutation-check.txt",
       "bytes": 4560,
       "sha256": "b1ba7a9631951ff15859b4f43c5394007983ac2760c32285c9ab3276655fd7de"
+    },
+    {
+      "path": "evidence/m10/PX-118/TASK_CARD.md",
+      "bytes": 2515,
+      "sha256": "df837d09749742ab029bd3bb944be041b0dea30ac1423dab135e8c91280fbe08"
+    },
+    {
+      "path": "evidence/m10/PX-118/clippy-2026-11-29.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "path": "evidence/m10/PX-119/mutation-check.txt",

@@ -553,6 +553,8 @@ A dossier package is valid only if every path below exists with the listed SHA-2
 | `evidence/m10/PX-117/ci-run-40239702943.json` | retained evidence | 46890 | `3ea65343ad86cc11841f8b418b04aa8624abaef130026edeb83d7488e986f438` |
 | `evidence/m10/PX-117/evidence.json` | retained evidence | 809 | `11f5c9f4e9162514b4a8051840b26db0af630960bbcbe62f4a4c9865e9296d21` |
 | `evidence/m10/PX-117/mutation-check.txt` | retained evidence | 4560 | `b1ba7a9631951ff15859b4f43c5394007983ac2760c32285c9ab3276655fd7de` |
+| `evidence/m10/PX-118/TASK_CARD.md` | retained evidence | 2515 | `df837d09749742ab029bd3bb944be041b0dea30ac1423dab135e8c91280fbe08` |
+| `evidence/m10/PX-118/clippy-2026-11-29.log` | retained evidence | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `evidence/m10/PX-119/mutation-check.txt` | retained evidence | 3062 | `c676960f744ef7db30ab7f01409d0b935f68b0743af013c26163423367bcce1d` |
 | `evidence/m10/PX-122/mutation-check.txt` | retained evidence | 2670 | `d2ff7b7bd86b5e8b3d53186d6236e2f1082234c5b6ab1e5717aa742626598314` |
 | `evidence/m10/PX-123/mutation-check.txt` | retained evidence | 3103 | `632b9e3b5aeefeee1c2308225abe1bca8f0eb5071624a401345ab3466fff7b94` |
