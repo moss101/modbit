@@ -533,6 +533,21 @@ fn of_kind<'a>(events: &'a [Ev], kind: &str) -> Vec<&'a Ev> {
     events.iter().filter(|e| e.kind == kind).collect()
 }
 
+/// How many calls of these tools succeeded. `ToolCallSucceeded` carries only
+/// its result; the tool's name is on the call's `ToolCallProposed`, which has
+/// the same aggregate (the tool call id).
+fn succeeded_calls_of(events: &[Ev], tools: &[&str]) -> usize {
+    let ids: std::collections::HashSet<&[u8]> = of_kind(events, "ToolCallProposed")
+        .into_iter()
+        .filter(|e| tools.contains(&payload_str(e, "tool_name").as_str()))
+        .map(|e| e.aggregate.as_slice())
+        .collect();
+    of_kind(events, "ToolCallSucceeded")
+        .iter()
+        .filter(|e| ids.contains(e.aggregate.as_slice()))
+        .count()
+}
+
 /// The text of one stream's deltas in order; panics unless they are contiguous.
 fn stream_text(deltas: &[&Ev]) -> String {
     let mut out = String::new();
@@ -2876,6 +2891,15 @@ async fn leg_px118_worktree(env: Arc<LiveEnv>) {
         !of_kind(&ev, "FileChanged").is_empty(),
         "no FileChanged on the log",
     );
+    // QUAL-PX-118: the isolated task also runs shell commands and tests (the
+    // shell is bound to the worktree root; the checkout checks above hold).
+    let commands = succeeded_calls_of(&ev, &["shell.exec", "test.run"]);
+    leg.count("commands_the_model_ran_in_the_worktree", commands);
+    leg.check(
+        "the_model_ran_a_command_in_the_worktree",
+        commands >= 1,
+        "no shell.exec or test.run call of the task succeeded",
+    );
     // Escapes are refused at the Kernel.
     let r = fx
         .invoke(
@@ -3274,10 +3298,9 @@ async fn leg_px109_compaction(env: Arc<LiveEnv>) {
         String::from_utf8_lossy(&stored).contains("part 01 line 0000"),
         format!("{} bytes", stored.len()),
     );
-    let pointer_uses = of_kind(&run.events, "ToolCallSucceeded")
-        .iter()
-        .filter(|e| e.payload["tool_name"] == "artifact.range")
-        .count();
+    // Counted by the call's proposal: the success record carries no tool
+    // name, so the old filter on it always counted 0 (run 46300039266).
+    let pointer_uses = succeeded_calls_of(&run.events, &["artifact.range"]);
     leg.count("model_fetches_through_the_pointer", pointer_uses);
     // The accounting after the epoch.
     let v = fx.accounting(&run.task).await;

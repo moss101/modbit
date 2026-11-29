@@ -36,3 +36,10 @@ This is not a product fault. The Core asked, as the policy says it must, and wai
 
 - The reaper clause of QUAL-PX-118 is proven in the scripted suite only, against real Git and the real Core. The leg records this as a note, because the reaper is time-driven and does not depend on a model.
 - No release gate is attested.
+
+## Live leg (2026-11-29, live-core run 46300039266, cap 8 USD shared)
+
+- `px118/worktree` passed 19 of 19 for 0.67 USD (`benchmarks/live-results/live-core/46300039266/px118-worktree.json`). The model asked for a deletion in the second task again. The decliner answered it once (`approvals_declined_in_the_second_task: 1`), and the four files landed in the worktree after the kill, never in the checkout.
+- One QUAL clause the record does not show is that the isolated task runs shell commands and tests itself. The leg counted only the approvals it gave, and an allowlisted test command needs none. A new check, `the_model_ran_a_command_in_the_worktree`, counts successful `shell.exec`/`test.run` calls of the task through their proposals (`succeeded_calls_of`). The scripted twin passes it, so the matching works. The next dispatch measures it live.
+- Clippy (`clippy-2026-11-29.log`) and rustfmt pass.
+- Graph unchanged until that run: REAL_TESTING.

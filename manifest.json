@@ -7,7 +7,7 @@
   "scope_rule": "docs/*.md, root *.md except MANIFEST.md, docs/decisions/*.md, graph JSON/Markdown, tools/*.py, evidence payloads; manifests exclude themselves and transient caches",
   "counts": {
     "docs": 97,
-    "root_and_tooling": 2540,
+    "root_and_tooling": 2541,
     "docs_bytes": 2409927
   },
   "sections": [
@@ -2490,8 +2490,8 @@
     },
     {
       "path": "evidence/m10/PX-059/TASK_CARD.md",
-      "bytes": 1857,
-      "sha256": "6da8a69dd57a453cc0fe9b44c60ef54806189bdfa53d9c2642b1c225db886cf5"
+      "bytes": 3097,
+      "sha256": "4586fa670365e8965514768f37edd7c3be40ee9609239c455cb919357c15a993"
     },
     {
       "path": "evidence/m10/PX-059/clippy.log",
@@ -2959,6 +2959,11 @@
       "sha256": "3c51ba9fcf43c278e57a54df0496ada5a5557ed9bf6152388bb3993e44ba6cef"
     },
     {
+      "path": "evidence/m10/PX-109/TASK_CARD.md",
+      "bytes": 1521,
+      "sha256": "704a50ff3bd5b41d23071a22eeb5cd3a69ebb118de74f3316c5071421ad9bce3"
+    },
+    {
       "path": "evidence/m10/PX-110/TASK_CARD.md",
       "bytes": 1923,
       "sha256": "97bb8dfd51de8e460bc0306f0e0385a2ac1a15426f16e3dafad6b6b9c238c923"
@@ -3050,8 +3055,8 @@
     },
     {
       "path": "evidence/m10/PX-118/TASK_CARD.md",
-      "bytes": 2515,
-      "sha256": "df837d09749742ab029bd3bb944be041b0dea30ac1423dab135e8c91280fbe08"
+      "bytes": 3468,
+      "sha256": "013d633af335be6f1b101664dfceeb53bf955af742168fd0e938e42cf1482d60"
     },
     {
       "path": "evidence/m10/PX-118/clippy-2026-11-29.log",
@@ -13570,8 +13575,8 @@
     },
     {
       "path": "graph/project-graph.json",
-      "bytes": 2649571,
-      "sha256": "fec2dbf4bfbaf0fd3ae0d33b0b7ee3dff1a94362feefef521186898514821c20"
+      "bytes": 2649729,
+      "sha256": "29d23a7a2dc40eb7cc5cfcc911001c26d7e8251493d1591bc369ce9b7a803d26"
     },
     {
       "path": "tools/build_graph.py",
