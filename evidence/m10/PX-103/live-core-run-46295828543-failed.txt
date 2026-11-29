@@ -1,0 +1,7 @@
+live-core px103/hunks [  34.8s] ok   run_held_at_the_first_approval
+live-core px103/hunks [  34.8s] ok   run_live_while_the_person_decides
+live-core px103/hunks [  35.3s] ok   change_apply_route_used
+live-core px103/hunks [  35.3s] FAIL shell_redirect_route_used
+##[error]px103/hunks: the leg did not pass: [{'detail': 'no shell.exec call appended row-46 with >>; the calls: ["change.apply {\\"op\\":\\"edit\\",\\"text_edits\\":[{\\"new\\":\\"row-02 (change.apply)\\",\\"old\\":\\"row-02\\"}],\\"path\\":\\"notes.txt\\"}", "shell.exec {\\"argv\\":[\\"sh\\",\\"-c\\",\\"echo \'row-46 (redirect)\' \\\\u003e\\\\u003e notes.txt\\"]}", "shell.exec {\\"argv\\":[\\"sh\\",\\"run_tests.sh\\"]}", "shell.exec {\\"inherit_env\\":true,\\"argv\\":[\\"notes-publish\\",\\"draft\\"]}"]', 'name': 'shell_redirect_route_used', 'ok': False}]
+- px103/hunks: FAILED 
+- total spend: $0.0000 of a $3.00 cap

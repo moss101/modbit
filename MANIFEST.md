@@ -513,7 +513,9 @@ A dossier package is valid only if every path below exists with the listed SHA-2
 | `evidence/m10/PX-102/mutation-check-retired.txt` | retained evidence | 586 | `b73d1f424ea3526bb4e209f9bccddf41ee48509bbcdf6b55fa1cfd04cb21b83c` |
 | `evidence/m10/PX-102/mutation-check.txt` | retained evidence | 2906 | `69e5bda09643bb82b914b55f1e8bc7125926511339919c552f3befa4cf807b5e` |
 | `evidence/m10/PX-102/tests-2026-11-25.log` | retained evidence | 14871 | `22201964ceef8c21bf2f23a8c6cc654d489becdcaca00bb98e584380d3e3ac01` |
-| `evidence/m10/PX-103/TASK_CARD.md` | retained evidence | 9746 | `0c230c26efcd064c81b548c0c077bfafbfcb94c1cca143d169bb59667e4c03da` |
+| `evidence/m10/PX-103/TASK_CARD.md` | retained evidence | 10772 | `46238261d3ff479b9952aa12c008066ddc762358f79befcb0b2ca5bc5c23cfe6` |
+| `evidence/m10/PX-103/clippy-2026-11-29.log` | retained evidence | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `evidence/m10/PX-103/live-core-run-46295828543-failed.txt` | retained evidence | 887 | `d20dd4831828b9c8f1ad27d2e109d040a5a4efef6138c617abe509eca54224d3` |
 | `evidence/m10/PX-103/mutation-check.txt` | retained evidence | 2365 | `4cd514224e19d9d37c134047136dc7e2f9838f4845f988e55c5bd07e914adf33` |
 | `evidence/m10/PX-103/test-log.txt` | retained evidence | 4028 | `39770b0de588976963c57268463f868ce3d6c350a8bbe82dda6ee64d1ca1d369` |
 | `evidence/m10/PX-104/TASK_CARD.md` | retained evidence | 4472 | `855a70042b31008d5f1e62cae19539d3435532cfb51378386ac474642d6418df` |

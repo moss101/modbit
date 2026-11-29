@@ -68,3 +68,14 @@ The graph still showed PX-103 NOT_STARTED, even though the work above landed in 
 ### Status
 
 Moved to REAL_TESTING: the real-Core proof is complete. E2E_PROVEN and COMPLETE need a `live-core` dispatch with `which=px103`, which needs the Gemini quota restored.
+
+## First live dispatch (2026-11-29, run 46295828543, cap $3)
+
+- Dispatched `which=px103` on this branch once the Gemini quota was back. The leg failed at `shell_redirect_route_used` after 35 s: "no shell.exec call appended row-46 with >>". The calls it listed include that exact call (`live-core-run-46295828543-failed.txt`).
+- Cause, in the leg rather than the product: the gateway encodes `>` as `>` inside the arguments string, and the Core stores the arguments object as the provider sent it. `logged_calls` read the raw bytes, so `contains(">>")` missed the call.
+- Change:
+  - `logged_calls` parses the stored arguments and writes them out again before any check reads them.
+  - The scripted server in `px_common` accepts an optional `raw_args`, which it sends verbatim.
+  - The twin's redirect call now uses the escaped form.
+  - Without the decode, the twin fails at the same check; with it, it passes. Clippy: `clippy-2026-11-29.log`, exit 0.
+- The leg runs again with the next dispatch. The row stays REAL_TESTING.

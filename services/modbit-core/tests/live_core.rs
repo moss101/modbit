@@ -3141,10 +3141,16 @@ impl Fx {
         let mut out = Vec::new();
         for e in proposed {
             let r = payload_str(&e, "arguments_ref");
+            // The object holds the arguments as the provider encoded them
+            // (Gemini writes `>` as `\u003e`, run 46295828543); the leg's
+            // checks read the decoded text, so parse and write it again.
             let args = if r.is_empty() {
                 String::new()
             } else {
-                String::from_utf8_lossy(&self.read_object(&r).await).into_owned()
+                let raw = self.read_object(&r).await;
+                serde_json::from_slice::<Value>(&raw)
+                    .map(|v| v.to_string())
+                    .unwrap_or_else(|_| String::from_utf8_lossy(&raw).into_owned())
             };
             out.push(LoggedCall {
                 id: hex::encode(&e.aggregate),
@@ -6728,7 +6734,9 @@ async fn scripted_px103_hunks_leg_mechanics() {
         let steps = [
             json!({"calls": [{"name": "plan.update", "args": {"outcome": "edit the notes", "expected_files": ["notes.txt"]}}]}),
             json!({"calls": [{"name": "change.apply", "args": {"path": "notes.txt", "op": "replace", "content": edited}}]}),
-            sh(json!(["sh", "-c", "echo 'row-46 (redirect)' >> notes.txt"])),
+            // As the live gateway sent it (run 46295828543): `>` escaped as
+            // `\u003e` inside the arguments string.
+            json!({"calls": [{"name": "shell.exec", "raw_args": json!({"argv": ["sh", "-c", "echo 'row-46 (redirect)' >> notes.txt"], "inherit_env": true}).to_string().replace('>', "\\u003e")}]}),
             sh(json!(["sh", "run_tests.sh"])),
             sh(json!(["notes-publish", "draft"])),
             sh(json!(["notes-publish", "final"])),
