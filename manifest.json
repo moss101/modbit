@@ -2850,8 +2850,8 @@
     },
     {
       "path": "evidence/m10/PX-103/TASK_CARD.md",
-      "bytes": 10772,
-      "sha256": "46238261d3ff479b9952aa12c008066ddc762358f79befcb0b2ca5bc5c23cfe6"
+      "bytes": 11683,
+      "sha256": "c65b7255ee464ee8f693d730d792d0994bb1a686ec5f69932d86bbd084828566"
     },
     {
       "path": "evidence/m10/PX-103/clippy-2026-11-29.log",
@@ -13575,8 +13575,8 @@
     },
     {
       "path": "graph/project-graph.json",
-      "bytes": 2650095,
-      "sha256": "dce84fd23efbe26c87ba02f184b4d6788843f42746c6955db064c7f793a2e24c"
+      "bytes": 2650199,
+      "sha256": "4cb75dd3510f3633c4c73b3c849b98f6c124dcab3b5ecf94defe0aff89b3941b"
     },
     {
       "path": "tools/build_graph.py",

@@ -79,3 +79,14 @@ Moved to REAL_TESTING: the real-Core proof is complete. E2E_PROVEN and COMPLETE 
   - The twin's redirect call now uses the escaped form.
   - Without the decode, the twin fails at the same check; with it, it passes. Clippy: `clippy-2026-11-29.log`, exit 0.
 - The leg runs again with the next dispatch. The row stays REAL_TESTING.
+
+## Live leg passed (2026-11-29, live-core run 46298718162 on b1f87c97, cap $3)
+
+- `px103/hunks` passed 43 of 43 for 0.0576 USD on gemini-3.8-flash. The record and README are in `benchmarks/live-results/live-core/46298718162/`. Every clause of QUAL-PX-103 has a named check there:
+  - three routes, each hunk naming its call;
+  - a mid-run reject reverting exactly that hunk by hash, with the agent going on and told once;
+  - stale decisions refused;
+  - SIGKILL between the revert and the notice recovering to one outcome;
+  - an unattributed hunk that blocks auto-accept.
+- Graph: REAL_TESTING → E2E_PROVEN. COMPLETE follows the merge and a green main CI.
+- The findings above (the harness's goal-keyword refusal, the deny of an outside write to an unplanned file, the stale `RESTART_AWAITING_APPROVAL` attention after completion) stay open as owner notes. They are not acceptance criteria of QUAL-PX-103.
