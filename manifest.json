@@ -7,7 +7,7 @@
   "scope_rule": "docs/*.md, root *.md except MANIFEST.md, docs/decisions/*.md, graph JSON/Markdown, tools/*.py, evidence payloads; manifests exclude themselves and transient caches",
   "counts": {
     "docs": 97,
-    "root_and_tooling": 2549,
+    "root_and_tooling": 2553,
     "docs_bytes": 2409927
   },
   "sections": [
@@ -2490,13 +2490,23 @@
     },
     {
       "path": "evidence/m10/PX-059/TASK_CARD.md",
-      "bytes": 3097,
-      "sha256": "4586fa670365e8965514768f37edd7c3be40ee9609239c455cb919357c15a993"
+      "bytes": 4526,
+      "sha256": "94750091f5106cac0f7edf5826fe894217949d0f72fe17549b024c271b1fa22f"
+    },
+    {
+      "path": "evidence/m10/PX-059/ci-run-46362934335.json",
+      "bytes": 65341,
+      "sha256": "2907259e9bf8a5701a53480db08aa577b1343ffc40dbc26a0f7d1194ec0e9d0c"
     },
     {
       "path": "evidence/m10/PX-059/clippy.log",
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/m10/PX-059/main-ci-run-46377831164.json",
+      "bytes": 65341,
+      "sha256": "22528fc55844468cde95a2ce274ceb12dc6e2044cffea25805e315dfb62255c4"
     },
     {
       "path": "evidence/m10/PX-059/tests.log",
@@ -3080,13 +3090,23 @@
     },
     {
       "path": "evidence/m10/PX-118/TASK_CARD.md",
-      "bytes": 4360,
-      "sha256": "fbfcc788aa9af2796cb209619914b9ec8e26c09b9b9af85bab3ea4e2d908728f"
+      "bytes": 5789,
+      "sha256": "f302bb17d91b0b1a270e82a96ce6da589fa6d80e04ea2231a89ccc7adf5f2e57"
+    },
+    {
+      "path": "evidence/m10/PX-118/ci-run-46362934335.json",
+      "bytes": 65341,
+      "sha256": "2907259e9bf8a5701a53480db08aa577b1343ffc40dbc26a0f7d1194ec0e9d0c"
     },
     {
       "path": "evidence/m10/PX-118/clippy-2026-11-29.log",
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/m10/PX-118/main-ci-run-46377831164.json",
+      "bytes": 65341,
+      "sha256": "22528fc55844468cde95a2ce274ceb12dc6e2044cffea25805e315dfb62255c4"
     },
     {
       "path": "evidence/m10/PX-119/mutation-check.txt",
@@ -13611,12 +13631,12 @@
     {
       "path": "graph/PROJECT_GRAPH.md",
       "bytes": 47982,
-      "sha256": "9a8bf288599c1ea45cb1a617398dc513dbd2af8cea202f8ba5982cb28eab606b"
+      "sha256": "6c84def5318a4f3c071c2cef733e728e5e92024723aadd5087103ce5070ac3ac"
     },
     {
       "path": "graph/project-graph.json",
-      "bytes": 2651866,
-      "sha256": "7f9fb65fbd86c083596105623678121d23f3864a60e759d80cddab7b7f343953"
+      "bytes": 2652266,
+      "sha256": "69890148806ca74a038e04242cdd612a7268b32199c772c45b8963ad091c176a"
     },
     {
       "path": "tools/build_graph.py",
