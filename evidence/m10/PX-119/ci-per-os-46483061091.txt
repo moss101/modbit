@@ -1,0 +1,39 @@
+== rust CI_COMPATIBLE (macos-latest), run 46483061091, job 142075256395
+Running tests/worktrees_px.rs (target/debug/deps/worktrees_px-de797ea7e9f0c636)
+test px_119_a_core_killed_after_git_committed_records_the_commit ... ok
+test px_119_a_core_killed_before_git_ran_aborts_the_merge_to_a_whole_tree ... ok
+test px_119_a_merge_needs_a_clean_target_and_an_approval ... ok
+test px_119_a_core_killed_with_the_merge_staged_resumes_it_or_aborts_it_whole ... ok
+test px_119_a_parent_cannot_complete_beside_an_unintegrated_child_until_it_is_merged_or_discarded ... ok
+test px_119_a_parent_merges_two_conflicting_children_through_a_real_run ... ok
+test px_119_consecutive_merge_calls_are_progress_under_the_default_budget ... ok
+test px_119_two_branches_conflict_the_resolution_is_verified_and_every_merge_has_a_receipt ... ok
+test qual_px_119_an_external_sigkill_while_git_holds_a_conflicted_merge_resumes_it_whole ... ok
+test result: ok. 42 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 85.53s
+
+== rust CI_COMPATIBLE (ubuntu-latest), run 46483061091, job 142075256345
+Running tests/worktrees_px.rs (target/debug/deps/worktrees_px-a1647a6255801018)
+test px_119_a_core_killed_after_git_committed_records_the_commit ... ok
+test px_119_a_core_killed_before_git_ran_aborts_the_merge_to_a_whole_tree ... ok
+test px_119_a_core_killed_with_the_merge_staged_resumes_it_or_aborts_it_whole ... ok
+test px_119_a_merge_needs_a_clean_target_and_an_approval ... ok
+test px_119_two_branches_conflict_the_resolution_is_verified_and_every_merge_has_a_receipt ... ok
+test px_119_a_parent_cannot_complete_beside_an_unintegrated_child_until_it_is_merged_or_discarded ... ok
+test px_119_a_parent_merges_two_conflicting_children_through_a_real_run ... ok
+test px_119_consecutive_merge_calls_are_progress_under_the_default_budget ... ok
+test qual_px_119_an_external_sigkill_while_git_holds_a_conflicted_merge_resumes_it_whole ... ok
+test result: ok. 42 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 26.89s
+
+== rust CI_COMPATIBLE (windows-latest), run 46483061091, job 142075255967
+Running tests\worktrees_px.rs (target\debug\deps\worktrees_px-f2b9e3ad6ce136c5.exe)
+test px_119_a_core_killed_after_git_committed_records_the_commit ... ok
+test px_119_a_core_killed_before_git_ran_aborts_the_merge_to_a_whole_tree ... ok
+test px_119_a_merge_needs_a_clean_target_and_an_approval ... ok
+test px_119_a_core_killed_with_the_merge_staged_resumes_it_or_aborts_it_whole ... ok
+test px_119_a_parent_cannot_complete_beside_an_unintegrated_child_until_it_is_merged_or_discarded ... ok
+test px_119_a_parent_merges_two_conflicting_children_through_a_real_run ... ok
+test px_119_consecutive_merge_calls_are_progress_under_the_default_budget ... ok
+test px_119_two_branches_conflict_the_resolution_is_verified_and_every_merge_has_a_receipt ... ok
+test qual_px_119_an_external_sigkill_while_git_holds_a_conflicted_merge_resumes_it_whole ... ok
+test result: ok. 42 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 103.51s
+

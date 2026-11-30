@@ -77,3 +77,16 @@ No product code changed.
 ## Graph
 
 NOT_STARTED → AUDITING → IMPLEMENTING → WIRED → REAL_TESTING on this proof, through `tools/graph.py`. E2E_PROVEN and COMPLETE follow the PR's CI on three OSes, the merge, and a green main CI. No release gate is attested.
+
+## CI and merge
+
+- PR 262, CI run 46483061091 on head ccb431c2 (attempt 1): conclusion success, all 19 jobs green (`ci-run-46483061091.json`).
+  - Per job, from the logs (`ci-per-os-46483061091.txt`): `worktrees_px` passes 42 of 42 on macOS, Linux and Windows. All nine PX-119 tests pass on each, including the new `qual_px_119_an_external_sigkill_while_git_holds_a_conflicted_merge_resumes_it_whole`.
+- Merged to main as 13d836e0 (squash), 2026-11-30.
+- Main CI run 46502439135 on 13d836e0: conclusion success, all 19 jobs green on attempt 2 (`main-ci-run-46502439135.json`). `worktrees_px` again passes 42 of 42 on all three OSes, with the nine PX-119 tests (`main-ci-per-os-46502439135.txt`).
+  - Attempt 1: the macOS Rust and packaged-desktop jobs were cancelled because GitHub found no macOS arm64 runner ("not acquired by Runner… capacity constraints"), so they ran no test.
+  - Attempt 1 also failed one Linux desktop E2E test, `fleet-agents.spec.ts:80` (M6.6), at line 121: `child-goal` was not found within 15 seconds. The test had just counted one live child card. A child that ends moves into the finished list, which stays collapsed until opened, so a child that ended between those two assertions takes its goal text off the screen. That is a race in the test. This merge changed no desktop or Core source, and the same test passed on all three OSes in the PR's run. Attempt 2 reran the failed jobs and they passed.
+
+## Status
+
+REAL_TESTING → E2E_PROVEN → COMPLETE through `tools/graph.py`, with evidence run:gha-46483061091, run:gha-46502439135, commit:ccb431c2, commit:13d836e0 and the CI records. No release gate is attested.

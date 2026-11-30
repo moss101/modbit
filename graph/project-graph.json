@@ -3,7 +3,7 @@
  "product": "Modbit",
  "edition": "V3.3 EPR v1.1",
  "authority_date": "2026-09-05",
- "generated_on": "2026-11-30",
+ "generated_on": "2026-12-01",
  "generator": "tools/build_graph.py",
  "status_vocabulary": [
   "NOT_STARTED",
@@ -38816,7 +38816,7 @@
    ],
    "task_card": "docs/62_PRODUCT_EXTENSION_REQUIREMENTS_TASKS_AND_QUALIFICATIONS.md#px-119",
    "audit_at_adoption": "DOCUMENTED-ONLY; no product caller present",
-   "status": "REAL_TESTING",
+   "status": "COMPLETE",
    "evidence": [
     "artifact:evidence/m10/PX-119/TASK_CARD.md",
     "test:services/modbit-core/tests/worktrees_px.rs::px_119_a_parent_merges_two_conflicting_children_through_a_real_run",
@@ -38826,9 +38826,17 @@
     "test:services/modbit-core/tests/worktrees_px.rs::px_119_a_parent_cannot_complete_beside_an_unintegrated_child_until_it_is_merged_or_discarded",
     "artifact:evidence/m10/PX-119/worktrees_px-2026-11-30.txt",
     "artifact:evidence/m10/PX-119/mutation-check-2026-11-30.txt",
-    "artifact:evidence/m10/PX-119/clippy-2026-11-30.log"
+    "artifact:evidence/m10/PX-119/clippy-2026-11-30.log",
+    "run:gha-46483061091",
+    "artifact:evidence/m10/PX-119/ci-run-46483061091.json",
+    "artifact:evidence/m10/PX-119/ci-per-os-46483061091.txt",
+    "commit:ccb431c2",
+    "run:gha-46502439135",
+    "commit:13d836e0",
+    "artifact:evidence/m10/PX-119/main-ci-run-46502439135.json",
+    "artifact:evidence/m10/PX-119/main-ci-per-os-46502439135.txt"
    ],
-   "status_changed_on": "2026-11-30T18:17:08Z"
+   "status_changed_on": "2026-11-30T22:56:23Z"
   },
   {
    "id": "PX-120",
