@@ -380,7 +380,32 @@ jobs:
       - name: Release tooling tests (signing, SBOM and license checks)
         run: pnpm --filter @modbit/desktop exec node --test src/main/update/release-cli.test.ts src/main/update/sbom-cli.test.ts src/main/update/manifest.test.ts
       - name: Reproducible build — the same inputs give the same digests twice
-        run: node tools/release/repro.mjs --out target/repro.json
+        # In three of 60 runs (45263916288, 46297164016, 46362934335) Node
+        # 26.5.1 printed the verdict, wrote target/repro.json and then never
+        # exited, and the job ran into its 90-minute limit. The builds take
+        # 13-20 minutes. A run that outlives 40 is ended, and the verdict is the
+        # one in the evidence file: the script writes it last, and exits 0 only
+        # when it says REPRODUCIBLE. A file left over from the cache, or one for
+        # another commit, is not this run's verdict.
+        run: |
+          rm -f target/repro.json
+          set +e
+          timeout --kill-after=30s 40m node tools/release/repro.mjs --out target/repro.json
+          rc=$?
+          set -e
+          if [ "$rc" -ne 124 ] && [ "$rc" -ne 137 ]; then exit "$rc"; fi
+          echo "::warning::repro.mjs did not exit within 40 minutes (exit $rc); the verdict is the one in target/repro.json"
+          python3 - "$(git rev-parse HEAD)" <<'PY'
+          import json, sys
+          try:
+              e = json.load(open("target/repro.json"))
+          except (OSError, ValueError) as err:
+              sys.exit(f"repro: no evidence from this run: {err}")
+          if e.get("commit") != sys.argv[1]:
+              sys.exit(f"repro: the evidence names {e.get('commit')}, not {sys.argv[1]}")
+          print("repro: evidence verdict", "REPRODUCIBLE" if e.get("reproducible") is True else "NOT REPRODUCIBLE")
+          sys.exit(0 if e.get("reproducible") is True else 1)
+          PY
       - name: Upload SBOMs and the reproducibility evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
