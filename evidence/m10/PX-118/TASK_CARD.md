@@ -55,3 +55,15 @@ This is not a product fault. The Core asked, as the policy says it must, and wai
   - a kill mid-run resuming in the same worktree.
 - The reaper clause is time-driven and model-independent. It is proven on real Git and the real Core in the scripted suite.
 - Graph: REAL_TESTING → E2E_PROVEN. COMPLETE follows the merge and a green main CI.
+
+## CI and merge
+
+- PR 259, CI run 46362934335 on head b9fd24fb (attempt 2): conclusion success, all 19 jobs green (`ci-run-46362934335.json`).
+- Attempt 1 failed only because the release supply-chain job ran into its 90-minute limit. Its reproducible-build step had printed "REPRODUCIBLE (12 artifacts)" and written its evidence after 19 minutes, and then the `node` process never exited. The same stall hit runs 45263916288 (main, 2026-11-23) and 46297164016 (2026-11-29), 3 of the last 60 runs. It is outside this row and is hardened in its own change. Attempt 2 reran that job and the summary, and the job passed in 15 minutes.
+- The head before it, a4fab5d9, also passed every job (run 46354344445). b9fd24fb only merges main's PX-103 seal into it.
+- Merged to main as 06d7cafb (squash), 2026-11-30.
+- Main CI run 46377831164 on 06d7cafb: conclusion success, every job green on attempt 2 (`main-ci-run-46377831164.json`). Attempt 1 failed only `run_control.rs::qual_px_153_the_count_survives_a_restart_because_it_is_folded_from_the_log` on Linux. That is a PX-153 resume defect, unrelated to this row: a refusal given after a restart and before the resumed run read the log was asked again. It is reproduced and fixed in its own change.
+
+## Status
+
+E2E_PROVEN → COMPLETE through `tools/graph.py`, with evidence run:gha-46362934335, run:gha-46377831164, commit:06d7cafb and the two CI records. No release gate is attested.

@@ -36571,7 +36571,7 @@
    ],
    "task_card": "docs/62_PRODUCT_EXTENSION_REQUIREMENTS_TASKS_AND_QUALIFICATIONS.md#px-059",
    "audit_at_adoption": "DOCUMENTED-ONLY; no product caller present",
-   "status": "E2E_PROVEN",
+   "status": "COMPLETE",
    "evidence": [
     "commit:d10d46d7",
     "run:38990216920",
@@ -36580,7 +36580,12 @@
     "test:services/modbit-core/tests/run_control.rs::qual_px_059_rules_and_memory_the_request_carries_are_counted_in_their_own_categories",
     "run:gha-46300039266",
     "artifact:benchmarks/live-results/live-core/46300039266/px059-accounting.json",
-    "artifact:evidence/m10/PX-059/TASK_CARD.md"
+    "artifact:evidence/m10/PX-059/TASK_CARD.md",
+    "run:gha-46362934335",
+    "run:gha-46377831164",
+    "commit:06d7cafb",
+    "artifact:evidence/m10/PX-059/ci-run-46362934335.json",
+    "artifact:evidence/m10/PX-059/main-ci-run-46377831164.json"
    ],
    "notes": [
     {
@@ -36591,7 +36596,7 @@
     }
    ],
    "owner_agent": "graph-integrator",
-   "status_changed_on": "2026-11-29T19:58:27Z"
+   "status_changed_on": "2026-11-30T09:49:48Z"
   },
   {
    "id": "PX-060",
@@ -38769,14 +38774,19 @@
    ],
    "task_card": "docs/62_PRODUCT_EXTENSION_REQUIREMENTS_TASKS_AND_QUALIFICATIONS.md#px-118",
    "audit_at_adoption": "DOCUMENTED-ONLY; no product caller present",
-   "status": "E2E_PROVEN",
+   "status": "COMPLETE",
    "evidence": [
     "run:gha-46304044194",
     "artifact:benchmarks/live-results/live-core/46304044194/px118-worktree.json",
-    "artifact:evidence/m10/PX-118/TASK_CARD.md"
+    "artifact:evidence/m10/PX-118/TASK_CARD.md",
+    "run:gha-46362934335",
+    "run:gha-46377831164",
+    "commit:06d7cafb",
+    "artifact:evidence/m10/PX-118/ci-run-46362934335.json",
+    "artifact:evidence/m10/PX-118/main-ci-run-46377831164.json"
    ],
    "owner_agent": "claude",
-   "status_changed_on": "2026-11-29T20:28:31Z"
+   "status_changed_on": "2026-11-30T09:49:48Z"
   },
   {
    "id": "PX-119",

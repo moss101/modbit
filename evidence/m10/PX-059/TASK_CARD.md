@@ -32,3 +32,15 @@ Cause: `inspector::compile_record` recorded the bare `tokens-v2` heuristic. The 
 - The QUAL's model switch: the gateway key serves one priced model, so the live leg moved the window through the catalog entry. The switch between two models (64k to 16k, the percent following) is proven on the real Core with a scripted provider: `run_control.rs::qual_px_059_the_categories_sum_to_the_provider_reported_total_and_the_window_is_the_models`. The epoch clause is also proven live by `px109/compaction` in the same run: `summary_category_non_zero_with_sources`, `conversation_falls_after_the_epoch`.
 - The leg's code is identical on main. The run used this branch only to share a dispatch with PX-118.
 - Graph: REAL_TESTING → E2E_PROVEN. COMPLETE follows once this branch is merged and main CI is green.
+
+## CI and merge
+
+- PR 259, CI run 46362934335 on head b9fd24fb (attempt 2): conclusion success, all 19 jobs green (`ci-run-46362934335.json`).
+- Attempt 1 failed only because the release supply-chain job ran into its 90-minute limit. Its reproducible-build step had printed "REPRODUCIBLE (12 artifacts)" and written its evidence after 19 minutes, and then the `node` process never exited. The same stall hit runs 45263916288 (main, 2026-11-23) and 46297164016 (2026-11-29), 3 of the last 60 runs. It is outside this row and is hardened in its own change. Attempt 2 reran that job and the summary, and the job passed in 15 minutes.
+- The head before it, a4fab5d9, also passed every job (run 46354344445). b9fd24fb only merges main's PX-103 seal into it.
+- Merged to main as 06d7cafb (squash), 2026-11-30.
+- Main CI run 46377831164 on 06d7cafb: conclusion success, every job green on attempt 2 (`main-ci-run-46377831164.json`). Attempt 1 failed only `run_control.rs::qual_px_153_the_count_survives_a_restart_because_it_is_folded_from_the_log` on Linux. That is a PX-153 resume defect, unrelated to this row: a refusal given after a restart and before the resumed run read the log was asked again. It is reproduced and fixed in its own change.
+
+## Status
+
+E2E_PROVEN → COMPLETE through `tools/graph.py`, with evidence run:gha-46362934335, run:gha-46377831164, commit:06d7cafb and the two CI records. No release gate is attested.
