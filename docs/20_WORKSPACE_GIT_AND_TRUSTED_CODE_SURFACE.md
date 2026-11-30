@@ -80,6 +80,29 @@ The effect is the governed tool `git.apply.worktree`, so the Capability Kernel a
 
 `WorktreeApplyStarted` is on the log and the checkpoint is stored before the first write. A Core that dies at any point after that finds the apply started and unfinished at startup and restores the checkpoint before any client can read the checkout (`WorktreeApplyRolledBack`): the checkout is the pre-apply state, never a mixture. `UndoApply` (tool `git.apply.undo`, its own approval) is the same restore, all or nothing; a path edited since the apply is `UNDO_CONFLICT` with the `divergent_paths`, and nothing changes. A resend of `ApplyWorktree` is planned again against the checkout as it is: after the apply it is `NOTHING_TO_APPLY`, over a later edit it is a conflict, and after an Undo it asks for a new approval. A replay of the approved effect after a crash between the record and the answer returns the recorded `APPLIED` with `replayed`. The CLI's `worktree list`, `worktree apply` and `worktree undo` are thin clients of the same commands (`apps/cli/src/worktree_verbs.rs`); the desktop's modal is PX-068.
 
+## Merging a child's work into the parent
+
+As built (PX-119, the `crates/git` merge transaction, `services/modbit-core/src/merge_tx.rs`, `crates/tools/src/gitstate.rs`): a parent task brings a child's work, or any branch or revision, into its own checkout through three governed tools. PX-066 above is the other direction, a task's result into the person's checkout.
+
+- `git.merge.prepare { child | source, id }` is a protected write, so it needs an approval bound to its exact intent. It starts a transaction and commits nothing.
+  - The target must be clean (`MERGE_TARGET_DIRTY`) and on a branch (`MERGE_TARGET_DETACHED`).
+  - A child's source is its worktree as it is: its commits and its dirty files, snapshotted into a commit under `refs/modbit/snapshots/` without touching the child's tree. A child whose worktree holds nothing beyond its base is `NOTHING_TO_MERGE` and settled.
+  - A clean merge is `STAGED`. A conflicted one is `CONFLICTED`, with evidence per file: the path, the base, our and their text, the current text and whether conflict markers remain.
+- `git.merge.commit { id, message }` is a protected write.
+  - A file that still carries conflict markers is refused (`UNRESOLVED_MARKERS`). Each resolution is recorded with its digest and author.
+  - The resolved tree then runs post-merge verification: the mandatory checks of the task's pinned verification configuration, or else of the target's committed `.modbit/verification.json` at the pre-merge commit, never the merged tree's own copy.
+  - Only a pass commits. A failure is `POST_MERGE_VERIFICATION_FAILED`: the transaction stays open as `VERIFY_FAILED` to be fixed or aborted, and nothing is committed.
+  - The result names the pre-merge revision (`target_before`), the source revision and the merge commit (`result_commit`). The pipeline's receipt names the intent hash.
+- `git.merge.abort { id | child, discard, reason }` returns the checkout to exactly the pre-merge commit, with nothing staged or conflicted. It is a reversible write, which the default policy runs without asking. A committed transaction cannot be aborted (`MERGE_ALREADY_COMMITTED`).
+  - With a child and `discard: true` it also records the decision to drop that child's work (`WorktreeDisposed` with `DISCARDED` and the reason). That is a protected write and needs an approval.
+
+The transaction is on the log as `MergeTransactionRecorded` snapshots: `STARTED`, then `STAGED` or `CONFLICTED`, `VERIFY_FAILED`, and `COMMITTED` or `ABORTED`. Each verification adds a `MergeVerificationRecorded`. `STARTED` is written before Git is touched. At startup the Core reconciles every open transaction with Git:
+- if Git had committed the merge, it is recorded as `COMMITTED`;
+- if Git still holds the merge, it is resumed as `STAGED` or `CONFLICTED`, with the conflicts Git reports;
+- otherwise the checkout is restored to the pre-merge commit and the transaction is `ABORTED`.
+
+A merge never starts on a dirty target, so the restored tree is whole. A merged child's worktree is marked `MERGED`, which settles it for the parent's completion gate (docs/14).
+
 ## Verified compound candidate application
 
 Conditional transaction autonomous mutation reuses the existing isolated worktree/checkpoint/change engine. Gate, reviewer and risk evidence binds an exact candidate revision. Escalation explicitly continues from that candidate or restores the base; revisions never merge silently. Compare-and-apply verifies current user/workspace preconditions before accepting the complete patch. A cancelled, failed or stale plan leaves no partially accepted patch; preserve unaccepted evidence and safe recovery. Irreversible external effects use the ordinary Effect Ledger and cannot be undone by worktree rollback. Test EPR-006/007 and their fault scenarios in doc 61.
