@@ -22,11 +22,10 @@ Status ceiling: REAL_TESTING until the Linux and Windows CI legs are retained.
   - The CI failures were the person's refusal landing between the restart and the resumed run's read of the log. The same gap would re-run a call whose outcome was on the log when the Core died before recording its step. That breaks exactly-once (M4.6).
 - **Fix** (canonical owners, no second counter or resume path):
   - `protocol.rs` `finished_calls` finds each dangling call the log already finished, matched by run, model call id, tool and arguments hash. It counts:
-    - a success;
-    - a cancellation;
+    - a success, which must never run twice;
     - a failure with its recorded result;
     - a failure whose approval was refused or expired.
-    A failure before anything ran, such as a journal failure, keeps running as a new call.
+    A failure before anything ran (a journal failure) and a cancelled call (one the person stopped) keep running as a new call, as before.
   - `resumed_call` falls back to those calls. `runtime.rs` reads the protocol state and the finished calls under one store lock, names both in ProtocolStateResumed, and passes the finished calls only to the resumed round.
   - The pipeline's exactly-once branch then replays the recorded outcome. Nothing new is appended, so the refusal is counted once, by the fold.
 - **Proof, real Core:**
@@ -34,4 +33,5 @@ Status ceiling: REAL_TESTING until the Linux and Windows CI legs are retained.
   - Before the fix it fails with exactly that sequence (`resume-refusal-before-fix.txt`). After it, all four PX-153 tests pass, 20 of 20 repetitions (`resume-refusal-after-fix.txt`).
   - Whole crate: every binary passes except four `surface_protocol.rs` tests. Three need `node_modules` for pyright, which the worktree lacks. `qual_px_018` failed once under load and passed 6 of 6 alone.
   - Clippy `--all-targets -D warnings` is clean (`clippy-2026-11-30.log`).
+- **Narrowed after PR 261's first CI run:** the first version also replayed a cancelled call. That would change what a person sees after Stop and resume, and the fix doesn't need it, so a cancelled call keeps running as a new call, as before. On the narrowed code: fmt and clippy are clean, `run_control` passes 29 of 29, and the PX-153 tests pass 10 of 10 repetitions (`resume-refusal-after-fix.txt`). That CI run's two failures were outside this path: the cloud job's `qual_ev_0023` timed out waiting for a sandbox release after its task completed, and the Windows packaged job failed `apps-panel.spec.ts:407` (keyboard reachability).
 - **Graph:** COMPLETE → IMPLEMENTING (backward move with note, docs/93), then WIRED and REAL_TESTING on this proof. E2E_PROVEN and COMPLETE follow the PR's CI on three OSes, the merge, and a green main CI.

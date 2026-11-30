@@ -660,11 +660,11 @@ A dossier package is valid only if every path below exists with the listed SHA-2
 | `evidence/m10/PX-152/ci-run-42455710101.json` | retained evidence | 2064 | `b60a108049f4309b4e26468390854f23ec06c70ad445b9e264a876452c017415` |
 | `evidence/m10/PX-152/rust-tests-2026-11-08.txt` | retained evidence | 3745 | `97fc46c99d4afe178ea9a19615b7a3e22662d19ae1f3dee85b3b462e5f4e9a2f` |
 | `evidence/m10/PX-152/rust-tests.txt` | retained evidence | 49004 | `efe82e4127e8ec867520fb82ff8b81d723277022abafb032916a9bc54961938e` |
-| `evidence/m10/PX-153/TASK_CARD.md` | retained evidence | 4569 | `bce4912c9abaae258db42047b856e56ea1f8ac34f8e38c80ade4d380e25a4d78` |
+| `evidence/m10/PX-153/TASK_CARD.md` | retained evidence | 5260 | `e768af294e4c39fe4ef484e819a417bf750103270377b2b4d4dd2e2622908eec` |
 | `evidence/m10/PX-153/ci-per-os-42384475339.txt` | retained evidence | 1097 | `55a11e96a9fd9d19c3c8cb0cfa98ca2f251810d57c65d83030c64aae1abc0f6d` |
 | `evidence/m10/PX-153/ci-run-42384475339.json` | retained evidence | 1462 | `d86206b83d32013225bab8761c3be43e0242c7cf1c6a04031f6629ac5d4d1bbe` |
 | `evidence/m10/PX-153/clippy-2026-11-30.log` | retained evidence | 81 | `20f2c602901e8a4bb478a44c057a459fc36c4da35215e3b7146fcf15bf540dd4` |
-| `evidence/m10/PX-153/resume-refusal-after-fix.txt` | retained evidence | 8506 | `52463298465e5a0707a5db988aef7b7e94ea70077ba3f93846a7a9e277f81df7` |
+| `evidence/m10/PX-153/resume-refusal-after-fix.txt` | retained evidence | 8951 | `44b1fde505812f6a3890f707176571dee38f2b5b7c387c8c2045cdbf39364ed4` |
 | `evidence/m10/PX-153/resume-refusal-before-fix.txt` | retained evidence | 1793 | `ed17978cd44832a228fd9f9e71371a3053162eafc0c5c48fbdc8a7683bb366ca` |
 | `evidence/m10/PX-153/rust-tests.txt` | retained evidence | 49004 | `efe82e4127e8ec867520fb82ff8b81d723277022abafb032916a9bc54961938e` |
 | `evidence/m10/PX-155/TASK_CARD.md` | retained evidence | 2982 | `e0a08728e4200cf1c3fd47ed4e59f5ff311321375fdd65317b838b1bfa3dd697` |

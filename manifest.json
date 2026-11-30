@@ -3585,8 +3585,8 @@
     },
     {
       "path": "evidence/m10/PX-153/TASK_CARD.md",
-      "bytes": 4569,
-      "sha256": "bce4912c9abaae258db42047b856e56ea1f8ac34f8e38c80ade4d380e25a4d78"
+      "bytes": 5260,
+      "sha256": "e768af294e4c39fe4ef484e819a417bf750103270377b2b4d4dd2e2622908eec"
     },
     {
       "path": "evidence/m10/PX-153/ci-per-os-42384475339.txt",
@@ -3605,8 +3605,8 @@
     },
     {
       "path": "evidence/m10/PX-153/resume-refusal-after-fix.txt",
-      "bytes": 8506,
-      "sha256": "52463298465e5a0707a5db988aef7b7e94ea70077ba3f93846a7a9e277f81df7"
+      "bytes": 8951,
+      "sha256": "44b1fde505812f6a3890f707176571dee38f2b5b7c387c8c2045cdbf39364ed4"
     },
     {
       "path": "evidence/m10/PX-153/resume-refusal-before-fix.txt",

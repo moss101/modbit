@@ -378,14 +378,15 @@ pub(crate) fn finished_calls(
 }
 
 /// Whether the pipeline can replay a finished call's outcome as it was. A
-/// success and a cancellation say so themselves; a failure only by its
+/// success says so itself (it must never run twice); a failure only by its
 /// recorded result or by the refusal or expiry of its approval. A call that
-/// failed before anything ran (a journal failure) has neither, and keeps
-/// running as a new call.
+/// failed before anything ran (a journal failure) has neither, and a
+/// cancelled call is one the person stopped: both keep running as a new call
+/// when the run resumes, as before.
 fn replayable(store: &EventStore, call: &modbit_domain::toolcall::ToolCall) -> bool {
     use modbit_domain::approval::ApprovalState;
     match call.state {
-        ToolCallState::Succeeded | ToolCallState::Cancelled => true,
+        ToolCallState::Succeeded => true,
         ToolCallState::Failed => {
             call.result_ref.is_some()
                 || matches!(

@@ -66,3 +66,8 @@ test qual_px_018_repair_attempts_are_recorded_bounded_reverted_when_worsened_and
      Running tests/wave6_core_gaps.rs -> test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 16.87s
      Running tests/workspace_files.rs -> test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
      Running tests/worktrees_px.rs -> test result: ok. 41 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 33.04s
+## narrowed 2026-11-30: a cancelled call keeps running as a new call on resume (as before); only successes and refused, expired or recorded failures replay
+fmt: cargo fmt --all -- --check exit 0
+clippy: cargo clippy --locked -p modbit-core --all-targets -- -D warnings exit 0
+run_control (all): test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 19.65s
+the four PX-153 tests, 10 repetitions: pass=10 fail=0
