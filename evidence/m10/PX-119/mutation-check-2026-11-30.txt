@@ -1,0 +1,43 @@
+PX-119 mutation checks
+date: 2026-11-30T18:13:15Z
+base revision: 50c7e1c598b0f5e1785b9f39f1601ab9effb6305 (+ the new test in the working tree)
+
+== baseline (unmutated): every px_119 / qual_px_119 test ==
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 33 filtered out; finished in 12.14s
+baseline exit: 0
+
+== mutation: services/modbit-core/src/server.rs 'crate::merge_tx::recover(&core).await' -> '0usize' ==
+@@ -329 +329 @@ pub async fn run_as(
+-    let merges = crate::merge_tx::recover(&core).await;
++    let merges = 0usize;
+thread 'qual_px_119_an_external_sigkill_while_git_holds_a_conflicted_merge_resumes_it_whole' (3199269) panicked at services/modbit-core/tests/worktrees_px.rs:2820:5:
+assertion `left == right` failed: the log had the intent; recovery resumed the merge Git holds: [Object {"base": String(""), "child_task_id": Null, "child_worktree_id": Null, "conflicts": Array [], "note": String("merge intended"), "resolutions": Array [], "result": Null, "source": String("c2c79d07735ad0ad930d25af308c21f22de1e0ae"), "source_label": String("feat-b"), "state": String("STARTED"), "target_before": String("cbb88ca39fed1c76c87aa5674c6aa9b85869cca3"), "target_branch": String("modbit/task-47474747-4747-4747-4747-474747474747"), "target_root": String("/private/var/folders/_1/1xvpd9n50m97rq8_c4ylpw940000gn/T/.tmpPXZJ8e/worktrees/47474747-4747-4747-4747-474747474747"), "tx_id": String("tx-s2"), "verdict": Null, "verification_ref": Null}]
+  left: ["STARTED"]
+ right: ["STARTED", "CONFLICTED"]
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 41 filtered out; finished in 3.42s
+mutated exit: 101
+
+== mutation: services/modbit-core/src/merge_tx.rs '                tx.conflicts = conflicts;' -> '                tx.conflicts = { let _ = conflicts; Vec::new() };' ==
+@@ -1021 +1021 @@ pub(crate) async fn recover(core: &Arc<crate::server::Core>) -> usize {
+-                tx.conflicts = conflicts;
++                tx.conflicts = { let _ = conflicts; Vec::new() };
+thread 'qual_px_119_an_external_sigkill_while_git_holds_a_conflicted_merge_resumes_it_whole' (3201269) panicked at services/modbit-core/tests/worktrees_px.rs:2820:5:
+assertion `left == right` failed: the log had the intent; recovery resumed the merge Git holds: [Object {"base": String(""), "child_task_id": Null, "child_worktree_id": Null, "conflicts": Array [], "note": String("merge intended"), "resolutions": Array [], "result": Null, "source": String("885d88760d28982a9ffe159dbe41ba245e6ab720"), "source_label": String("feat-b"), "state": String("STARTED"), "target_before": String("257651db1514d4d134a7db9f73bd361fee693d18"), "target_branch": String("modbit/task-47474747-4747-4747-4747-474747474747"), "target_root": String("/private/var/folders/_1/1xvpd9n50m97rq8_c4ylpw940000gn/T/.tmpZeaTz9/worktrees/47474747-4747-4747-4747-474747474747"), "tx_id": String("tx-s2"), "verdict": Null, "verification_ref": Null}, Object {"base": String(""), "child_task_id": Null, "child_worktree_id": Null, "conflicts": Array [], "note": String("resumed after a restart: git still holds the merge"), "resolutions": Array [], "result": Null, "source": String("885d88760d28982a9ffe159dbe41ba245e6ab720"), "source_label": String("feat-b"), "state": String("STAGED"), "target_before": String("257651db1514d4d134a7db9f73bd361fee693d18"), "target_branch": String("modbit/task-47474747-4747-4747-4747-474747474747"), "target_root": String("/private/var/folders/_1/1xvpd9n50m97rq8_c4ylpw940000gn/T/.tmpZeaTz9/worktrees/47474747-4747-4747-4747-474747474747"), "tx_id": String("tx-s2"), "verdict": Null, "verification_ref": Null}]
+  left: ["STARTED", "STAGED"]
+ right: ["STARTED", "CONFLICTED"]
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 41 filtered out; finished in 3.45s
+mutated exit: 101
+
+== mutation: services/modbit-core/src/runtime.rs '            if !open.is_empty() {' -> '            if false && !open.is_empty() {' ==
+@@ -9627 +9627 @@ async fn handle_complete(
+-            if !open.is_empty() {
++            if false && !open.is_empty() {
+thread 'px_119_a_parent_cannot_complete_beside_an_unintegrated_child_until_it_is_merged_or_discarded' (3203392) panicked at services/modbit-core/tests/worktrees_px.rs:3215:5:
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 41 filtered out; finished in 6.68s
+mutated exit: 101
+
+== restore ==
+non-evidence source diff after restore: [] (empty = source restored)
+== after restore ==
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 33 filtered out; finished in 12.35s
+after-restore exit: 0

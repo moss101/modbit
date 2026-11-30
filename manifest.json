@@ -7,8 +7,8 @@
   "scope_rule": "docs/*.md, root *.md except MANIFEST.md, docs/decisions/*.md, graph JSON/Markdown, tools/*.py, evidence payloads; manifests exclude themselves and transient caches",
   "counts": {
     "docs": 97,
-    "root_and_tooling": 2556,
-    "docs_bytes": 2409927
+    "root_and_tooling": 2560,
+    "docs_bytes": 2415546
   },
   "sections": [
     {
@@ -167,8 +167,8 @@
       "section": "architecture",
       "section_title": "Architecture and subsystems",
       "title": "Agent Runtime and Orchestration",
-      "bytes": 31655,
-      "sha256": "90151e707f63799f0fd90cbe4d0cd164990f8603971793f9975e1e04df1a0b41"
+      "bytes": 32713,
+      "sha256": "642694cd8985cf37c9b15f866acb9ae5cade479d1ff9fe797810a332fad276b0"
     },
     {
       "path": "docs/15_MODEL_ROUTER_AND_PROVIDER_GATEWAY.md",
@@ -221,8 +221,8 @@
       "section": "architecture",
       "section_title": "Architecture and subsystems",
       "title": "Workspace, Git, Worktrees, Diagnostics, and Trusted Code Surface",
-      "bytes": 11425,
-      "sha256": "fb20038c9f5882534d05b4dfdab49b92f408d3715616f568dde69e31cba4e0fd"
+      "bytes": 14525,
+      "sha256": "f91bd256389dfc413f944e08e051c3e300ca3724f6694365a56e611f26f272df"
     },
     {
       "path": "docs/21_TERMINAL_EXECUTION_AND_SANDBOX.md",
@@ -311,8 +311,8 @@
       "section": "implementation",
       "section_title": "Implementation specifications",
       "title": "Protocol, APIs, and Event Schemas",
-      "bytes": 59093,
-      "sha256": "e50fd85423a38b3f98ba5d2a17932699d49a42bbfde0f4767f79a087f6ad3dab"
+      "bytes": 60554,
+      "sha256": "32a322d82a277d7778347a532cbb6a421660cc96efe3f666f9cde3819b808bee"
     },
     {
       "path": "docs/31_DATABASE_AND_STORAGE_SCHEMA.md",
@@ -3109,9 +3109,29 @@
       "sha256": "22528fc55844468cde95a2ce274ceb12dc6e2044cffea25805e315dfb62255c4"
     },
     {
+      "path": "evidence/m10/PX-119/TASK_CARD.md",
+      "bytes": 7822,
+      "sha256": "7d79af5de4ec3e5071ba13b0d4ce7376354b39c7d0da38fdddc0472092c9c61c"
+    },
+    {
+      "path": "evidence/m10/PX-119/clippy-2026-11-30.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/m10/PX-119/mutation-check-2026-11-30.txt",
+      "bytes": 4568,
+      "sha256": "8e1bc094ab98aa0705db25b7ef6fa7bc466482d6108dafe91a9635cb712e0036"
+    },
+    {
       "path": "evidence/m10/PX-119/mutation-check.txt",
       "bytes": 3062,
       "sha256": "c676960f744ef7db30ab7f01409d0b935f68b0743af013c26163423367bcce1d"
+    },
+    {
+      "path": "evidence/m10/PX-119/worktrees_px-2026-11-30.txt",
+      "bytes": 3582,
+      "sha256": "bd6f9d8af87d5c8ffee47e3e507d9aedbedf5f911997412ead864c826f9b02a1"
     },
     {
       "path": "evidence/m10/PX-122/mutation-check.txt",
@@ -13650,8 +13670,8 @@
     },
     {
       "path": "graph/project-graph.json",
-      "bytes": 2652549,
-      "sha256": "47709a19316056295cf129d5804ba8227edd7ae42d5d70a6a155fed0730cb111"
+      "bytes": 2653500,
+      "sha256": "c9c813a578abe6b83ddeb203d0a36c4964c77b8e6bf6d1db2e1dde3699730fa5"
     },
     {
       "path": "tools/build_graph.py",

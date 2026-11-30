@@ -2734,6 +2734,144 @@ async fn px_119_a_core_killed_after_git_committed_records_the_commit() {
     let _ = &mut fx;
 }
 
+/// QUAL-PX-119 "`SIGKILL` mid-merge": the Core is held right after Git began
+/// a merge that conflicts, and killed from outside with SIGKILL (not an abort
+/// it chose) at the moment the test sees the conflict markers on disk. The
+/// log then holds only the intent. Restart reconciles it with Git: the
+/// transaction is resumed as CONFLICTED with the file Git reports, and it
+/// finishes whole: resolved, verified and committed with both revisions.
+#[tokio::test]
+async fn qual_px_119_an_external_sigkill_while_git_holds_a_conflicted_merge_resumes_it_whole() {
+    let (repo, root) = merge_repo();
+    let mut fx = Fx::with_repo(repo, root, &[], tempfile::tempdir().unwrap()).await;
+    let parent = fx.isolated(0x47).await;
+    let wt = fx.worktree_dir(&parent);
+    // feat-a goes in first, so feat-b conflicts with it.
+    let p = fx
+        .invoke_approved(
+            &parent,
+            0xe1,
+            "git.merge.prepare",
+            json!({"source": "feat-a", "id": "tx-s1"}),
+        )
+        .await;
+    assert_eq!(out(&p)["status"], "STAGED", "{p:?}");
+    let c = fx
+        .invoke_approved(&parent, 0xe2, "git.merge.commit", json!({"id": "tx-s1"}))
+        .await;
+    assert_eq!(out(&c)["status"], "COMMITTED", "{c:?}");
+    let head_a = parent_head(&fx, &parent);
+    let before = tree_hashes(&wt);
+    // A Core that holds the next merge right after Git began it.
+    fx.restart(&[("MODBIT_FAULT_WORKTREE_STALL", "MERGE_AFTER_BEGIN:120000")])
+        .await;
+    let args = json!({"source": "feat-b", "id": "tx-s2"});
+    let first = fx
+        .invoke(&parent, 0xe3, "git.merge.prepare", args.clone())
+        .await;
+    assert_eq!(first.status, "APPROVAL_PENDING", "{first:?}");
+    fx.resolve(&first.approval_id, true).await;
+    let shared = wt.join("src/shared.txt");
+    let id = fx.n();
+    let died = {
+        let call = fx.c.command(envelope_fenced(
+            id16(id),
+            "InvokeTool",
+            InvokeTool {
+                task_id: Some(parent.clone()),
+                tool_name: "git.merge.prepare".into(),
+                arguments_json: args.to_string(),
+                tool_call_id: Some(id16(0xe3)),
+                output_budget_bytes: 1 << 20,
+            }
+            .encode_to_vec(),
+            fx.g,
+        ));
+        tokio::pin!(call);
+        // Wait, on the filesystem, for Git's conflicted merge.
+        let deadline = tokio::time::Instant::now() + Duration::from_secs(60);
+        loop {
+            tokio::select! {
+                r = &mut call => panic!("the prepare returned while it should be held mid-merge: {r:?}"),
+                _ = tokio::time::sleep(Duration::from_millis(50)) => {}
+            }
+            if std::fs::read_to_string(&shared).is_ok_and(|t| t.contains("<<<<<<<")) {
+                break;
+            }
+            assert!(
+                tokio::time::Instant::now() < deadline,
+                "git never began the merge"
+            );
+        }
+        // Mid-merge: Git holds it, nothing is committed.
+        assert!(!git(&wt, &["rev-parse", "-q", "--verify", "MERGE_HEAD"]).is_empty());
+        assert_eq!(git(&wt, &["rev-parse", "HEAD"]), head_a);
+        // SIGKILL from outside (std's Child::kill), then the call fails.
+        fx.core.kill();
+        call.await
+    };
+    assert!(died.is_err(), "the Core is dead");
+    fx.restart(&[]).await;
+    let evs = fx.events().await;
+    let states: Vec<serde_json::Value> = events_of(&evs, "MergeTransactionRecorded")
+        .into_iter()
+        .filter(|t| t["tx_id"] == "tx-s2")
+        .collect();
+    assert_eq!(
+        states
+            .iter()
+            .map(|t| t["state"].as_str().unwrap())
+            .collect::<Vec<_>>(),
+        ["STARTED", "CONFLICTED"],
+        "the log had the intent; recovery resumed the merge Git holds: {states:?}"
+    );
+    let last = states.last().unwrap();
+    assert!(last["note"].as_str().unwrap().contains("resumed"), "{last}");
+    assert_eq!(last["conflicts"], json!(["src/shared.txt"]), "{last}");
+    assert_eq!(parent_head(&fx, &parent), head_a);
+    // The resumed transaction finishes whole.
+    let r = fx
+        .invoke(
+            &parent,
+            0xe4,
+            "change.apply",
+            args_write("src/shared.txt", "alpha and beta\n"),
+        )
+        .await;
+    assert_eq!(r.status, "SUCCESS", "{r:?}");
+    let c = fx
+        .invoke_approved(&parent, 0xe5, "git.merge.commit", json!({"id": "tx-s2"}))
+        .await;
+    assert_eq!(c.status, "SUCCESS", "{c:?}");
+    let o = out(&c);
+    assert_eq!(o["status"], "COMMITTED");
+    assert_eq!(o["verdict"], "PASS");
+    assert_eq!(o["target_before"], head_a.as_str());
+    let feat_b = git(Path::new(&fx.root), &["rev-parse", "feat-b"]);
+    assert_eq!(o["source"], feat_b.as_str());
+    let head = parent_head(&fx, &parent);
+    assert_eq!(
+        git(
+            &wt,
+            &["rev-parse", &format!("{head}^1"), &format!("{head}^2")]
+        ),
+        format!("{head_a}\n{feat_b}"),
+        "the merge commit's parents are the two revisions"
+    );
+    assert_eq!(git(&wt, &["status", "--porcelain"]), "");
+    let after = tree_hashes(&wt);
+    assert_eq!(text(&shared), "alpha and beta\n");
+    let changed: Vec<&String> = after
+        .keys()
+        .filter(|k| before.get(*k) != after.get(*k))
+        .collect();
+    assert_eq!(
+        changed,
+        ["src/shared.txt"],
+        "only the resolved file changed"
+    );
+}
+
 // ===========================================================================
 // PX-119: children, the merge tools through a real run, and the completion gate
 // ===========================================================================

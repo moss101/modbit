@@ -38816,8 +38816,19 @@
    ],
    "task_card": "docs/62_PRODUCT_EXTENSION_REQUIREMENTS_TASKS_AND_QUALIFICATIONS.md#px-119",
    "audit_at_adoption": "DOCUMENTED-ONLY; no product caller present",
-   "status": "NOT_STARTED",
-   "evidence": []
+   "status": "REAL_TESTING",
+   "evidence": [
+    "artifact:evidence/m10/PX-119/TASK_CARD.md",
+    "test:services/modbit-core/tests/worktrees_px.rs::px_119_a_parent_merges_two_conflicting_children_through_a_real_run",
+    "test:services/modbit-core/tests/worktrees_px.rs::px_119_a_merge_needs_a_clean_target_and_an_approval",
+    "test:services/modbit-core/tests/worktrees_px.rs::px_119_two_branches_conflict_the_resolution_is_verified_and_every_merge_has_a_receipt",
+    "test:services/modbit-core/tests/worktrees_px.rs::qual_px_119_an_external_sigkill_while_git_holds_a_conflicted_merge_resumes_it_whole",
+    "test:services/modbit-core/tests/worktrees_px.rs::px_119_a_parent_cannot_complete_beside_an_unintegrated_child_until_it_is_merged_or_discarded",
+    "artifact:evidence/m10/PX-119/worktrees_px-2026-11-30.txt",
+    "artifact:evidence/m10/PX-119/mutation-check-2026-11-30.txt",
+    "artifact:evidence/m10/PX-119/clippy-2026-11-30.log"
+   ],
+   "status_changed_on": "2026-11-30T18:17:08Z"
   },
   {
    "id": "PX-120",
