@@ -1,0 +1,19 @@
+# PX-153 resume refusal: the new real-Core test on the code before the fix
+# base: origin/main at 06d7cafb (the test file changed, the product code not yet), macOS arm64, 2026-11-30
+# cargo test -p modbit-core --test run_control qual_px_153_a_refusal_given_while_the_run_is_down
+running 1 test
+modbit-core: recovery complete: boot_generation=1 events_verified=0 aggregates=0 projections_rebuilt=false sessions=0 tasks=0 in 0ms
+modbit-core: recovery complete: boot_generation=2 events_verified=95 aggregates=21 projections_rebuilt=false sessions=1 tasks=1 in 5ms
+modbit-core: suspended 1 running task(s) after restart
+modbit-core: reattached to the terminal broker a previous Core left alive
+test qual_px_153_a_refusal_given_while_the_run_is_down_is_replayed_and_parks has been running for over 60 seconds
+qual_px_153_a_refusal_given_while_the_run_is_down_is_replayed_and_parks --- FAILED
+failures:
+---- qual_px_153_a_refusal_given_while_the_run_is_down_is_replayed_and_parks stdout ----
+thread 'qual_px_153_a_refusal_given_while_the_run_is_down_is_replayed_and_parks' (1136837) panicked at services/modbit-core/tests/run_control.rs:4396:5:
+the refused call is replayed from the log, not proposed and asked again: ["CapacityTicketGranted", "TaskResumed", "RunResumed", "AgentNodeTransitioned", "ProtocolStateResumed", "RequestProfiled", "TurnPrepared", "ToolCallProposed", "ToolCallValidated", "ToolCallApprovalRequested", "ApprovalRequested", "TaskWaiting"]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+failures:
+    qual_px_153_a_refusal_given_while_the_run_is_down_is_replayed_and_parks
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 28 filtered out; finished in 123.78s
+error: test failed, to rerun pass `-p modbit-core --test run_control`

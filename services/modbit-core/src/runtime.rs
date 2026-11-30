@@ -3278,17 +3278,39 @@ async fn run_loop(
     let dangling = dangling_calls(&transcript);
     let mut resume_calls: Option<Vec<(String, String, String)>> = None;
     let mut resume_state: Option<modbit_protocol_state::ProtocolState> = None;
+    // A dangling call the log finished while the run was not running (a
+    // refusal given before it resumed): re-entered by its recorded id, so its
+    // outcome is replayed and it is neither asked nor run again.
+    let mut resume_finished: Vec<crate::protocol::FinishedCall> = Vec::new();
     if !dangling.is_empty() {
-        let pstate = crate::protocol::reconstruct(&*core.store.lock().await, &task.task_id);
+        let (pstate, finished) = {
+            // One read of the log for both: a refusal can land in between.
+            let store = core.store.lock().await;
+            let pstate = crate::protocol::reconstruct(&store, &task.task_id);
+            let finished =
+                crate::protocol::finished_calls(&store, &task.task_id, run_id, &dangling);
+            (pstate, finished)
+        };
         let boundary = pstate.boundary(Some(run_id));
         let ids: Vec<String> = dangling
             .iter()
             .filter_map(|(c, n, a)| {
+                let hash = modbit_tools::arguments_hash(a)?;
                 pstate
-                    .find_call(run_id, c, n, &modbit_tools::arguments_hash(a)?)
-                    .map(|p| p.tool_call_id.to_string())
+                    .find_call(run_id, c, n, &hash)
+                    .map(|p| p.tool_call_id)
+                    .or_else(|| {
+                        finished
+                            .iter()
+                            .find(|f| {
+                                f.call_id == *c && f.tool_name == *n && f.arguments_hash == hash
+                            })
+                            .map(|f| f.tool_call_id)
+                    })
+                    .map(|id| id.to_string())
             })
             .collect();
+        resume_finished = finished;
         let mut store = core.store.lock().await;
         let _ = append(
             &mut store,
@@ -4114,6 +4136,13 @@ async fn run_loop(
         // re-entered by id; the model is not invoked again for them.
         // Calls a resumed run re-enters were answered by a model before.
         let resuming_calls = resume_calls.is_some();
+        // Only the calls this resumed round re-enters can be finished ones; a
+        // later call that happens to repeat one of them is a new call.
+        let finished_now: Vec<crate::protocol::FinishedCall> = if resuming_calls {
+            std::mem::take(&mut resume_finished)
+        } else {
+            Vec::new()
+        };
         let (text, calls) = if let Some(calls) = resume_calls.take() {
             (String::new(), calls)
         } else {
@@ -6315,6 +6344,7 @@ async fn run_loop(
                                             let projected = projected_names.clone();
                                             let resume = crate::protocol::resumed_call(
                                                 &resume_state,
+                                                &finished_now,
                                                 run_id,
                                                 cid,
                                                 n,
@@ -6367,6 +6397,7 @@ async fn run_loop(
                                         &round_int,
                                         crate::protocol::resumed_call(
                                             &resume_state,
+                                            &finished_now,
                                             run_id,
                                             &call_id,
                                             &name,
