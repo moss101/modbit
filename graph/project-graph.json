@@ -36571,13 +36571,16 @@
    ],
    "task_card": "docs/62_PRODUCT_EXTENSION_REQUIREMENTS_TASKS_AND_QUALIFICATIONS.md#px-059",
    "audit_at_adoption": "DOCUMENTED-ONLY; no product caller present",
-   "status": "REAL_TESTING",
+   "status": "E2E_PROVEN",
    "evidence": [
     "commit:d10d46d7",
     "run:38990216920",
     "test:services/modbit-core/tests/run_control.rs::qual_px_059_the_categories_sum_to_the_provider_reported_total_and_the_window_is_the_models",
     "test:services/modbit-core/tests/run_control.rs::qual_px_059_without_a_provider_count_the_total_is_the_estimate_and_says_so",
-    "test:services/modbit-core/tests/run_control.rs::qual_px_059_rules_and_memory_the_request_carries_are_counted_in_their_own_categories"
+    "test:services/modbit-core/tests/run_control.rs::qual_px_059_rules_and_memory_the_request_carries_are_counted_in_their_own_categories",
+    "run:gha-46300039266",
+    "artifact:benchmarks/live-results/live-core/46300039266/px059-accounting.json",
+    "artifact:evidence/m10/PX-059/TASK_CARD.md"
    ],
    "notes": [
     {
@@ -36588,7 +36591,7 @@
     }
    ],
    "owner_agent": "graph-integrator",
-   "status_changed_on": "2026-10-17T06:34:55Z"
+   "status_changed_on": "2026-11-29T19:58:27Z"
   },
   {
    "id": "PX-060",
@@ -38766,10 +38769,14 @@
    ],
    "task_card": "docs/62_PRODUCT_EXTENSION_REQUIREMENTS_TASKS_AND_QUALIFICATIONS.md#px-118",
    "audit_at_adoption": "DOCUMENTED-ONLY; no product caller present",
-   "status": "REAL_TESTING",
-   "evidence": [],
+   "status": "E2E_PROVEN",
+   "evidence": [
+    "run:gha-46304044194",
+    "artifact:benchmarks/live-results/live-core/46304044194/px118-worktree.json",
+    "artifact:evidence/m10/PX-118/TASK_CARD.md"
+   ],
    "owner_agent": "claude",
-   "status_changed_on": "2026-10-23T15:45:32Z"
+   "status_changed_on": "2026-11-29T20:28:31Z"
   },
   {
    "id": "PX-119",

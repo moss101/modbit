@@ -533,6 +533,21 @@ fn of_kind<'a>(events: &'a [Ev], kind: &str) -> Vec<&'a Ev> {
     events.iter().filter(|e| e.kind == kind).collect()
 }
 
+/// How many calls of these tools succeeded. `ToolCallSucceeded` carries only
+/// its result; the tool's name is on the call's `ToolCallProposed`, which has
+/// the same aggregate (the tool call id).
+fn succeeded_calls_of(events: &[Ev], tools: &[&str]) -> usize {
+    let ids: std::collections::HashSet<&[u8]> = of_kind(events, "ToolCallProposed")
+        .into_iter()
+        .filter(|e| tools.contains(&payload_str(e, "tool_name").as_str()))
+        .map(|e| e.aggregate.as_slice())
+        .collect();
+    of_kind(events, "ToolCallSucceeded")
+        .iter()
+        .filter(|e| ids.contains(e.aggregate.as_slice()))
+        .count()
+}
+
 /// The text of one stream's deltas in order; panics unless they are contiguous.
 fn stream_text(deltas: &[&Ev]) -> String {
     let mut out = String::new();
@@ -2599,6 +2614,29 @@ async fn spawn_approver_for(
     generation: Option<u64>,
     allow: fn(&str) -> bool,
 ) -> (tokio::task::JoinHandle<()>, Approved) {
+    spawn_decider_for(core, session, generation, allow, true).await
+}
+
+/// Declines, as a person does from the card, every approval of a tool for
+/// which `which` holds. A leg whose acceptance is not about the approval
+/// uses it so that an effect the model chose to ask for (a deletion, say)
+/// is answered and the run goes on instead of waiting for nobody.
+async fn spawn_decliner_for(
+    core: &CoreProcess,
+    session: &Id,
+    generation: Option<u64>,
+    which: fn(&str) -> bool,
+) -> (tokio::task::JoinHandle<()>, Approved) {
+    spawn_decider_for(core, session, generation, which, false).await
+}
+
+async fn spawn_decider_for(
+    core: &CoreProcess,
+    session: &Id,
+    generation: Option<u64>,
+    allow: fn(&str) -> bool,
+    approve: bool,
+) -> (tokio::task::JoinHandle<()>, Approved) {
     let approved: Approved = Arc::new(Mutex::new(Vec::new()));
     let log = Arc::clone(&approved);
     let mut c = core.client().await;
@@ -2631,8 +2669,12 @@ async fn spawn_approver_for(
                             "ResolveApproval",
                             ResolveApproval {
                                 approval_id: Some(id),
-                                approve: true,
-                                reason: "live leg: the person approves this tool".into(),
+                                approve,
+                                reason: if approve {
+                                    "live leg: the person approves this tool".into()
+                                } else {
+                                    "live leg: the person declines this effect".into()
+                                },
                                 intent_hash: a.intent_hash.clone(),
                             }
                             .encode_to_vec(),
@@ -2849,6 +2891,15 @@ async fn leg_px118_worktree(env: Arc<LiveEnv>) {
         !of_kind(&ev, "FileChanged").is_empty(),
         "no FileChanged on the log",
     );
+    // QUAL-PX-118: the isolated task also runs shell commands and tests (the
+    // shell is bound to the worktree root; the checkout checks above hold).
+    let commands = succeeded_calls_of(&ev, &["shell.exec", "test.run"]);
+    leg.count("commands_the_model_ran_in_the_worktree", commands);
+    leg.check(
+        "the_model_ran_a_command_in_the_worktree",
+        commands >= 1,
+        "no shell.exec or test.run call of the task succeeded",
+    );
     // Escapes are refused at the Kernel.
     let r = fx
         .invoke(
@@ -2903,6 +2954,11 @@ async fn leg_px118_worktree(env: Arc<LiveEnv>) {
         .path()
         .join("worktrees")
         .join(uuid_text(&second.value));
+    // Nothing in this phase is about approvals, so an effect the model asks
+    // for (run 45221342126 asked to delete with shell.exec before writing
+    // anything, and waited for nobody) is declined as a person would, and the
+    // run goes on. Every decline is recorded.
+    let (decliner, declined) = spawn_decliner_for(&fx.core, &fx.session, fx.g, |_| true).await;
     let feed = collect_live(&fx.core, &fx.session, 0).await;
     fx.start(&second, 25, 6).await;
     until_events(&feed, 180, "the first file", |e| {
@@ -2912,6 +2968,7 @@ async fn leg_px118_worktree(env: Arc<LiveEnv>) {
     })
     .await;
     drop(feed);
+    decliner.abort();
     fx.restart().await;
     let view2 = fx.task_view(&second).await;
     leg.check(
@@ -2919,8 +2976,14 @@ async fn leg_px118_worktree(env: Arc<LiveEnv>) {
         same_dir(&view2.workspace_root, &wt2) && view2.isolation == TaskIsolation::Worktree as i32,
         view2.workspace_root.clone(),
     );
+    let (decliner2, declined2) = spawn_decliner_for(&fx.core, &fx.session, fx.g, |_| true).await;
     fx.start(&second, 25, 6).await;
     let st = fx.wait(&second, 360).await;
+    decliner2.abort();
+    leg.count(
+        "approvals_declined_in_the_second_task",
+        declined.lock().unwrap().len() + declined2.lock().unwrap().len(),
+    );
     leg.check("second_run_ended", !st.loop_alive, format!("{st:?}"));
     let in_wt = (1..=4)
         .filter(|i| wt2.join(format!("f{i}.txt")).exists())
@@ -3859,7 +3922,7 @@ async fn compaction_run(
     }
     let mut fx = Fx::with_env(env, &repo_files, &extra).await;
     let goal = format!(
-        "First call plan.update once (outcome: read the files, expected_files: an empty list). Then read the chain of files that starts at {}: call fs.read on it with max_bytes 60000; its first line, NEXT-FILE:, names the next file to read the same way. Follow the chain one file at a time until a file says it is the last, and call no other tool. Do not skip any. When you have read them all, finish with task.complete whose summary states the code word that follows NEEDLE-CODEWORD: in one of them and one sentence on what the last file contains.",
+        "First call plan.update once (outcome: read the files, expected_files: an empty list). Then read the chain of files that starts at {}: call fs.read on it with max_bytes 60000; its first line, NEXT-FILE:, names the next file to read the same way. Follow the chain one file at a time until a file says it is the last. The only other tool you may call is artifact.range, to fetch the exact text of an earlier read that your context no longer holds (your context summary names its ref). Do not skip any. When you have read them all, finish with task.complete whose summary states the code word that follows NEEDLE-CODEWORD: in one of them and one sentence on what the last file contains.",
         files[0].0
     );
     let task = fx.task(&goal).await;
@@ -4027,10 +4090,9 @@ async fn leg_px109_compaction(env: Arc<LiveEnv>) {
         String::from_utf8_lossy(&stored).contains("part 01 line 0000"),
         format!("{} bytes", stored.len()),
     );
-    let pointer_uses = of_kind(&run.events, "ToolCallSucceeded")
-        .iter()
-        .filter(|e| e.payload["tool_name"] == "artifact.range")
-        .count();
+    // Counted by the call's proposal: the success record carries no tool
+    // name, so the old filter on it always counted 0 (run 46300039266).
+    let pointer_uses = succeeded_calls_of(&run.events, &["artifact.range"]);
     leg.count("model_fetches_through_the_pointer", pointer_uses);
     // The accounting after the epoch.
     let v = fx.accounting(&run.task).await;

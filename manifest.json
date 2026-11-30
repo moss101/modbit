@@ -7,7 +7,7 @@
   "scope_rule": "docs/*.md, root *.md except MANIFEST.md, docs/decisions/*.md, graph JSON/Markdown, tools/*.py, evidence payloads; manifests exclude themselves and transient caches",
   "counts": {
     "docs": 97,
-    "root_and_tooling": 2543,
+    "root_and_tooling": 2546,
     "docs_bytes": 2409927
   },
   "sections": [
@@ -2490,8 +2490,8 @@
     },
     {
       "path": "evidence/m10/PX-059/TASK_CARD.md",
-      "bytes": 1857,
-      "sha256": "6da8a69dd57a453cc0fe9b44c60ef54806189bdfa53d9c2642b1c225db886cf5"
+      "bytes": 3097,
+      "sha256": "4586fa670365e8965514768f37edd7c3be40ee9609239c455cb919357c15a993"
     },
     {
       "path": "evidence/m10/PX-059/clippy.log",
@@ -2984,6 +2984,11 @@
       "sha256": "3c51ba9fcf43c278e57a54df0496ada5a5557ed9bf6152388bb3993e44ba6cef"
     },
     {
+      "path": "evidence/m10/PX-109/TASK_CARD.md",
+      "bytes": 2836,
+      "sha256": "4b8dc2c7c8678ca75a9c89e1ed83c9832ef73327ac81895ecdab14149b43e5ba"
+    },
+    {
       "path": "evidence/m10/PX-110/TASK_CARD.md",
       "bytes": 1923,
       "sha256": "97bb8dfd51de8e460bc0306f0e0385a2ac1a15426f16e3dafad6b6b9c238c923"
@@ -3072,6 +3077,16 @@
       "path": "evidence/m10/PX-117/mutation-check.txt",
       "bytes": 4560,
       "sha256": "b1ba7a9631951ff15859b4f43c5394007983ac2760c32285c9ab3276655fd7de"
+    },
+    {
+      "path": "evidence/m10/PX-118/TASK_CARD.md",
+      "bytes": 4360,
+      "sha256": "fbfcc788aa9af2796cb209619914b9ec8e26c09b9b9af85bab3ea4e2d908728f"
+    },
+    {
+      "path": "evidence/m10/PX-118/clippy-2026-11-29.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "path": "evidence/m10/PX-119/mutation-check.txt",
@@ -13585,8 +13600,8 @@
     },
     {
       "path": "graph/project-graph.json",
-      "bytes": 2650399,
-      "sha256": "2b64617094176c09ebc72f94d97f8cb14e7956fdfd11675fb4fa1e7390ee806b"
+      "bytes": 2650716,
+      "sha256": "4f1e0c44953f8d9b01889a3b4674788de5728887af922f92ca0b3be5aa30ed16"
     },
     {
       "path": "tools/build_graph.py",

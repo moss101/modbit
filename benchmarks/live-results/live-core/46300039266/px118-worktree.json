@@ -1,0 +1,122 @@
+{
+  "checks": [
+    {
+      "detail": "Err((\"ISOLATION_ROOT_UNWRITABLE\", \"the worktree root `/tmp/.tmp7WgsKC/worktrees` cannot be written: File exists (os error 17); nothing was written to the checkout\"))",
+      "name": "unwritable_root_is_a_typed_refusal",
+      "ok": true
+    },
+    {
+      "detail": "the checkout changed",
+      "name": "unwritable_root_wrote_nothing",
+      "ok": true
+    },
+    {
+      "detail": "\"/tmp/.tmp7WgsKC/worktrees/8893aaac-fa0b-97e1-537e-c447bed5c432\"",
+      "name": "worktree_exists",
+      "ok": true
+    },
+    {
+      "detail": "/tmp/.tmp7WgsKC/worktrees/8893aaac-fa0b-97e1-537e-c447bed5c432 / /tmp/.tmpnWnXrh",
+      "name": "task_root_is_the_worktree_not_the_checkout",
+      "ok": true
+    },
+    {
+      "detail": "README.md or notes.txt missing from the worktree",
+      "name": "users_work_was_carried_by_copy",
+      "ok": true
+    },
+    {
+      "detail": "TaskStatus { state: \"ReadyForReview\", wait_reason: \"\", run_state: \"Completed\", loop_alive: false, last_offset: 629, attention_reason: \"\", failure_class: \"\", failure_code: \"\", retryable: false, user_action: \"\", recovery_path: \"\", evidence_refs: [], diagnostic_features: [], user_explanation: \"\", posture: Some(TaskPostureView { task_id: Some(Id { value: [136, 147, 170, 172, 250, 11, 151, 225, 83, 126, 196, 71, 190, 213, 196, 50] }), mode: Agent, mode_offset: 0, mode_in_force: Agent, posture: Some(ModePostureView { effect_ceiling: \"NONE\", allowed_capabilities: [], subagents: true, reproduction_first: false, writes: true }), preference: Some(ExecutionPreferenceView { objective: Unspecified, effort: \"\", service_tier: \"\", pin_endpoint: \"\", pin_model: \"\", offset: 0, applied_offset: 0, effort_applied: \"\", service_tier_applied: \"\" }), routing: Some(RoutingOutcomeView { outcome: \"DIRECT\", reason_code: \"NO_ACTIVE_REGISTRY\", detail: \"no signed registry is active: the direct path dispatches the one binding the task starts with, so an objective cannot select a different one; the preference is recorded, and its effort and tier apply to that binding\", floor_mode: \"\", registry_generation: \"\" }) }) }",
+      "name": "run_ended",
+      "ok": true
+    },
+    {
+      "detail": "[\".modbit/verification.json\", \"README.md\", \"calc.py\", \"notes.txt\", \"test_calc.py\"]",
+      "name": "checkout_tree_identical",
+      "ok": true
+    },
+    {
+      "detail": "HEAD moved",
+      "name": "checkout_head_identical",
+      "ok": true
+    },
+    {
+      "detail": "calc.py in the worktree is the original",
+      "name": "the_worktree_changed",
+      "ok": true
+    },
+    {
+      "detail": "the unit tests fail in the worktree",
+      "name": "the_fix_works_in_the_worktree",
+      "ok": true
+    },
+    {
+      "detail": "no FileChanged on the log",
+      "name": "the_model_changed_files",
+      "ok": true
+    },
+    {
+      "detail": "ToolInvoked { tool_call_id: Some(Id { value: [223, 79, 229, 114, 85, 246, 126, 233, 59, 169, 106, 17, 13, 19, 97, 172] }), status: \"APPLICATION_FAILURE\", structured_output_json: \"null\", stdout_ref: \"\", error_code: \"PATH_OUTSIDE_ROOT\", error_message: \"path `../escape.txt` resolves outside the workspace root (`..` climbs above the root)\", workspace_revision_after: 0, result_ref: \"67d1f7fe981324e303c317134b78f3c3d4c4f342a9163e0d39cbfa0ff4e54671\", approval_id: \"\", effect_receipt_ids: [] }",
+      "name": "dotdot_refused",
+      "ok": true
+    },
+    {
+      "detail": "ToolInvoked { tool_call_id: Some(Id { value: [36, 10, 141, 91, 120, 123, 108, 240, 228, 8, 35, 0, 213, 44, 39, 182] }), status: \"APPLICATION_FAILURE\", structured_output_json: \"null\", stdout_ref: \"\", error_code: \"PATH_OUTSIDE_ROOT\", error_message: \"path `/tmp/.tmpnWnXrh/calc.py` resolves outside the workspace root (absolute path not under the root)\", workspace_revision_after: 0, result_ref: \"662741ac8f3eca92093796dee55b3e4a5750a91ab06107cea70f7b2741d368f5\", approval_id: \"\", effect_receipt_ids: [] }",
+      "name": "absolute_path_into_the_checkout_refused",
+      "ok": true
+    },
+    {
+      "detail": "ToolInvoked { tool_call_id: Some(Id { value: [96, 7, 50, 117, 67, 177, 238, 141, 49, 224, 55, 110, 9, 252, 95, 182] }), status: \"APPLICATION_FAILURE\", structured_output_json: \"null\", stdout_ref: \"\", error_code: \"PATH_OUTSIDE_ROOT\", error_message: \"path `sneaky/calc.py` resolves outside the workspace root (`/tmp/.tmp7WgsKC/worktrees/8893aaac-fa0b-97e1-537e-c447bed5c432/sneaky` resolves to `/tmp/.tmpnWnXrh`)\", workspace_revision_after: 0, result_ref: \"165b422adeecd1eae92d27dd0381fe69cfaef1e53e3eacc4423022335a83398b\", approval_id: \"\", effect_receipt_ids: [] }",
+      "name": "symlink_into_the_checkout_refused",
+      "ok": true
+    },
+    {
+      "detail": "the checkout changed after the escapes",
+      "name": "nothing_reached_the_checkout",
+      "ok": true
+    },
+    {
+      "detail": "/tmp/.tmp7WgsKC/worktrees/ba4e54b7-7fbd-a5bd-d075-574079b7e3e8",
+      "name": "same_worktree_after_the_kill",
+      "ok": true
+    },
+    {
+      "detail": "TaskStatus { state: \"ReadyForReview\", wait_reason: \"\", run_state: \"Completed\", loop_alive: false, last_offset: 1341, attention_reason: \"runtime restarted while the task was running; resume with StartTask\", failure_class: \"INFRASTRUCTURE\", failure_code: \"RESTART_SUSPENDED\", retryable: true, user_action: \"resume with StartTask\", recovery_path: \"the run continues from its last recorded boundary; nothing is repeated\", evidence_refs: [], diagnostic_features: [\"boundary:turn_start\", \"class:infrastructure\", \"code:restart_suspended\", \"retryable\", \"source:restart\"], user_explanation: \"Something the agent depends on could not do its part (RESTART_SUSPENDED). Trying again may succeed. resume with StartTask.\", posture: Some(TaskPostureView { task_id: Some(Id { value: [186, 78, 84, 183, 127, 189, 165, 189, 208, 117, 87, 64, 121, 183, 227, 232] }), mode: Agent, mode_offset: 0, mode_in_force: Agent, posture: Some(ModePostureView { effect_ceiling: \"NONE\", allowed_capabilities: [], subagents: true, reproduction_first: false, writes: true }), preference: Some(ExecutionPreferenceView { objective: Unspecified, effort: \"\", service_tier: \"\", pin_endpoint: \"\", pin_model: \"\", offset: 0, applied_offset: 0, effort_applied: \"\", service_tier_applied: \"\" }), routing: Some(RoutingOutcomeView { outcome: \"DIRECT\", reason_code: \"NO_ACTIVE_REGISTRY\", detail: \"no signed registry is active: the direct path dispatches the one binding the task starts with, so an objective cannot select a different one; the preference is recorded, and its effort and tier apply to that binding\", floor_mode: \"\", registry_generation: \"\" }) }) }",
+      "name": "second_run_ended",
+      "ok": true
+    },
+    {
+      "detail": "no f*.txt in the worktree",
+      "name": "resumed_work_landed_in_the_worktree",
+      "ok": true
+    },
+    {
+      "detail": "a file reached the checkout",
+      "name": "resumed_work_never_in_the_checkout",
+      "ok": true
+    }
+  ],
+  "cost_usd": 0.667266,
+  "counts": {
+    "approvals_declined_in_the_second_task": 1,
+    "file_changes": 2,
+    "files_in_the_worktree_after_resume": 4,
+    "shell_calls_approved_by_the_person": 0
+  },
+  "elapsed_s": 535.205622996,
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai",
+  "input_tokens": 870078,
+  "leg": "worktree",
+  "live": true,
+  "model": "gemini-3.8-flash",
+  "model_calls": 45,
+  "notes": [
+    "the reaper of PX-065 (removes an old terminal worktree, spares the running one) is time-driven and model-independent; it is proven in the scripted suite only"
+  ],
+  "output_tokens": 3922,
+  "passed": true,
+  "row": "px118",
+  "run_id": "46300039266",
+  "started_at_ms": 1795981349240,
+  "stopped_by_cap": false
+}
