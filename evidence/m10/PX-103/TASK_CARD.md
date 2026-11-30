@@ -90,3 +90,17 @@ Moved to REAL_TESTING: the real-Core proof is complete. E2E_PROVEN and COMPLETE 
   - an unattributed hunk that blocks auto-accept.
 - Graph: REAL_TESTING → E2E_PROVEN. COMPLETE follows the merge and a green main CI.
 - The findings above (the harness's goal-keyword refusal, the deny of an outside write to an unplanned file, the stale `RESTART_AWAITING_APPROVAL` attention after completion) stay open as owner notes. They are not acceptance criteria of QUAL-PX-103.
+
+## CI and merge
+
+- PR 258, CI run 46312840306 on head 8fff0709: conclusion success, all 19 jobs green (`ci-run-46312840306.json`).
+- The earlier head d8302fe1 (run 46304283688) failed in two jobs, neither in this row:
+  - The cloud job's sandbox-substrate step could not reach busybox.net, the second time in two days. Head 8fff0709 makes the vmlinux, busybox and chrome-headless-shell downloads in `.github/workflows/ci.yml` retry, with a 30 s connect timeout and five tries 10 s apart. Every file is still checked against its pinned SHA-256.
+  - The macOS rust job hit the intermittent `run_control.rs::qual_px_153_the_count_survives_a_restart_because_it_is_folded_from_the_log`. Its diagnostics show the run proposing a fourth call after the third refusal that follows a restart, instead of parking. That is a PX-153 defect, handed to its own task, and does not touch this row's checks.
+- The same PR adds a reasoned ignore of RUSTSEC-2026-0620 to `deny.toml`. Main's supply-chain job had failed on c7834e7f and 03f66b4b for that advisory. curve25519-dalek 4.1.3 is wrong only on its AVX-512 backend, which needs a nightly build; the pinned toolchain is stable and no build sets target features. The fix is the ed25519-dalek 3 upgrade, which is proposed as its own task.
+- Merged to main as 1663badf (squash), 2026-11-30. The squash title keeps the PR's opening wording "graph REAL_TESTING"; the graph on the merged head reads E2E_PROVEN.
+- Main CI run 46353891185 on 1663badf: conclusion success, every job green, supply chain included (`main-ci-run-46353891185.json`).
+
+## Status
+
+E2E_PROVEN → COMPLETE through `tools/graph.py`, with evidence run:gha-46312840306, run:gha-46353891185, commit:1663badf and the two CI records. No release gate is attested. The three owner notes above stay open.
