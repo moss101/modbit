@@ -4299,6 +4299,120 @@ async fn qual_px_153_the_count_survives_a_restart_because_it_is_folded_from_the_
     }
 }
 
+/// The approvals of `t` that are pending and not among `decided`, once there
+/// is at least one (60 s at most).
+async fn undecided_of(
+    c: &mut Client,
+    session: &Id,
+    t: &Id,
+    decided: &[Vec<u8>],
+    what: &str,
+) -> Vec<modbit_protocol::v1::ApprovalView> {
+    let deadline = Instant::now() + Duration::from_secs(60);
+    loop {
+        let asked: Vec<_> = pending_approvals(c, session)
+            .await
+            .into_iter()
+            .filter(|a| a.task_id.as_ref() == Some(t))
+            .filter(|a| {
+                !decided.contains(
+                    &a.approval_id
+                        .as_ref()
+                        .map(|i| i.value.clone())
+                        .unwrap_or_default(),
+                )
+            })
+            .collect();
+        if !asked.is_empty() {
+            return asked;
+        }
+        assert!(Instant::now() < deadline, "{what} was never asked");
+        tokio::time::sleep(Duration::from_millis(50)).await;
+    }
+}
+
+/// The ordering the restart test above meets by chance, made certain: the
+/// person refuses the third call after the Core restarted and before the run
+/// resumes. The refusal is on the log before the resumed run reads it, so the
+/// run re-enters the call it refused and replays that refusal: it does not
+/// propose the call again under a new id and ask a second time, and the third
+/// refusal in a row parks the task (CI runs 46304283688, 46377831164 and
+/// 46378187552 asked a fourth time and never parked).
+#[tokio::test]
+async fn qual_px_153_a_refusal_given_while_the_run_is_down_is_replayed_and_parks() {
+    let (_repo, root) = plain_repo(&[("a.txt", "alpha\n")]);
+    let (base, _seen) = model(refused_model()).await;
+    let bin = tool_dir();
+    let dir = tempfile::tempdir().unwrap();
+    let env = env_of(&base, &[("PATH", &path_with(&bin))]);
+    let mut core = spawn(dir.path(), &env);
+    let mut c = core.client().await;
+    let (session, g) = session_with_lease(&mut c, 0x10).await;
+    let t = task_for(&mut c, &session, g, &root, 0x11, "g-refused").await;
+
+    start(&mut c, &t, g, "gpt-5-mini", 10).await;
+    let mut decided: Vec<Vec<u8>> = Vec::new();
+    for n in 1..=2 {
+        let asked = undecided_of(&mut c, &session, &t, &decided, &format!("call {n}")).await;
+        decided.push(
+            asked[0]
+                .approval_id
+                .as_ref()
+                .map(|i| i.value.clone())
+                .unwrap_or_default(),
+        );
+        decide(&mut c, &asked[0], false, g).await;
+    }
+    // The third call waits on its approval; the Core dies.
+    undecided_of(&mut c, &session, &t, &decided, "call 3").await;
+    drop(c);
+    core.kill();
+    drop(core);
+
+    let core = spawn(dir.path(), &env);
+    let mut c = core.client().await;
+    let g = lease_again(&mut c, &session).await;
+    // The run is suspended; its third call still asks. The person refuses it
+    // now, before the run resumes.
+    let third = undecided_of(&mut c, &session, &t, &decided, "call 3 after the restart").await;
+    assert_eq!(third.len(), 1, "one call waits across the restart");
+    decide(&mut c, &third[0], false, g).await;
+    let before_resume = replay(&core, &session).await.len();
+    start(&mut c, &t, g, "gpt-5-mini", 10).await;
+    wait_task(&mut c, &t, 60).await;
+    let deadline = Instant::now() + Duration::from_secs(60);
+    let events = loop {
+        let events = replay(&core, &session).await;
+        if !attention_notices(&events, &t).is_empty() || Instant::now() >= deadline {
+            break events;
+        }
+        tokio::time::sleep(Duration::from_millis(250)).await;
+    };
+    let after_resume: Vec<String> = events[before_resume..]
+        .iter()
+        .filter(|e| e["task_id"] == hex_id(&t))
+        .filter_map(|e| e["event_type"].as_str().map(str::to_owned))
+        .collect();
+    assert!(
+        !after_resume
+            .iter()
+            .any(|k| k == "ToolCallProposed" || k == "ApprovalRequested"),
+        "the refused call is replayed from the log, not proposed and asked again: {after_resume:?}"
+    );
+    assert_eq!(
+        attention_notices(&events, &t).len(),
+        1,
+        "two refusals before the restart and one while it was down make three: parked once; after the resume: {after_resume:?}"
+    );
+    assert!(
+        pending_approvals(&mut c, &session)
+            .await
+            .iter()
+            .all(|a| a.task_id.as_ref() != Some(&t)),
+        "nothing of the task is left asking"
+    );
+}
+
 // =====================================================================
 // PX-152
 // =====================================================================

@@ -656,9 +656,12 @@ A dossier package is valid only if every path below exists with the listed SHA-2
 | `evidence/m10/PX-152/ci-run-42455710101.json` | retained evidence | 2064 | `b60a108049f4309b4e26468390854f23ec06c70ad445b9e264a876452c017415` |
 | `evidence/m10/PX-152/rust-tests-2026-11-08.txt` | retained evidence | 3745 | `97fc46c99d4afe178ea9a19615b7a3e22662d19ae1f3dee85b3b462e5f4e9a2f` |
 | `evidence/m10/PX-152/rust-tests.txt` | retained evidence | 49004 | `efe82e4127e8ec867520fb82ff8b81d723277022abafb032916a9bc54961938e` |
-| `evidence/m10/PX-153/TASK_CARD.md` | retained evidence | 1314 | `4b0360cc13212e99dfd5738d914656ec38e6d056312a7bfe6c0bcf9297315145` |
+| `evidence/m10/PX-153/TASK_CARD.md` | retained evidence | 4569 | `bce4912c9abaae258db42047b856e56ea1f8ac34f8e38c80ade4d380e25a4d78` |
 | `evidence/m10/PX-153/ci-per-os-42384475339.txt` | retained evidence | 1097 | `55a11e96a9fd9d19c3c8cb0cfa98ca2f251810d57c65d83030c64aae1abc0f6d` |
 | `evidence/m10/PX-153/ci-run-42384475339.json` | retained evidence | 1462 | `d86206b83d32013225bab8761c3be43e0242c7cf1c6a04031f6629ac5d4d1bbe` |
+| `evidence/m10/PX-153/clippy-2026-11-30.log` | retained evidence | 81 | `20f2c602901e8a4bb478a44c057a459fc36c4da35215e3b7146fcf15bf540dd4` |
+| `evidence/m10/PX-153/resume-refusal-after-fix.txt` | retained evidence | 8506 | `52463298465e5a0707a5db988aef7b7e94ea70077ba3f93846a7a9e277f81df7` |
+| `evidence/m10/PX-153/resume-refusal-before-fix.txt` | retained evidence | 1793 | `ed17978cd44832a228fd9f9e71371a3053162eafc0c5c48fbdc8a7683bb366ca` |
 | `evidence/m10/PX-153/rust-tests.txt` | retained evidence | 49004 | `efe82e4127e8ec867520fb82ff8b81d723277022abafb032916a9bc54961938e` |
 | `evidence/m10/PX-155/TASK_CARD.md` | retained evidence | 2982 | `e0a08728e4200cf1c3fd47ed4e59f5ff311321375fdd65317b838b1bfa3dd697` |
 | `evidence/m10/PX-155/ci-run-40636221020.json` | retained evidence | 59119 | `e23150a23aca7e7cea8d31b3bf42598ef4eb1436c8d906eb89ef5f65e57d55a4` |
@@ -2662,8 +2665,8 @@ A dossier package is valid only if every path below exists with the listed SHA-2
 | `evidence/zcode-ui/reference/zcode-colors-rgba.json` | retained evidence | 18690 | `76372c3edbcd50fe596d5e4b7fcd7991adab9686588ddc578a728afa24b4f028` |
 | `evidence/zcode-ui/reference/zcode-computed.json` | retained evidence | 718674 | `9ae8821ce72aa0fff3be44aacd0f4c9d995465c54bad7f17d1a81f92841d1c2d` |
 | `evidence/zcode-ui/reference/zcode-tokens-resolved.json` | retained evidence | 30635 | `066725c00059a05d073fbcdac9a8d965eab05f05c1f5df16e654854ff3e22b91` |
-| `graph/PROJECT_GRAPH.md` | human view of the graph | 47982 | `cbc275fa22797ff08e1368ef8289f9186051cfb7b487d18448bcfed07d02e706` |
-| `graph/project-graph.json` | project driver graph with live status | 2650716 | `4f1e0c44953f8d9b01889a3b4674788de5728887af922f92ca0b3be5aa30ed16` |
+| `graph/PROJECT_GRAPH.md` | human view of the graph | 47982 | `9a8bf288599c1ea45cb1a617398dc513dbd2af8cea202f8ba5982cb28eab606b` |
+| `graph/project-graph.json` | project driver graph with live status | 2651866 | `7f9fb65fbd86c083596105623678121d23f3864a60e759d80cddab7b7f343953` |
 | `tools/build_graph.py` | regenerates graph structure from docs | 69551 | `75bcc309c03df0b898705f3bf58a8c289431dc60cbaf52e1c38f4c5d41d06dd7` |
 | `tools/build_manifest.py` | regenerates this manifest | 14871 | `b35f87f995ebea778ef5002f42c4dcb2f195f303ae121d7b4d73070d95d665b7` |
 | `tools/check_dossier.py` | integrity gate | 18887 | `1bd2634078a0c20b34a565ccf0f6d9061e83bd0945b7bf719ac137611e3fcf35` |

@@ -1,0 +1,1 @@
+clippy exit 0: cargo clippy --locked -p modbit-core --all-targets -- -D warnings

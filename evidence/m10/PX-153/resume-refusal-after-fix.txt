@@ -1,0 +1,68 @@
+# PX-153 resume refusal: after the fix (protocol.rs finished_calls/replayable, runtime.rs resume), macOS arm64, 2026-11-30
+## PX-153 suite (run_control qual_px_153*)
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 25 filtered out; finished in 6.12s
+## the four PX-153 restart and park tests, 20 repetitions
+repeats: pass=20 fail=0
+## cargo test -p modbit-core (whole crate; stops at the first failing binary)
+     Running unittests src/main.rs -> test result: ok. 108 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.92s
+     Running tests/automations_px.rs -> test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 19.96s
+     Running tests/background_wake.rs -> test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.23s
+     Running tests/checkpoints_px.rs -> test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 34.75s
+     Running tests/composer_catalog.rs -> test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+     Running tests/context_rules_pack.rs -> test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 40.60s
+     Running tests/execd_object_store.rs -> test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.51s
+     Running tests/live_core.rs -> test result: ok. 18 passed; 0 failed; 17 ignored; 0 measured; 0 filtered out; finished in 26.38s
+     Running tests/live_core_harness.rs -> test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+     Running tests/memory_graph_index.rs -> test result: ok. 20 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 9.56s
+     Running tests/projects_px.rs -> test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.35s
+     Running tests/provider_data_resume.rs -> test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.04s
+     Running tests/px_048_changes.rs -> test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.19s
+     Running tests/px_049_session_end.rs -> test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.77s
+     Running tests/px_060_budget_policy.rs -> test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.19s
+     Running tests/px_103_hunks.rs -> test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.35s
+     Running tests/px_106_customize.rs -> test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.60s
+     Running tests/px_114_projection.rs -> test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.15s
+     Running tests/px_114_trial.rs -> test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 25.30s
+     Running tests/px_115_mcp.rs -> test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.57s
+     Running tests/px_117_hooks.rs -> test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.46s
+     Running tests/px_125_forge.rs -> test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.23s
+     Running tests/px_125_live.rs -> test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/px_130_broker.rs -> test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.49s
+     Running tests/px_131_epoch.rs -> test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.95s
+     Running tests/px_132_services.rs -> test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 17.25s
+     Running tests/px_134_activation.rs -> test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.80s
+     Running tests/px_135_adversarial_gate.rs -> test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.67s
+     Running tests/px_135_live.rs -> test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 51.64s
+     Running tests/px_136_paired.rs -> test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.39s
+     Running tests/px_139_otel.rs -> test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 29.54s
+     Running tests/px_148_hardening.rs -> test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.53s
+     Running tests/px_155_context_overflow.rs -> test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.19s
+     Running tests/px_156_parked_time.rs -> test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.29s
+     Running tests/px_158_image_tokens.rs -> test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.87s
+     Running tests/px_161_parallel_reads.rs -> test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.78s
+     Running tests/px_171_faults.rs -> test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.64s
+     Running tests/px_210_next_prompt.rs -> test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.14s
+     Running tests/px_211_pull_request_state.rs -> test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.12s
+     Running tests/px_212_auto_fix.rs -> test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.44s
+     Running tests/px_213_merge_when_ready.rs -> test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.77s
+     Running tests/px_214_reviewer_findings.rs -> test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.00s
+     Running tests/px_browser_runtime.rs -> test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.00s
+     Running tests/px_computer.rs -> test result: ok. 52 passed; 0 failed; 8 ignored; 0 measured; 0 filtered out; finished in 79.65s
+     Running tests/run_control.rs -> test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 15.93s
+     Running tests/slash_inventory.rs -> test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+     Running tests/stream_transcript.rs -> test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 17.24s
+     Running tests/surface_protocol.rs -> test result: FAILED. 204 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 219.82s
+4 failures, all in surface_protocol.rs:
+test m3_4_headless_language_service_bridge_serves_diagnostics_symbols_references_and_definitions ... FAILED
+test qual_ev_0070_diagnostic_change_window_evaluates_only_the_changed_region ... FAILED
+test qual_px_027_language_tier_suites_run_on_real_fixtures_and_a_tier_is_only_a_recorded_pass ... FAILED
+test qual_px_018_repair_attempts_are_recorded_bounded_reverted_when_worsened_and_escalate_on_equivalence ... FAILED
+- three need ../../node_modules for pyright; this worktree has no pnpm install (NotFound at the canonicalize)
+- qual_px_018 failed once under load (the dossier tests ran alongside) and passed 6 of 6 alone afterwards
+## the binaries after surface_protocol, --no-fail-fast
+     Running tests/task_modes.rs -> test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.62s
+     Running tests/terminal_stream.rs -> test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 41.91s
+     Running tests/update_cli.rs -> test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+     Running tests/wave6_core_gaps.rs -> test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 16.87s
+     Running tests/workspace_files.rs -> test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+     Running tests/worktrees_px.rs -> test result: ok. 41 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 33.04s

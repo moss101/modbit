@@ -40092,7 +40092,7 @@
    "related_requirements": [],
    "task_card": "docs/62_PRODUCT_EXTENSION_REQUIREMENTS_TASKS_AND_QUALIFICATIONS.md#px-153",
    "audit_at_adoption": "DOCUMENTED-ONLY; no product caller present",
-   "status": "COMPLETE",
+   "status": "REAL_TESTING",
    "evidence": [
     "artifact:evidence/m10/PX-153/TASK_CARD.md",
     "commit:a977c779",
@@ -40100,7 +40100,10 @@
     "run:42384475339",
     "artifact:evidence/m10/PX-153/ci-run-42384475339.json",
     "artifact:evidence/m10/PX-153/ci-per-os-42384475339.txt",
-    "commit:bc505574"
+    "commit:bc505574",
+    "artifact:evidence/m10/PX-153/resume-refusal-before-fix.txt",
+    "artifact:evidence/m10/PX-153/resume-refusal-after-fix.txt",
+    "test:services/modbit-core/tests/run_control.rs::qual_px_153_a_refusal_given_while_the_run_is_down_is_replayed_and_parks"
    ],
    "notes": [
     {
@@ -40120,9 +40123,27 @@
      "from": "E2E_PROVEN",
      "to": "COMPLETE",
      "note": "On main since 76050ad7 (#156); proven on CI run 42384475339 at a head merged as bc505574"
+    },
+    {
+     "at": "2026-11-30T09:56:41Z",
+     "from": "COMPLETE",
+     "to": "IMPLEMENTING",
+     "note": "Regression (docs/93 backward move): a refusal given after a restart and before the resumed run read the log was asked again under a new tool call id and the run never parked; CI runs 46304283688, 46377831164, 46378187552. Fix in protocol.rs finished_calls/replayable and runtime.rs resume; see TASK_CARD.md 'Reopened 2026-11-30'."
+    },
+    {
+     "at": "2026-11-30T09:56:41Z",
+     "from": "IMPLEMENTING",
+     "to": "WIRED",
+     "note": "the resumed run's production path (run_loop resume, resumed_call, execute_tool_call exactly-once replay) carries the fix"
+    },
+    {
+     "at": "2026-11-30T09:56:41Z",
+     "from": "WIRED",
+     "to": "REAL_TESTING",
+     "note": "real Core: the new ordering test fails before the fix and passes after; the PX-153 suite 20 of 20"
     }
    ],
-   "status_changed_on": "2026-11-07T17:03:24Z"
+   "status_changed_on": "2026-11-30T09:56:41Z"
   },
   {
    "id": "PX-155",

@@ -293,6 +293,7 @@ pub(crate) fn user_verdict(
 /// re-enter, when its intent is the recorded one.
 pub(crate) fn resumed_call(
     state: &Option<ProtocolState>,
+    finished: &[FinishedCall],
     run: RunId,
     call_id: &str,
     tool_name: &str,
@@ -309,6 +310,91 @@ pub(crate) fn resumed_call(
             )
         })
         .map(|c| c.tool_call_id)
+        .or_else(|| {
+            finished
+                .iter()
+                .find(|f| {
+                    f.call_id == call_id && f.tool_name == tool_name && f.arguments_hash == hash
+                })
+                .map(|f| f.tool_call_id)
+        })
+}
+
+/// A call the resumed run's transcript still waits on that the log has
+/// already finished.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub(crate) struct FinishedCall {
+    /// The model's call id in the assistant message.
+    pub call_id: String,
+    /// Tool.
+    pub tool_name: String,
+    /// Hash of the arguments.
+    pub arguments_hash: String,
+    /// The call as recorded.
+    pub tool_call_id: ToolCallId,
+}
+
+/// The dangling calls of a resumed run that the log already finished
+/// (docs/19 resume; M4.6 exactly once). The protocol state holds only the
+/// calls still open, and the transcript only the results the run loop
+/// recorded, so a call that finished while its run was not running is in
+/// neither: a person refused its approval after the Core restarted and before
+/// the run resumed (the refusal fails the call on the log at once), or the
+/// Core died between a call's outcome and the step that records it. Such a
+/// call is re-entered by its recorded id and the pipeline replays its
+/// outcome. Under a new id it would be proposed, asked and run again, and a
+/// refusal would be asked a second time (PX-153: the run then never parked).
+pub(crate) fn finished_calls(
+    store: &EventStore,
+    task: &TaskId,
+    run: RunId,
+    dangling: &[(String, String, String)],
+) -> Vec<FinishedCall> {
+    let Ok(calls) = store.tool_calls_for_task(task) else {
+        return vec![];
+    };
+    dangling
+        .iter()
+        .filter_map(|(call_id, tool_name, arguments_json)| {
+            let hash = modbit_tools::arguments_hash(arguments_json)?;
+            calls
+                .iter()
+                .rev()
+                .find(|c| {
+                    c.run_id == Some(run)
+                        && c.call_id.as_deref() == Some(call_id.as_str())
+                        && c.tool_name == *tool_name
+                        && c.arguments_hash == hash
+                        && replayable(store, c)
+                })
+                .map(|c| FinishedCall {
+                    call_id: call_id.clone(),
+                    tool_name: tool_name.clone(),
+                    arguments_hash: hash,
+                    tool_call_id: c.tool_call_id,
+                })
+        })
+        .collect()
+}
+
+/// Whether the pipeline can replay a finished call's outcome as it was. A
+/// success and a cancellation say so themselves; a failure only by its
+/// recorded result or by the refusal or expiry of its approval. A call that
+/// failed before anything ran (a journal failure) has neither, and keeps
+/// running as a new call.
+fn replayable(store: &EventStore, call: &modbit_domain::toolcall::ToolCall) -> bool {
+    use modbit_domain::approval::ApprovalState;
+    match call.state {
+        ToolCallState::Succeeded | ToolCallState::Cancelled => true,
+        ToolCallState::Failed => {
+            call.result_ref.is_some()
+                || matches!(
+                    store.approval_for_call(&call.tool_call_id),
+                    Ok(Some(a)) if matches!(a.state, ApprovalState::Denied | ApprovalState::Expired)
+                )
+        }
+        _ => false,
+    }
 }
 
 /// The outstanding call of unknown outcome the model's `call_id` names, if any.
