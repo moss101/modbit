@@ -7,7 +7,7 @@
   "scope_rule": "docs/*.md, root *.md except MANIFEST.md, docs/decisions/*.md, graph JSON/Markdown, tools/*.py, evidence payloads; manifests exclude themselves and transient caches",
   "counts": {
     "docs": 97,
-    "root_and_tooling": 2553,
+    "root_and_tooling": 2556,
     "docs_bytes": 2409927
   },
   "sections": [
@@ -3585,8 +3585,8 @@
     },
     {
       "path": "evidence/m10/PX-153/TASK_CARD.md",
-      "bytes": 5260,
-      "sha256": "e768af294e4c39fe4ef484e819a417bf750103270377b2b4d4dd2e2622908eec"
+      "bytes": 7090,
+      "sha256": "6607c1b38ad18b45ce955e5528de860ee199cea615d2c4f5eb3ec227d807a3c4"
     },
     {
       "path": "evidence/m10/PX-153/ci-per-os-42384475339.txt",
@@ -3594,14 +3594,29 @@
       "sha256": "55a11e96a9fd9d19c3c8cb0cfa98ca2f251810d57c65d83030c64aae1abc0f6d"
     },
     {
+      "path": "evidence/m10/PX-153/ci-per-os-46409522597.txt",
+      "bytes": 4614,
+      "sha256": "b24faea62679c16203bf1e4fe505af33d7e2ba58348e133a4f0aeb51e6869ab6"
+    },
+    {
       "path": "evidence/m10/PX-153/ci-run-42384475339.json",
       "bytes": 1462,
       "sha256": "d86206b83d32013225bab8761c3be43e0242c7cf1c6a04031f6629ac5d4d1bbe"
     },
     {
+      "path": "evidence/m10/PX-153/ci-run-46409522597.json",
+      "bytes": 65341,
+      "sha256": "3f83846a436ab18aacc3cba319d7ecdc0d47f83f2bc8a1db96f487641d87fcfc"
+    },
+    {
       "path": "evidence/m10/PX-153/clippy-2026-11-30.log",
       "bytes": 81,
       "sha256": "20f2c602901e8a4bb478a44c057a459fc36c4da35215e3b7146fcf15bf540dd4"
+    },
+    {
+      "path": "evidence/m10/PX-153/main-ci-run-46434560537.json",
+      "bytes": 65341,
+      "sha256": "13d9e4d9ec8942a56642d1d9cb8aafa2dd1d5e6e4e6c7136cf6e25cb9661352a"
     },
     {
       "path": "evidence/m10/PX-153/resume-refusal-after-fix.txt",
@@ -13631,12 +13646,12 @@
     {
       "path": "graph/PROJECT_GRAPH.md",
       "bytes": 47982,
-      "sha256": "6c84def5318a4f3c071c2cef733e728e5e92024723aadd5087103ce5070ac3ac"
+      "sha256": "6727c49839cddfe5785deb9a32b3e8e81ead0f885d048a83c1a8efcd08c97997"
     },
     {
       "path": "graph/project-graph.json",
-      "bytes": 2652266,
-      "sha256": "69890148806ca74a038e04242cdd612a7268b32199c772c45b8963ad091c176a"
+      "bytes": 2652549,
+      "sha256": "47709a19316056295cf129d5804ba8227edd7ae42d5d70a6a155fed0730cb111"
     },
     {
       "path": "tools/build_graph.py",

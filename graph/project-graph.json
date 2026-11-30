@@ -40102,7 +40102,7 @@
    "related_requirements": [],
    "task_card": "docs/62_PRODUCT_EXTENSION_REQUIREMENTS_TASKS_AND_QUALIFICATIONS.md#px-153",
    "audit_at_adoption": "DOCUMENTED-ONLY; no product caller present",
-   "status": "REAL_TESTING",
+   "status": "COMPLETE",
    "evidence": [
     "artifact:evidence/m10/PX-153/TASK_CARD.md",
     "commit:a977c779",
@@ -40113,7 +40113,14 @@
     "commit:bc505574",
     "artifact:evidence/m10/PX-153/resume-refusal-before-fix.txt",
     "artifact:evidence/m10/PX-153/resume-refusal-after-fix.txt",
-    "test:services/modbit-core/tests/run_control.rs::qual_px_153_a_refusal_given_while_the_run_is_down_is_replayed_and_parks"
+    "test:services/modbit-core/tests/run_control.rs::qual_px_153_a_refusal_given_while_the_run_is_down_is_replayed_and_parks",
+    "run:gha-46409522597",
+    "artifact:evidence/m10/PX-153/ci-run-46409522597.json",
+    "artifact:evidence/m10/PX-153/ci-per-os-46409522597.txt",
+    "commit:cd8cef6c",
+    "run:gha-46434560537",
+    "commit:41701f54",
+    "artifact:evidence/m10/PX-153/main-ci-run-46434560537.json"
    ],
    "notes": [
     {
@@ -40153,7 +40160,7 @@
      "note": "real Core: the new ordering test fails before the fix and passes after; the PX-153 suite 20 of 20"
     }
    ],
-   "status_changed_on": "2026-11-30T09:56:41Z"
+   "status_changed_on": "2026-11-30T18:06:41Z"
   },
   {
    "id": "PX-155",
