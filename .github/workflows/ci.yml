@@ -140,17 +140,21 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          # Each source is pinned by checksum, so a retry cannot change what is
+          # installed; it only rides out a host that is briefly unreachable
+          # (busybox.net timed out on runs 46283566160 and 46304283688).
+          fetch() { curl -sSfL --connect-timeout 30 --retry 5 --retry-all-errors --retry-delay 10 -o "$1" "$2"; }
           mkdir -p substrate && cd substrate
           gh release download v1.17.0 -R firecracker-microvm/firecracker -p 'firecracker-v1.17.0-x86_64.tgz' --clobber
           echo "06094a1108ae9e82aa4c23a775aa92758f53f1175d422270d9d6162cb9ade558  firecracker-v1.17.0-x86_64.tgz" | sha256sum -c -
           tar xzf firecracker-v1.17.0-x86_64.tgz
           install -m 0755 release-v1.17.0-x86_64/firecracker-v1.17.0-x86_64 firecracker
-          curl -sSfL -o vmlinux https://s3.amazonaws.com/spec.ccfc.min/firecracker-ci/v1.15/x86_64/vmlinux-6.1.155
+          fetch vmlinux https://s3.amazonaws.com/spec.ccfc.min/firecracker-ci/v1.15/x86_64/vmlinux-6.1.155
           echo "e20e46d0c36c55c0d1014eb20576171b3f3d922260d9f792017aeff53af3d4f2  vmlinux" | sha256sum -c -
-          curl -sSfL -o busybox https://busybox.net/downloads/binaries/1.35.0-x86_64-linux-musl/busybox
+          fetch busybox https://busybox.net/downloads/binaries/1.35.0-x86_64-linux-musl/busybox
           echo "6e123e7f3202a8c1e9b1f94d8941580a25135382b99e8d3e34fb858bba311348  busybox" | sha256sum -c -
           # The guest's browser (M8.8): Chrome for Testing's headless shell, pinned and checksummed.
-          curl -sSfL -o chrome-headless-shell-linux64.zip https://storage.googleapis.com/chrome-for-testing-public/153.0.8010.47/linux64/chrome-headless-shell-linux64.zip
+          fetch chrome-headless-shell-linux64.zip https://storage.googleapis.com/chrome-for-testing-public/153.0.8010.47/linux64/chrome-headless-shell-linux64.zip
           echo "7728775cf4a35464cd81c8eea2d44d6d32ccc0bd1edfa75aea7f32d146963d63  chrome-headless-shell-linux64.zip" | sha256sum -c -
           unzip -q chrome-headless-shell-linux64.zip
           ./chrome-headless-shell-linux64/chrome-headless-shell --version

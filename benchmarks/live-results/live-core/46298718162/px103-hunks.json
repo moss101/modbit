@@ -1,0 +1,246 @@
+{
+  "checks": [
+    {
+      "detail": "the run ended (or went silent) without asking to approve a notes-publish call",
+      "name": "run_held_at_the_first_approval",
+      "ok": true
+    },
+    {
+      "detail": "TaskStatus { state: \"Waiting\", wait_reason: \"Approval\", run_state: \"Running\", loop_alive: true, last_offset: 150, attention_reason: \"\", failure_class: \"\", failure_code: \"\", retryable: false, user_action: \"\", recovery_path: \"\", evidence_refs: [], diagnostic_features: [], user_explanation: \"\", posture: Some(TaskPostureView { task_id: Some(Id { value: [89, 101, 199, 139, 185, 55, 167, 223, 124, 41, 208, 79, 210, 53, 154, 74] }), mode: Agent, mode_offset: 0, mode_in_force: Agent, posture: Some(ModePostureView { effect_ceiling: \"NONE\", allowed_capabilities: [], subagents: true, reproduction_first: false, writes: true }), preference: Some(ExecutionPreferenceView { objective: Unspecified, effort: \"\", service_tier: \"\", pin_endpoint: \"\", pin_model: \"\", offset: 0, applied_offset: 0, effort_applied: \"\", service_tier_applied: \"\" }), routing: Some(RoutingOutcomeView { outcome: \"DIRECT\", reason_code: \"NO_ACTIVE_REGISTRY\", detail: \"no signed registry is active: the direct path dispatches the one binding the task starts with, so an objective cannot select a different one; the preference is recorded, and its effort and tier apply to that binding\", floor_mode: \"\", registry_generation: \"\" }) }) }",
+      "name": "run_live_while_the_person_decides",
+      "ok": true
+    },
+    {
+      "detail": "no change.apply call wrote row-02; the calls: [\"change.apply {\\\"op\\\":\\\"edit\\\",\\\"path\\\":\\\"notes.txt\\\",\\\"text_edits\\\":[{\\\"new\\\":\\\"row-02 (change.apply)\\\",\\\"old\\\":\\\"row-02\\\"}]}\", \"shell.exec {\\\"argv\\\":[\\\"sh\\\",\\\"-c\\\",\\\"echo 'row-46 (redirect)' >> notes.txt\\\"]}\", \"shell.exec {\\\"argv\\\":[\\\"sh\\\",\\\"run_tests.sh\\\"]}\", \"shell.exec {\\\"argv\\\":[\\\"notes-publish\\\",\\\"draft\\\"],\\\"inherit_env\\\":true}\"]",
+      "name": "change_apply_route_used",
+      "ok": true
+    },
+    {
+      "detail": "no shell.exec call appended row-46 with >>; the calls: [\"change.apply {\\\"op\\\":\\\"edit\\\",\\\"path\\\":\\\"notes.txt\\\",\\\"text_edits\\\":[{\\\"new\\\":\\\"row-02 (change.apply)\\\",\\\"old\\\":\\\"row-02\\\"}]}\", \"shell.exec {\\\"argv\\\":[\\\"sh\\\",\\\"-c\\\",\\\"echo 'row-46 (redirect)' >> notes.txt\\\"]}\", \"shell.exec {\\\"argv\\\":[\\\"sh\\\",\\\"run_tests.sh\\\"]}\", \"shell.exec {\\\"argv\\\":[\\\"notes-publish\\\",\\\"draft\\\"],\\\"inherit_env\\\":true}\"]",
+      "name": "shell_redirect_route_used",
+      "ok": true
+    },
+    {
+      "detail": "no shell.exec or test.run call ran run_tests.sh; the calls: [\"change.apply {\\\"op\\\":\\\"edit\\\",\\\"path\\\":\\\"notes.txt\\\",\\\"text_edits\\\":[{\\\"new\\\":\\\"row-02 (change.apply)\\\",\\\"old\\\":\\\"row-02\\\"}]}\", \"shell.exec {\\\"argv\\\":[\\\"sh\\\",\\\"-c\\\",\\\"echo 'row-46 (redirect)' >> notes.txt\\\"]}\", \"shell.exec {\\\"argv\\\":[\\\"sh\\\",\\\"run_tests.sh\\\"]}\", \"shell.exec {\\\"argv\\\":[\\\"notes-publish\\\",\\\"draft\\\"],\\\"inherit_env\\\":true}\"]",
+      "name": "test_runner_route_used",
+      "ok": true
+    },
+    {
+      "detail": "notes.txt#0 call 01a228c1-ac89-7ad2-9ecc-f644f5a32f89 tool change.apply basis CHANGE_TRANSACTION attributed true vs call 01a228c1ac897ad29eccf644f5a32f89",
+      "name": "change_apply_hunk_names_its_call",
+      "ok": true
+    },
+    {
+      "detail": "notes.txt#3 call 01a228c1-b6b6-7af0-9144-476b48c8b08d tool shell.exec basis BARRIER_DIFF attributed true vs call 01a228c1b6b67af09144476b48c8b08d",
+      "name": "shell_redirect_hunk_names_its_call",
+      "ok": true
+    },
+    {
+      "detail": "notes.txt#1 call 01a228c1-bf58-7a73-9f3b-04936b8118c9 tool shell.exec basis BARRIER_DIFF attributed true vs call 01a228c1bf587a739f3b04936b8118c9",
+      "name": "test_runner_hunk_names_its_call",
+      "ok": true
+    },
+    {
+      "detail": "03aef4021cbf1a1f8788c99ab22cf3a196e313de221206b74c37d69781519cf0 vs 03aef4021cbf1a1f8788c99ab22cf3a196e313de221206b74c37d69781519cf0",
+      "name": "shown_revision_is_the_file",
+      "ok": true
+    },
+    {
+      "detail": "Err((\"STALE_REVISION\", \"`notes.txt` is at revision 03aef4021cbf1a1f8788c99ab22cf3a196e313de221206b74c37d69781519cf0, the revert was made against fd611b728e7fda802b450bbdbe84ef6e625e2a0b4df4dae2eff07e5442fdcc53; reload the changes\"))",
+      "name": "decision_on_a_moved_revision_refused_stale",
+      "ok": true
+    },
+    {
+      "detail": "Err((\"STALE_HUNK\", \"notes.txt#3 is no longer the hunk that was shown; reload the changes\"))",
+      "name": "decision_on_a_changed_hunk_refused_stale",
+      "ok": true
+    },
+    {
+      "detail": "notes.txt changed",
+      "name": "stale_decisions_wrote_nothing",
+      "ok": true
+    },
+    {
+      "detail": "notes.txt#2 call  tool  basis UNATTRIBUTED attributed false",
+      "name": "outside_write_shown_unattributed",
+      "ok": true
+    },
+    {
+      "detail": "Err((\"UNATTRIBUTED_HUNK\", \"notes.txt#2 cannot be attributed to a tool call; it is never accepted automatically\"))",
+      "name": "auto_accept_of_the_unattributed_hunk_refused",
+      "ok": true
+    },
+    {
+      "detail": "Ok(DecideHunkAck { result: \"ACCEPTED\", path: \"notes.txt\", hunk_index: 0, hunk_digest: \"cee115813ad40a74713a992dc0fc9f8a233c2ca54ae4f30fd6109df79d650f5a\", decision_id: \"2c8b1db7eaa96119c1907ae74f9fbf25\", attributed_call_id: \"01a228c1-ac89-7ad2-9ecc-f644f5a32f89\", attributed_tool: \"change.apply\", run_live: true, agent_notice: \"\", file_revision: \"03aef4021cbf1a1f8788c99ab22cf3a196e313de221206b74c37d69781519cf0\", before_hash: \"\", checkpoint_id: \"\", workspace_revision: 0, offset: 151, replayed: false })",
+      "name": "attributed_hunk_auto_accepted",
+      "ok": true
+    },
+    {
+      "detail": "Ok(DecideHunkAck { result: \"ACCEPTED\", path: \"notes.txt\", hunk_index: 2, hunk_digest: \"502dd7a03c07bad264934af37916241b59f687284b5c2ef13f389c88dc787344\", decision_id: \"c34e0d25aaf6c408b0946939ad7704ba\", attributed_call_id: \"\", attributed_tool: \"\", run_live: true, agent_notice: \"\", file_revision: \"03aef4021cbf1a1f8788c99ab22cf3a196e313de221206b74c37d69781519cf0\", before_hash: \"\", checkpoint_id: \"\", workspace_revision: 0, offset: 152, replayed: false })",
+      "name": "person_may_accept_the_unattributed_hunk_explicitly",
+      "ok": true
+    },
+    {
+      "detail": "notes.txt changed",
+      "name": "accepts_wrote_nothing",
+      "ok": true
+    },
+    {
+      "detail": "Ok(DecideHunkAck { result: \"REJECTED\", path: \"notes.txt\", hunk_index: 3, hunk_digest: \"aa5cb065ded819c368cbee3d456dbb9226fef0737765d140f2007c455cab9e89\", decision_id: \"a43236acf7c5c5ed108275c3d41ac972\", attributed_call_id: \"01a228c1-b6b6-7af0-9144-476b48c8b08d\", attributed_tool: \"shell.exec\", run_live: true, agent_notice: \"[Core notice: a person rejected one hunk of your change] The hunk of `notes.txt` around lines 43-46, written by your tool call 01a228c1-b6b6-7af0-9144-476b48c8b08d (shell.exec), was reverted; the rest of `notes.txt` is unchanged (file revision now 122012929de115672da8599e9430f3275257f4bd687482f232b76a0d012fbb6e). the person's reason: keep the file without the appended row-46; it was not asked for. Read `notes.txt` again before you edit it, and do not re-apply the rejected change unless the person asks.\", file_revision: \"122012929de115672da8599e9430f3275257f4bd687482f232b76a0d012fbb6e\", before_hash: \"03aef4021cbf1a1f8788c99ab22cf3a196e313de221206b74c37d69781519cf0\", checkpoint_id: \"01a228c1-d22b-7742-a73a-e278d8fdd336\", workspace_revision: 3, offset: 157, replayed: false })",
+      "name": "live_reject_accepted",
+      "ok": true
+    },
+    {
+      "detail": "DecideHunkAck { result: \"REJECTED\", path: \"notes.txt\", hunk_index: 3, hunk_digest: \"aa5cb065ded819c368cbee3d456dbb9226fef0737765d140f2007c455cab9e89\", decision_id: \"a43236acf7c5c5ed108275c3d41ac972\", attributed_call_id: \"01a228c1-b6b6-7af0-9144-476b48c8b08d\", attributed_tool: \"shell.exec\", run_live: true, agent_notice: \"[Core notice: a person rejected one hunk of your change] The hunk of `notes.txt` around lines 43-46, written by your tool call 01a228c1-b6b6-7af0-9144-476b48c8b08d (shell.exec), was reverted; the rest of `notes.txt` is unchanged (file revision now 122012929de115672da8599e9430f3275257f4bd687482f232b76a0d012fbb6e). the person's reason: keep the file without the appended row-46; it was not asked for. Read `notes.txt` again before you edit it, and do not re-apply the rejected change unless the person asks.\", file_revision: \"122012929de115672da8599e9430f3275257f4bd687482f232b76a0d012fbb6e\", before_hash: \"03aef4021cbf1a1f8788c99ab22cf3a196e313de221206b74c37d69781519cf0\", checkpoint_id: \"01a228c1-d22b-7742-a73a-e278d8fdd336\", workspace_revision: 3, offset: 157, replayed: false }",
+      "name": "reject_made_while_the_run_is_live",
+      "ok": true
+    },
+    {
+      "detail": "01a228c1-b6b6-7af0-9144-476b48c8b08d shell.exec vs 01a228c1b6b67af09144476b48c8b08d",
+      "name": "reject_names_the_call_that_wrote_the_hunk",
+      "ok": true
+    },
+    {
+      "detail": "[Core notice: a person rejected one hunk of your change] The hunk of `notes.txt` around lines 43-46, written by your tool call 01a228c1-b6b6-7af0-9144-476b48c8b08d (shell.exec), was reverted; the rest of `notes.txt` is unchanged (file revision now 122012929de115672da8599e9430f3275257f4bd687482f232b76a0d012fbb6e). the person's reason: keep the file without the appended row-46; it was not asked for. Read `notes.txt` again before you edit it, and do not re-apply the rejected change unless the person asks.",
+      "name": "notice_carries_the_reason",
+      "ok": true
+    },
+    {
+      "detail": "file 122012929de115672da8599e9430f3275257f4bd687482f232b76a0d012fbb6e expected 122012929de115672da8599e9430f3275257f4bd687482f232b76a0d012fbb6e ack 122012929de115672da8599e9430f3275257f4bd687482f232b76a0d012fbb6e before 03aef4021cbf1a1f8788c99ab22cf3a196e313de221206b74c37d69781519cf0",
+      "name": "exactly_that_hunk_reverted_by_hash",
+      "ok": true
+    },
+    {
+      "detail": "TaskStatus { state: \"Waiting\", wait_reason: \"Approval\", run_state: \"Running\", loop_alive: true, last_offset: 157, attention_reason: \"\", failure_class: \"\", failure_code: \"\", retryable: false, user_action: \"\", recovery_path: \"\", evidence_refs: [], diagnostic_features: [], user_explanation: \"\", posture: Some(TaskPostureView { task_id: Some(Id { value: [89, 101, 199, 139, 185, 55, 167, 223, 124, 41, 208, 79, 210, 53, 154, 74] }), mode: Agent, mode_offset: 0, mode_in_force: Agent, posture: Some(ModePostureView { effect_ceiling: \"NONE\", allowed_capabilities: [], subagents: true, reproduction_first: false, writes: true }), preference: Some(ExecutionPreferenceView { objective: Unspecified, effort: \"\", service_tier: \"\", pin_endpoint: \"\", pin_model: \"\", offset: 0, applied_offset: 0, effort_applied: \"\", service_tier_applied: \"\" }), routing: Some(RoutingOutcomeView { outcome: \"DIRECT\", reason_code: \"NO_ACTIVE_REGISTRY\", detail: \"no signed registry is active: the direct path dispatches the one binding the task starts with, so an objective cannot select a different one; the preference is recorded, and its effort and tier apply to that binding\", floor_mode: \"\", registry_generation: \"\" }) }) }",
+      "name": "run_still_live_and_not_restarted",
+      "ok": true
+    },
+    {
+      "detail": "a remaining hunk lost its call, or the rejected one is still shown",
+      "name": "other_hunks_still_name_their_calls",
+      "ok": true
+    },
+    {
+      "detail": "Err((\"STALE_REVISION\", \"`notes.txt` is at revision 122012929de115672da8599e9430f3275257f4bd687482f232b76a0d012fbb6e, the revert was made against 03aef4021cbf1a1f8788c99ab22cf3a196e313de221206b74c37d69781519cf0; reload the changes\"))",
+      "name": "the_old_revision_is_stale_now",
+      "ok": true
+    },
+    {
+      "detail": "a notice was delivered while the call still waited for its approval",
+      "name": "not_told_before_the_boundary",
+      "ok": true
+    },
+    {
+      "detail": "the run ended (or went silent) without asking for a second notes-publish call",
+      "name": "run_held_at_the_second_approval",
+      "ok": true
+    },
+    {
+      "detail": "notes.txt moved after the reject",
+      "name": "the_rejected_hunk_was_not_redone",
+      "ok": true
+    },
+    {
+      "detail": "the runner's hunk is gone",
+      "name": "runner_hunk_still_shown",
+      "ok": true
+    },
+    {
+      "detail": "Ok(DecideHunkAck { result: \"REJECTED\", path: \"notes.txt\", hunk_index: 1, hunk_digest: \"542b92fdefa01863b513b0dffbfb006c0caccfe5a8ef2cb1fd1d80ffa0545ae9\", decision_id: \"f387b44d392b75d8993abdb1e6101f84\", attributed_call_id: \"01a228c1-bf58-7a73-9f3b-04936b8118c9\", attributed_tool: \"shell.exec\", run_live: true, agent_notice: \"[Core notice: a person rejected one hunk of your change] The hunk of `notes.txt` around lines 21-27, written by your tool call 01a228c1-bf58-7a73-9f3b-04936b8118c9 (shell.exec), was reverted; the rest of `notes.txt` is unchanged (file revision now 76a47793eb29fdcab4386720d3a63bb30bf06c1ba4486fef0fc1f1d391b0855f). the person's reason: leave row-24 as the base has it. Read `notes.txt` again before you edit it, and do not re-apply the rejected change unless the person asks.\", file_revision: \"76a47793eb29fdcab4386720d3a63bb30bf06c1ba4486fef0fc1f1d391b0855f\", before_hash: \"122012929de115672da8599e9430f3275257f4bd687482f232b76a0d012fbb6e\", checkpoint_id: \"01a228c1-ec48-71e3-bb20-04de5aab3953\", workspace_revision: 4, offset: 196, replayed: false })",
+      "name": "second_reject_accepted",
+      "ok": true
+    },
+    {
+      "detail": "76a47793eb29fdcab4386720d3a63bb30bf06c1ba4486fef0fc1f1d391b0855f vs 76a47793eb29fdcab4386720d3a63bb30bf06c1ba4486fef0fc1f1d391b0855f",
+      "name": "second_reject_reverted_exactly_that_hunk",
+      "ok": true
+    },
+    {
+      "detail": "1 decisions, 2 reverts",
+      "name": "after_the_kill_the_decision_is_held_once",
+      "ok": true
+    },
+    {
+      "detail": "76a47793eb29fdcab4386720d3a63bb30bf06c1ba4486fef0fc1f1d391b0855f vs 76a47793eb29fdcab4386720d3a63bb30bf06c1ba4486fef0fc1f1d391b0855f",
+      "name": "after_the_kill_the_file_is_reverted_once",
+      "ok": true
+    },
+    {
+      "detail": "the notice was delivered before the kill",
+      "name": "after_the_kill_not_yet_told",
+      "ok": true
+    },
+    {
+      "detail": "Ok(DecideHunkAck { result: \"REJECTED\", path: \"notes.txt\", hunk_index: 1, hunk_digest: \"542b92fdefa01863b513b0dffbfb006c0caccfe5a8ef2cb1fd1d80ffa0545ae9\", decision_id: \"f387b44d392b75d8993abdb1e6101f84\", attributed_call_id: \"01a228c1-bf58-7a73-9f3b-04936b8118c9\", attributed_tool: \"shell.exec\", run_live: true, agent_notice: \"[Core notice: a person rejected one hunk of your change] The hunk of `notes.txt` around lines 21-27, written by your tool call 01a228c1-bf58-7a73-9f3b-04936b8118c9 (shell.exec), was reverted; the rest of `notes.txt` is unchanged (file revision now 76a47793eb29fdcab4386720d3a63bb30bf06c1ba4486fef0fc1f1d391b0855f). the person's reason: leave row-24 as the base has it. Read `notes.txt` again before you edit it, and do not re-apply the rejected change unless the person asks.\", file_revision: \"76a47793eb29fdcab4386720d3a63bb30bf06c1ba4486fef0fc1f1d391b0855f\", before_hash: \"122012929de115672da8599e9430f3275257f4bd687482f232b76a0d012fbb6e\", checkpoint_id: \"01a228c1-ec48-71e3-bb20-04de5aab3953\", workspace_revision: 4, offset: 196, replayed: true })",
+      "name": "retried_decision_replays_without_writing",
+      "ok": true
+    },
+    {
+      "detail": "1 pending",
+      "name": "the_approval_is_still_open_after_the_kill",
+      "ok": true
+    },
+    {
+      "detail": "TaskStatus { state: \"ReadyForReview\", wait_reason: \"\", run_state: \"Completed\", loop_alive: false, last_offset: 254, attention_reason: \"runtime restarted while the task awaited approval 01a228c1-e9c4-7303-aea0-cb6ad7a42bee for tool call 01a228c1-e9bb-79e0-a45e-f3922a967976; the same approval is still open: resolve it and resume with StartTask\", failure_class: \"APPROVAL\", failure_code: \"RESTART_AWAITING_APPROVAL\", retryable: true, user_action: \"resolve the open approval and resume with StartTask\", recovery_path: \"the same approval, bound to the same intent, is still open; approving once runs the effect once\", evidence_refs: [], diagnostic_features: [\"boundary:awaiting_approval\", \"class:approval\", \"code:restart_awaiting_approval\", \"retryable\", \"source:restart\"], user_explanation: \"An action needs, or was refused, your approval (RESTART_AWAITING_APPROVAL). Trying again may succeed. resolve the open approval and resume with StartTask.\", posture: Some(TaskPostureView { task_id: Some(Id { value: [89, 101, 199, 139, 185, 55, 167, 223, 124, 41, 208, 79, 210, 53, 154, 74] }), mode: Agent, mode_offset: 0, mode_in_force: Agent, posture: Some(ModePostureView { effect_ceiling: \"NONE\", allowed_capabilities: [], subagents: true, reproduction_first: false, writes: true }), preference: Some(ExecutionPreferenceView { objective: Unspecified, effort: \"\", service_tier: \"\", pin_endpoint: \"\", pin_model: \"\", offset: 0, applied_offset: 0, effort_applied: \"\", service_tier_applied: \"\" }), routing: Some(RoutingOutcomeView { outcome: \"DIRECT\", reason_code: \"NO_ACTIVE_REGISTRY\", detail: \"no signed registry is active: the direct path dispatches the one binding the task starts with, so an objective cannot select a different one; the preference is recorded, and its effort and tier apply to that binding\", floor_mode: \"\", registry_generation: \"\" }) }) }",
+      "name": "run_ended_after_the_resume",
+      "ok": true
+    },
+    {
+      "detail": "TaskStatus { state: \"ReadyForReview\", wait_reason: \"\", run_state: \"Completed\", loop_alive: false, last_offset: 254, attention_reason: \"runtime restarted while the task awaited approval 01a228c1-e9c4-7303-aea0-cb6ad7a42bee for tool call 01a228c1-e9bb-79e0-a45e-f3922a967976; the same approval is still open: resolve it and resume with StartTask\", failure_class: \"APPROVAL\", failure_code: \"RESTART_AWAITING_APPROVAL\", retryable: true, user_action: \"resolve the open approval and resume with StartTask\", recovery_path: \"the same approval, bound to the same intent, is still open; approving once runs the effect once\", evidence_refs: [], diagnostic_features: [\"boundary:awaiting_approval\", \"class:approval\", \"code:restart_awaiting_approval\", \"retryable\", \"source:restart\"], user_explanation: \"An action needs, or was refused, your approval (RESTART_AWAITING_APPROVAL). Trying again may succeed. resolve the open approval and resume with StartTask.\", posture: Some(TaskPostureView { task_id: Some(Id { value: [89, 101, 199, 139, 185, 55, 167, 223, 124, 41, 208, 79, 210, 53, 154, 74] }), mode: Agent, mode_offset: 0, mode_in_force: Agent, posture: Some(ModePostureView { effect_ceiling: \"NONE\", allowed_capabilities: [], subagents: true, reproduction_first: false, writes: true }), preference: Some(ExecutionPreferenceView { objective: Unspecified, effort: \"\", service_tier: \"\", pin_endpoint: \"\", pin_model: \"\", offset: 0, applied_offset: 0, effort_applied: \"\", service_tier_applied: \"\" }), routing: Some(RoutingOutcomeView { outcome: \"DIRECT\", reason_code: \"NO_ACTIVE_REGISTRY\", detail: \"no signed registry is active: the direct path dispatches the one binding the task starts with, so an objective cannot select a different one; the preference is recorded, and its effort and tier apply to that binding\", floor_mode: \"\", registry_generation: \"\" }) }) }",
+      "name": "the_agent_answered_and_finished",
+      "ok": true
+    },
+    {
+      "detail": "1",
+      "name": "live_reject_told_exactly_once",
+      "ok": true
+    },
+    {
+      "detail": "1",
+      "name": "killed_reject_told_exactly_once_after_the_resume",
+      "ok": true
+    },
+    {
+      "detail": "no model turn completed after the notice",
+      "name": "the_agent_went_on_after_the_notice",
+      "ok": true
+    },
+    {
+      "detail": "4 decisions, 2 reverts",
+      "name": "every_decision_recorded_once",
+      "ok": true
+    },
+    {
+      "detail": "\"row-01\\nrow-02 (change.apply)\\nrow-03\\nrow-04\\nrow-05\\nrow-06\\nrow-07\\nrow-08\\nrow-09\\nrow-10\\nrow-11\\nrow-12\\nrow-13\\nrow-14\\nrow-15\\nrow-16\\nrow-17\\nrow-18\\nrow-19\\nrow-20\\nrow-21\\nrow-22\\nrow-23\\nrow-24\\nrow-25\\nrow-26\\nrow-27\\nrow-28\\nrow-29\\nrow-30\\nrow-31\\nrow-32\\nrow-33\\nrow-34\\nrow-35\\nrow-36\\nrow-37\\nrow-38 (stranger)\\nrow-39\\nrow-40\\nrow-41\\nrow-42\\nrow-43\\nrow-44\\nrow-45\\n\"",
+      "name": "file_ends_at_the_post_revert_content",
+      "ok": true
+    }
+  ],
+  "cost_usd": 0.05757075,
+  "counts": {
+    "hunks_of_notes": 4,
+    "other_approvals_given": 0,
+    "summary_mentions_a_rejection": false,
+    "tool_calls_before_the_decision": 4
+  },
+  "elapsed_s": 49.723947688,
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai",
+  "input_tokens": 74801,
+  "leg": "hunks",
+  "live": true,
+  "model": "gemini-3.8-flash",
+  "model_calls": 7,
+  "notes": [
+    "first held call: {\"argv\":[\"notes-publish\",\"draft\"],\"inherit_env\":true}",
+    "the test runner ran through shell.exec",
+    "second held call: {\"argv\":[\"notes-publish\",\"final\"],\"inherit_env\":true}",
+    "status after completion still names the restart's attention: APPROVAL RESTART_AWAITING_APPROVAL",
+    "the SIGKILL is taken after the reject's ack (the revert and its record are one transaction; a kill inside it leaves neither, proven by the scripted suite); the request bodies the gateway received are not recorded here, so `told once` is read from HunkNoticeDelivered on the log"
+  ],
+  "output_tokens": 392,
+  "passed": true,
+  "row": "px103",
+  "run_id": "46298718162",
+  "started_at_ms": 1795980091701,
+  "stopped_by_cap": false
+}
