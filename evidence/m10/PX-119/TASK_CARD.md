@@ -85,7 +85,7 @@ NOT_STARTED → AUDITING → IMPLEMENTING → WIRED → REAL_TESTING on this pro
 - Merged to main as 13d836e0 (squash), 2026-11-30.
 - Main CI run 46502439135 on 13d836e0: conclusion success, all 19 jobs green on attempt 2 (`main-ci-run-46502439135.json`). `worktrees_px` again passes 42 of 42 on all three OSes, with the nine PX-119 tests (`main-ci-per-os-46502439135.txt`).
   - Attempt 1: the macOS Rust and packaged-desktop jobs were cancelled because GitHub found no macOS arm64 runner ("not acquired by Runner… capacity constraints"), so they ran no test.
-  - Attempt 1 also failed one Linux desktop E2E test, `fleet-agents.spec.ts:80` (M6.6), at line 121: `child-goal` was not found within 15 seconds. The test had just counted one live child card. A child that ends moves into the finished list, which stays collapsed until opened, so a child that ended between those two assertions takes its goal text off the screen. That is a race in the test. This merge changed no desktop or Core source, and the same test passed on all three OSes in the PR's run. Attempt 2 reran the failed jobs and they passed.
+  - Attempt 1 also failed one Linux desktop E2E test, `fleet-agents.spec.ts:80` (M6.6), at line 121: `child-goal` was not found within 15 seconds. The test had just counted one live child card. A child that ends between those two assertions has its review take the screen, which removes the whole child list (a local probe after the seal saw this within 1.5 s; afterwards the child sits under the collapsed finished count). That is a race in the test, fixed in PR 264. This merge changed no desktop or Core source, and the same test passed on all three OSes in the PR's run. Attempt 2 reran the failed jobs and they passed.
 
 ## Status
 

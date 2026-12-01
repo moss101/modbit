@@ -565,7 +565,7 @@ A dossier package is valid only if every path below exists with the listed SHA-2
 | `evidence/m10/PX-118/ci-run-46362934335.json` | retained evidence | 65341 | `2907259e9bf8a5701a53480db08aa577b1343ffc40dbc26a0f7d1194ec0e9d0c` |
 | `evidence/m10/PX-118/clippy-2026-11-29.log` | retained evidence | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `evidence/m10/PX-118/main-ci-run-46377831164.json` | retained evidence | 65341 | `22528fc55844468cde95a2ce274ceb12dc6e2044cffea25805e315dfb62255c4` |
-| `evidence/m10/PX-119/TASK_CARD.md` | retained evidence | 9471 | `ddd2433a16ef2f2af689e7e33d6c96f971c2b9cc0855ee4c0569fa81bce3041d` |
+| `evidence/m10/PX-119/TASK_CARD.md` | retained evidence | 9547 | `eae69bf887a16b65528340d1732f01702d680e5ca4dd3a88df8fb271394691ce` |
 | `evidence/m10/PX-119/ci-per-os-46483061091.txt` | retained evidence | 3038 | `69c32d8991323fb9b9db8179215c59f4740f1e5dad076c9fc77726bfb7fcb70b` |
 | `evidence/m10/PX-119/ci-run-46483061091.json` | retained evidence | 65341 | `5520adde576f6c7a0688ac9ba87579cea87c3cecc008b6cfe5dac323e2c2a0c0` |
 | `evidence/m10/PX-119/clippy-2026-11-30.log` | retained evidence | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
