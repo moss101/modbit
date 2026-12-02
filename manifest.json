@@ -7,7 +7,7 @@
   "scope_rule": "docs/*.md, root *.md except MANIFEST.md, docs/decisions/*.md, graph JSON/Markdown, tools/*.py, evidence payloads; manifests exclude themselves and transient caches",
   "counts": {
     "docs": 97,
-    "root_and_tooling": 2582,
+    "root_and_tooling": 2586,
     "docs_bytes": 2419619
   },
   "sections": [
@@ -2520,18 +2520,23 @@
     },
     {
       "path": "evidence/m10/PX-060/DR-022.md",
-      "bytes": 6575,
-      "sha256": "f70c92003cfb5e64e821a3f29ed755c41599fe82ef945aa616f1c420e2a3b197"
+      "bytes": 8205,
+      "sha256": "2bf5a4394f4f1bcf90109c98b786d00f01c20377203f584e82a1f9f6fa29a3c3"
     },
     {
       "path": "evidence/m10/PX-060/TASK_CARD.md",
-      "bytes": 14769,
-      "sha256": "cef2339ee80be88d5876bc2fe39d4c44ad342537d9ddbc7cd10f909fc2af47c4"
+      "bytes": 15894,
+      "sha256": "269df1e0debbd7c864b2db30b9b3e8cfcf19e5c789ecd7392d187d98f2e0e6d3"
     },
     {
       "path": "evidence/m10/PX-060/ci-desktop-per-os-46825732694.txt",
       "bytes": 11776,
       "sha256": "1f6aa77f4c1bb3bd60bc4bd6d3b9ae4ef2527d1ca713ca843477206d66f400a4"
+    },
+    {
+      "path": "evidence/m10/PX-060/ci-desktop-per-os-46860450934.txt",
+      "bytes": 15040,
+      "sha256": "6c1d8c22f2c5ac93dbbde19c6cb392a2403e8e8c4af46af6d179e3dabfdf7d7a"
     },
     {
       "path": "evidence/m10/PX-060/ci-fix-2026-12-02.txt",
@@ -2542,6 +2547,16 @@
       "path": "evidence/m10/PX-060/ci-run-46825732694.json",
       "bytes": 65341,
       "sha256": "ab95ef55ff9e63a53afa84127c068e4eaacf277263b078c4a4c9d30f24b5857f"
+    },
+    {
+      "path": "evidence/m10/PX-060/ci-run-46860450934.json",
+      "bytes": 65489,
+      "sha256": "4bd97a5a5b2c88c7b12543cf19b189698cb24bb29c3f653a1678c15b46ea65bc"
+    },
+    {
+      "path": "evidence/m10/PX-060/ci-run-46873133101.json",
+      "bytes": 65341,
+      "sha256": "97af44355d8dddbf26fc6a9542524c00f6aa0e17cd7ad20f13ef79dda43b2fcd"
     },
     {
       "path": "evidence/m10/PX-060/context-spec-2026-12-02.txt",
@@ -2562,6 +2577,11 @@
       "path": "evidence/m10/PX-060/dr-022-rust-tests-2026-12-02.txt",
       "bytes": 990,
       "sha256": "ba3af5d0c38b351820a6385a8c84e84604602802b03a748fbc675568e26b3f70"
+    },
+    {
+      "path": "evidence/m10/PX-060/main-ci-f9dd41dc.txt",
+      "bytes": 6853,
+      "sha256": "c2c90a698063a8f7abea88b26ed5e5e4e981e3f72a79fee06b3e3450ff06d1db"
     },
     {
       "path": "evidence/m10/PX-060/mutation-check-2026-12-02.txt",
@@ -13780,8 +13800,8 @@
     },
     {
       "path": "graph/project-graph.json",
-      "bytes": 2655372,
-      "sha256": "8a8eb636436d2edd4ceb0382fa584b1cced49d358d7fb5fdde7dceae0599e844"
+      "bytes": 2656297,
+      "sha256": "e5a923c8fdc1205c93c14c0e18266680464b38bbf6bf3ee831f4f87265ea059e"
     },
     {
       "path": "tools/build_graph.py",

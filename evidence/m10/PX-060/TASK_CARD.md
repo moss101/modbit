@@ -143,12 +143,17 @@ Main CI on PR 265's merge commit (4a429b32) failed one test in the packaged macO
   - **Repeats.** 10 of 10.
 - **A second race, found while repeating** (1 of 5 before the Resume wait). Pressed the moment the failure appears, Enter can queue the message instead of starting a turn. The composer reads the Core's queue state, which can still report the run alive for a moment. The message is not lost: the queue says it runs when the task runs again, beside Resume. The test now waits for Resume, as a person would see it. Whether the composer should start a turn from the event alone is a question for the composer's rows, not changed here.
 
+## CI and merge (PR 266)
+
+- **PR 266 CI.** Run 46860450934 on head 413ce62e (attempt 1): conclusion success, all 19 jobs green (`ci-run-46860450934.json`).
+- **Per job, from the logs** (`ci-desktop-per-os-46860450934.txt`): all ten context tests pass in all six desktop jobs, 60 of 60, on the unpackaged desktop E2E and the packaged app on macOS, Linux and Windows. They include the network cut with its fix and the request-id test. `states.spec.ts` passes on all three OSes.
+- **Merge.** Merged to main as f9dd41dc (squash), 2026-12-02.
+- **Main CI** on f9dd41dc: run 46873133101 (`ci-run-46873133101.json`, `main-ci-f9dd41dc.txt`). 17 of 19 jobs green after one rerun of the cloud job (`qual_m8_2`, a worker-failover timeout in `apps/cloud-worker`, passed on attempt 2). The locked-files check fails on that run: the squash message put the `Decision-Record:` trailer in a middle paragraph. The change is authorized by the accepted record in the same commit, and history is not rewritten (details in `DR-022.md`). The summary job fails with it.
+
 ## Status
 
-REAL_TESTING. Two things are open:
+REAL_TESTING. One thing is open:
 
-- **PR 266** must merge. It also carries the network-cut test's fix.
-- **A desktop live-gateway leg** must be settled. QUAL-PX-060 asks for one, and none exists. The Core's figures on the live gateway are PX-059's proof.
+- **A desktop live-gateway leg** must be settled. QUAL-PX-060 asks for one, and none exists. The Core's figures on the live gateway are PX-059's proof. It needs either a capped live run on the packaged app or the owner's waiver.
 
-No release gate is attested.
-
+The request-id slice is built and merged (DR-PX-2026-12-02-022, PR 266). No release gate is attested.

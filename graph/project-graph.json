@@ -36635,7 +36635,15 @@
     "artifact:evidence/m10/PX-060/ci-desktop-per-os-46825732694.txt",
     "artifact:evidence/m10/PX-060/DR-022.md",
     "test:services/modbit-core/tests/surface_protocol.rs::dr_022_a_provider_failure_names_the_failed_calls_request_ids_on_the_log_and_in_the_status",
-    "artifact:evidence/m10/PX-060/dr-022-mutation-check-2026-12-02.txt"
+    "artifact:evidence/m10/PX-060/dr-022-mutation-check-2026-12-02.txt",
+    "run:gha-46860450934",
+    "commit:f9dd41dc",
+    "artifact:evidence/m10/PX-060/ci-run-46860450934.json",
+    "artifact:evidence/m10/PX-060/ci-desktop-per-os-46860450934.txt",
+    "artifact:evidence/m10/PX-060/ci-fix-2026-12-02.txt",
+    "artifact:evidence/m10/PX-060/main-ci-f9dd41dc.txt",
+    "artifact:evidence/m10/PX-060/ci-run-46873133101.json",
+    "test:apps/desktop/e2e/context.spec.ts::DR-PX-2026-12-02-022"
    ],
    "notes": [
     {
@@ -36655,9 +36663,15 @@
      "from": "REAL_TESTING",
      "to": "REAL_TESTING",
      "note": "PR 265 merged as 4a429b32 (CI 46825732694 green; context suite 54/54 across packaged and unpackaged desktop on three OSes). Request-id slice under DR-PX-2026-12-02-022 (accepted 2026-12-02) in PR 266. Open: desktop live-gateway leg."
+    },
+    {
+     "at": "2026-12-02T13:19:09Z",
+     "from": "REAL_TESTING",
+     "to": "REAL_TESTING",
+     "note": "PR 266 merged as f9dd41dc (CI 46860450934 green 19/19; context suite 60/60 on six desktop jobs, packaged included). Request-id slice under DR-PX-2026-12-02-022 is built. Main run 46873133101: 17/19 after a cloud rerun; the locked-files job is red because the squash message lost the Decision-Record trailer (the accepted record is in the same commit). Open: desktop live-gateway leg."
     }
    ],
-   "status_changed_on": "2026-12-02T08:04:41Z"
+   "status_changed_on": "2026-12-02T13:19:09Z"
   },
   {
    "id": "PX-061",
