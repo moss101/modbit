@@ -8,6 +8,7 @@
  * what the Core recovered and never invents progress.
  */
 import type { Diagnostic, TaskCard } from "./model.ts";
+import { failureRefs } from "./conversation/failure-refs.ts";
 
 export type ScreenName = "fleet" | "newTask" | "task" | "review" | "settings" | "browser";
 export type StateKind = "empty" | "loading" | "populated" | "error" | "degraded" | "recovery";
@@ -131,6 +132,14 @@ export function newTaskState(input: { core: CoreStatusLike; provider: { configur
   return state("newTask", "populated", "ready");
 }
 
+/**
+ * A diagnostic's evidence on a task's screen state: its refs into the log, else the card's offset. The failed call's
+ * request ids (DR-PX-2026-12-02-022) are not where in the log the cause is; the failure block shows them, with Copy.
+ */
+function logEvidence(d: Diagnostic | null, card: TaskCard): string {
+  return (d ? failureRefs(d.evidenceRefs).other.join(", ") : "") || `offset ${card.lastOffset}`;
+}
+
 /** A task's workspace (the card and its attention items). */
 export function taskState(input: { card: TaskCard; core: CoreStatusLike; attention: AttentionLike[] }): ScreenState {
   const { card, core } = input;
@@ -140,7 +149,7 @@ export function taskState(input: { card: TaskCard; core: CoreStatusLike; attenti
   const d: Diagnostic | null = card.diagnostic;
   const attention = input.attention.filter((a) => a.taskId === card.taskId);
   if (d && (d.class === "UNKNOWN_OUTCOME" || d.code.includes("UNKNOWN_OUTCOME"))) {
-    return state("task", "degraded", "unknown tool outcome under reconciliation", { cause: `${d.code}: ${d.detail}`, nextAction: d.userAction || "confirm or deny the effect (ReconcileToolCall), then resume", evidence: d.evidenceRefs.join(", ") || `offset ${card.lastOffset}` });
+    return state("task", "degraded", "unknown tool outcome under reconciliation", { cause: `${d.code}: ${d.detail}`, nextAction: d.userAction || "confirm or deny the effect (ReconcileToolCall), then resume", evidence: logEvidence(d, card) });
   }
   if (card.state === "Waiting" && card.waitReason === "Approval" && card.approval) {
     const a = card.approval;
@@ -155,10 +164,10 @@ export function taskState(input: { card: TaskCard; core: CoreStatusLike; attenti
     return state("task", "degraded", "awaiting human continuation", { cause: card.latestEvidence ?? "the acceptance gate requires a human decision", nextAction: card.nextAction ?? "review and decide", evidence: `offset ${card.lastOffset}` });
   }
   if (card.state === "Failed") {
-    return state("task", "error", "failed", { cause: d ? `${d.class}/${d.code}: ${d.detail}` : (card.nextAction ?? "the run failed"), nextAction: d?.userAction || "read the diagnostic; retry if it is retryable", evidence: d?.evidenceRefs.join(", ") || `offset ${card.lastOffset}` });
+    return state("task", "error", "failed", { cause: d ? `${d.class}/${d.code}: ${d.detail}` : (card.nextAction ?? "the run failed"), nextAction: d?.userAction || "read the diagnostic; retry if it is retryable", evidence: logEvidence(d, card) });
   }
   if (card.state === "Waiting" && d) {
-    return state("task", "degraded", `${d.class.toLowerCase()} stopped the task`, { cause: `${d.code}: ${d.detail}`, nextAction: d.userAction || d.recoveryPath || "resume the task", evidence: d.evidenceRefs.join(", ") || `offset ${card.lastOffset}` });
+    return state("task", "degraded", `${d.class.toLowerCase()} stopped the task`, { cause: `${d.code}: ${d.detail}`, nextAction: d.userAction || d.recoveryPath || "resume the task", evidence: logEvidence(d, card) });
   }
   const other = attention[0];
   if (other) return state("task", "degraded", other.kind.toLowerCase().replace(/_/g, " "), { cause: other.reason, nextAction: other.action, evidence: other.reference });

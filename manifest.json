@@ -7,7 +7,7 @@
   "scope_rule": "docs/*.md, root *.md except MANIFEST.md, docs/decisions/*.md, graph JSON/Markdown, tools/*.py, evidence payloads; manifests exclude themselves and transient caches",
   "counts": {
     "docs": 97,
-    "root_and_tooling": 2581,
+    "root_and_tooling": 2582,
     "docs_bytes": 2419619
   },
   "sections": [
@@ -2520,18 +2520,23 @@
     },
     {
       "path": "evidence/m10/PX-060/DR-022.md",
-      "bytes": 4965,
-      "sha256": "59f4d464a1074549f9ceee8b97954d44ef4c5035691b2da1a97870d7da9f049f"
+      "bytes": 6575,
+      "sha256": "f70c92003cfb5e64e821a3f29ed755c41599fe82ef945aa616f1c420e2a3b197"
     },
     {
       "path": "evidence/m10/PX-060/TASK_CARD.md",
-      "bytes": 12513,
-      "sha256": "81f829fcf3fef72dc11b25a8239da4ce2c139e187460cc9a33555c24d62d1865"
+      "bytes": 14769,
+      "sha256": "cef2339ee80be88d5876bc2fe39d4c44ad342537d9ddbc7cd10f909fc2af47c4"
     },
     {
       "path": "evidence/m10/PX-060/ci-desktop-per-os-46825732694.txt",
       "bytes": 11776,
       "sha256": "1f6aa77f4c1bb3bd60bc4bd6d3b9ae4ef2527d1ca713ca843477206d66f400a4"
+    },
+    {
+      "path": "evidence/m10/PX-060/ci-fix-2026-12-02.txt",
+      "bytes": 16566,
+      "sha256": "c515f826e7cf935e45234b87e194695887e674b61c13350d79f55e4f5113415b"
     },
     {
       "path": "evidence/m10/PX-060/ci-run-46825732694.json",

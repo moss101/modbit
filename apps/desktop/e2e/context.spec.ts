@@ -410,22 +410,32 @@ test("PX-060: with the limit tray docked Enter is never a dead key: in the compo
 test("PX-060: with the network cut the offline tray docks, the transcript stays readable, a turn fails with the Core's cause, and the tray goes when the network is back", async () => {
   test.setTimeout(360_000);
   const repo = newRepo();
+  // The first call answers; every later one is held open until the test ends. A text-only answer does not finish a task,
+  // so without the hold the run's own next turns could all answer before the cut, and the Core's stall rule would stop it
+  // to wait for a person (main CI run 46837560372, packaged macOS). Held, the run's next call is the one the cut drops.
+  const held = new Gate();
   const inner = await routedModel(async (): Promise<ModelPart[]> => ["Hello."]);
   // The provider as the network sees it: while cut, every connection is dropped without an answer.
   let cut = false;
+  let calls = 0;
   const proxy = createServer((req, res) => {
     if (cut) {
       req.socket.destroy();
       return;
     }
+    calls++;
     const chunks: Buffer[] = [];
     req.on("data", (c: Buffer) => chunks.push(c));
     req.on("end", () => {
-      void fetch(inner.url + (req.url ?? ""), { method: req.method ?? "POST", headers: { "content-type": "application/json" }, body: new Uint8Array(Buffer.concat(chunks)) }).then(async (r) => {
-        res.writeHead(r.status, { "content-type": r.headers.get("content-type") ?? "text/event-stream" });
-        for await (const part of r.body as unknown as AsyncIterable<Uint8Array>) res.write(part);
-        res.end();
-      });
+      void (calls > 1 ? held.opened : Promise.resolve())
+        .then(() => fetch(inner.url + (req.url ?? ""), { method: req.method ?? "POST", headers: { "content-type": "application/json" }, body: new Uint8Array(Buffer.concat(chunks)) }))
+        .then(async (r) => {
+          if (res.destroyed) return;
+          res.writeHead(r.status, { "content-type": r.headers.get("content-type") ?? "text/event-stream" });
+          for await (const part of r.body as unknown as AsyncIterable<Uint8Array>) res.write(part);
+          res.end();
+        })
+        .catch(() => {});
     });
   });
   await new Promise<void>((r) => proxy.listen(0, "127.0.0.1", r));
@@ -445,11 +455,22 @@ test("PX-060: with the network cut the offline tray docks, the transcript stays 
     await expect(page.getByTestId("tray-network-offline-text")).toContainText("stay readable");
     await expect(page.getByTestId("conv-assistant").first()).toBeVisible();
     await accessible(page, "the offline tray");
-    // Sending goes to the Core, which runs here; the turn that needs the model fails with the Core's cause.
-    await page.getByTestId("composer-input").fill("say it again");
-    await page.getByTestId("composer-input").press("Enter");
+    // The run's call in flight is dropped: the run stops with the Core's provider cause, naming the failed call.
     await expect(page.getByTestId("conv-failure")).toBeVisible({ timeout: 240_000 });
     await expect(page.getByTestId("conv-failure-cause")).toContainText("provider");
+    const firstCall = (await page.getByTestId("conv-failure-request-id").textContent()) ?? "";
+    expect(firstCall).toMatch(/^[0-9a-f-]+:\d+$/);
+    // Once the composer knows the run has ended it offers Resume, and a message starts a turn. (Sent a moment earlier,
+    // while the Core's queue still reported the run alive, the message waits in the queue, which says it runs when the
+    // task runs again, beside Resume.)
+    await expect(page.getByTestId("conv-start")).toHaveText("Resume", { timeout: 30_000 });
+    // Sending goes to the Core, which runs here: the message starts a turn, and the call it needs fails with the cause.
+    await page.getByTestId("composer-input").fill("say it again");
+    await page.getByTestId("composer-input").press("Enter");
+    await expect(page.getByTestId("conv-failure-request-id")).not.toHaveText(firstCall, { timeout: 240_000 });
+    await expect(page.getByTestId("conv-failure")).toBeVisible();
+    await expect(page.getByTestId("conv-failure-cause")).toContainText("provider");
+    await expect(page.getByTestId("conv-user").filter({ hasText: "say it again" })).toBeVisible();
     await expect(page.getByTestId("tray-network-offline-text")).toBeVisible();
     await expect(page.getByTestId("conv-assistant").first()).toBeVisible();
     // The network is back: the tray goes by itself.
@@ -460,6 +481,8 @@ test("PX-060: with the network cut the offline tray docks, the transcript stays 
     cut = false;
     await page.context().setOffline(false).catch(() => {});
     await closeApp(app);
+    held.open();
+    proxy.closeAllConnections();
     proxy.close();
     inner.server.close();
   }

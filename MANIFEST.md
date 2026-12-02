@@ -447,9 +447,10 @@ A dossier package is valid only if every path below exists with the listed SHA-2
 | `evidence/m10/PX-059/clippy.log` | retained evidence | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `evidence/m10/PX-059/main-ci-run-46377831164.json` | retained evidence | 65341 | `22528fc55844468cde95a2ce274ceb12dc6e2044cffea25805e315dfb62255c4` |
 | `evidence/m10/PX-059/tests.log` | retained evidence | 21288 | `ded2a971d625ee36c33dd75da7bba7e089473a2a1eab5ffb0246ee3620f72005` |
-| `evidence/m10/PX-060/DR-022.md` | retained evidence | 4965 | `59f4d464a1074549f9ceee8b97954d44ef4c5035691b2da1a97870d7da9f049f` |
-| `evidence/m10/PX-060/TASK_CARD.md` | retained evidence | 12513 | `81f829fcf3fef72dc11b25a8239da4ce2c139e187460cc9a33555c24d62d1865` |
+| `evidence/m10/PX-060/DR-022.md` | retained evidence | 6575 | `f70c92003cfb5e64e821a3f29ed755c41599fe82ef945aa616f1c420e2a3b197` |
+| `evidence/m10/PX-060/TASK_CARD.md` | retained evidence | 14769 | `cef2339ee80be88d5876bc2fe39d4c44ad342537d9ddbc7cd10f909fc2af47c4` |
 | `evidence/m10/PX-060/ci-desktop-per-os-46825732694.txt` | retained evidence | 11776 | `1f6aa77f4c1bb3bd60bc4bd6d3b9ae4ef2527d1ca713ca843477206d66f400a4` |
+| `evidence/m10/PX-060/ci-fix-2026-12-02.txt` | retained evidence | 16566 | `c515f826e7cf935e45234b87e194695887e674b61c13350d79f55e4f5113415b` |
 | `evidence/m10/PX-060/ci-run-46825732694.json` | retained evidence | 65341 | `ab95ef55ff9e63a53afa84127c068e4eaacf277263b078c4a4c9d30f24b5857f` |
 | `evidence/m10/PX-060/context-spec-2026-12-02.txt` | retained evidence | 1974 | `63fa0553a2f2ff00b159cc47670290c3e9437745674d0296eca8bb3dda984ad4` |
 | `evidence/m10/PX-060/dr-022-desktop-e2e-2026-12-02.txt` | retained evidence | 2900 | `4733b2c1dd50722abed05f1b8aacfdb77cacd253f92a877292779b74a8f93975` |

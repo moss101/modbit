@@ -1,0 +1,150 @@
+# CI failures fixed on the DR-022 branch, 2026-12-02 (extracted from `gh run view <id> --log-failed`)
+
+## 1. PR 266 run 46838379973 (head 4b595032): states.spec.ts:135 failed on macOS, Linux and Windows
+
+Linux job, failure detail:
+  1) e2e/states.spec.ts:135:1 › screen states: provider down, human continuation, review gate and a denied then opened pull request; notifications coalesce, deep-link and honour opt-in and quiet hours
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('task-screen-state').getByTestId('task-screen-state-evidence')
+    Expected pattern: /offset \d+|event:/
+    Received string:  "request:d806785c-a9bb-dc3a-b199-14cb828ba150:1"
+    Timeout: 15000ms
+
+    Call log:
+      - Expect "toContainText" getByTestId('task-screen-state').getByTestId('task-screen-state-evidence') with timeout 15000ms
+      - waiting for getByTestId('task-screen-state').getByTestId('task-screen-state-evidence')
+        34 × locator resolved to <span data-testid="task-screen-state-evidence">request:d806785c-a9bb-dc3a-b199-14cb828ba150:1</span>
+           - unexpected value "request:d806785c-a9bb-dc3a-b199-14cb828ba150:1"
+
+
+      189 |     await expect(taskState.getByTestId("task-screen-state-cause")).toContainText("CONNECT_FAILED");
+      190 |     await expect(taskState.getByTestId("task-screen-state-next")).toContainText("check the provider endpoint is reachable");
+    > 191 |     await expect(taskState.getByTestId("task-screen-state-evidence")).toContainText(/offset \d+|event:/);
+          |                                                                       ^
+      192 |     const fleet = page.getByTestId("fleet-state");
+      193 |     await expect(fleet).toHaveAttribute("data-kind", "degraded");
+macos: 1 failed; 3 skipped; 233 passed (46.7m)
+windows: 1 failed; 7 skipped; 229 passed (51.8m)
+ubuntu: 1 failed; 3 skipped; 233 passed (36.3m)
+
+## 2. main run 46837560372 (4a429b32, PR 265's merge): context.spec.ts:410 failed in the packaged macOS job
+
+  1) e2e/context.spec.ts:410:1 › PX-060: with the network cut the offline tray docks, the transcript stays readable, a turn fails with the Core's cause, and the tray goes when the network is back
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('conv-failure')
+    Expected: visible
+    Timeout: 240000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByTestId('conv-failure') with timeout 240000ms
+      - waiting for getByTestId('conv-failure')
+
+
+      449 |     await page.getByTestId("composer-input").fill("say it again");
+      450 |     await page.getByTestId("composer-input").press("Enter");
+    > 451 |     await expect(page.getByTestId("conv-failure")).toBeVisible({ timeout: 240_000 });
+          |                                                    ^
+macos packaged: 1 failed; 58 passed (17.7m)
+
+## 3. The network-cut test after the fix (macOS arm64, unpackaged, real Core built from this branch at 4b595032, 2026-12-02)
+
+Checks (each a temporary edit, restored after; context.spec.ts and composer/model.ts compared byte for byte with the kept copies):
+== A: the cut comes 3 s late, with the hold: passed (expected passed) OK
+== B: the cut comes 3 s late, without the hold (CI run 46837560372's failure): failed (expected failed) OK
+    Error: expect(locator).toBeVisible() failed
+    Locator: getByTestId('conv-failure')
+    Expected: visible
+    Error: element(s) not found
+    > 460 |     await expect(page.getByTestId("conv-failure")).toBeVisible({ timeout: 240_000 });
+== C: a message sent while the task waits never starts a turn: failed (expected failed) OK
+    Error: expect(locator).not.toHaveText(expected) failed
+    Locator:  getByTestId('conv-failure-request-id')
+    Expected: not "f09d0e4d-7107-f2e6-d103-8616a457b1b5:2"
+    Received: "f09d0e4d-7107-f2e6-d103-8616a457b1b5:2"
+    > 470 |     await expect(page.getByTestId("conv-failure-request-id")).not.toHaveText(firstCall, { timeout: 240_000 });
+
+Ten repeats of the test (--repeat-each=10 --retries=0 --workers=1):
+  ✓   1 e2e/context.spec.ts:410:1 › PX-060: with the network cut the offline tray docks, the transcript stays readable, a turn fails with the Core's cause, and the tray goes when the network is back (
+  ✓   2 e2e/context.spec.ts:410:1 › PX-060: with the network cut the offline tray docks, the transcript stays readable, a turn fails with the Core's cause, and the tray goes when the network is back (
+  ✓   3 e2e/context.spec.ts:410:1 › PX-060: with the network cut the offline tray docks, the transcript stays readable, a turn fails with the Core's cause, and the tray goes when the network is back (
+  ✓   4 e2e/context.spec.ts:410:1 › PX-060: with the network cut the offline tray docks, the transcript stays readable, a turn fails with the Core's cause, and the tray goes when the network is back (
+  ✓   5 e2e/context.spec.ts:410:1 › PX-060: with the network cut the offline tray docks, the transcript stays readable, a turn fails with the Core's cause, and the tray goes when the network is back (
+  ✓   6 e2e/context.spec.ts:410:1 › PX-060: with the network cut the offline tray docks, the transcript stays readable, a turn fails with the Core's cause, and the tray goes when the network is back (
+  ✓   7 e2e/context.spec.ts:410:1 › PX-060: with the network cut the offline tray docks, the transcript stays readable, a turn fails with the Core's cause, and the tray goes when the network is back (
+  ✓   8 e2e/context.spec.ts:410:1 › PX-060: with the network cut the offline tray docks, the transcript stays readable, a turn fails with the Core's cause, and the tray goes when the network is back (
+  ✓   9 e2e/context.spec.ts:410:1 › PX-060: with the network cut the offline tray docks, the transcript stays readable, a turn fails with the Core's cause, and the tray goes when the network is back (
+  ✓  10 e2e/context.spec.ts:410:1 › PX-060: with the network cut the offline tray docks, the transcript stays readable, a turn fails with the Core's cause, and the tray goes when the network is back (
+  10 passed (1.1m)
+
+states.spec.ts and context.spec.ts together:
+  ✓   1 e2e/context.spec.ts:64:1 › PX-060: the ring shows the Core's usage; its tray lists the nine categories that sum to the total; it updates after a turn; the usage summary and the budget caps appear as set (4.8s)
+  ✓   2 e2e/context.spec.ts:170:1 › PX-060: BUDGET_EXHAUSTED docks a limit tray naming what ran out; raising the cap resumes the run with its work kept (3.1s)
+  ✓   3 e2e/context.spec.ts:263:1 › PX-060: a raise above the organisation's ceiling is refused with the Core's typed reason and changes nothing, also after the Core is killed; a raise within it resumes the run (3.9s)
+  ✓   4 e2e/context.spec.ts:303:1 › PX-060: a raise that policy sends for approval waits in the approval stack with its exact caps, applies once approved and asked again, and survives a Core kill (4.0s)
+  ✓   5 e2e/context.spec.ts:346:1 › PX-060: Continue at lower cost records the router's cost objective in the Core, then raises within the budget policy and resumes; above the ceiling the raise is refused and the cap stays (3.3s)
+  ✓   6 e2e/context.spec.ts:380:1 › PX-060: with the limit tray docked Enter is never a dead key: in the composer it acts or says why and keeps the words, and in a cap field it raises (2.2s)
+  ✓   7 e2e/context.spec.ts:410:1 › PX-060: with the network cut the offline tray docks, the transcript stays readable, a turn fails with the Core's cause, and the tray goes when the network is back (6.5s)
+  ✓   8 e2e/context.spec.ts:491:1 › PX-060: a Core that goes away docks an offline tray while it is gone, keeps the conversation readable, and takes the tray away when it is back (2.5s)
+  ✓   9 e2e/context.spec.ts:526:1 › PX-060: when policy blocks the model the turn fails before any token and a tray names the cause in the Core's words (1.8s)
+  ✓  10 e2e/context.spec.ts:545:1 › DR-PX-2026-12-02-022: a provider failure shows the failed call's request ids, Modbit's and the provider's, and Copy puts them on the clipboard as one line (3.2s)
+  ✓  11 e2e/states.spec.ts:135:1 › screen states: provider down, human continuation, review gate and a denied then opened pull request; notifications coalesce, deep-link and honour opt-in and quiet hours (7.5s)
+  ✓  12 e2e/states.spec.ts:287:1 › screen states: a Core that dies before committing a tool outcome comes back reconciling — degraded, recovery, then the task's unknown outcome with its evidence; the restart notifies (2.8s)
+  ✓  13 e2e/states.spec.ts:367:1 › task workspace: awaiting your answer (the agent's typed question) and awaiting approval with the exact intent, decided in the conversation; the reasons notify and coalesce (5.1s)
+  13 passed (50.9s)
+
+Desktop unit tests (node --test "src/**/*.test.ts"):
+ℹ tests 491
+ℹ pass 491
+ℹ fail 0
+
+## 4. The other desktop specs that assert on a failure's evidence (same build, same Core)
+
+agent-workspace, apps-panel-state, autonomy, apps-panel, fleet-agents, px-203-pop-out, px-202-pane-dock, qual-gaps, supervision, wave4:
+  ✓   1 e2e/agent-workspace.spec.ts:32:1 › the agent list, the conversation and the apps panel work together on one running task, and quitting with it running asks first (8.7s)
+  ✓   2 e2e/apps-panel-state.spec.ts:36:1 › the panel keeps its own tab for each task, by the task's id, across selection and a restart of the app (11.8s)
+  ✓   3 e2e/apps-panel.spec.ts:92:1 › the panel is absent until the task runs; then Changes shows the live diff while the task is still Running (2.6s)
+  ✓   4 e2e/apps-panel.spec.ts:113:1 › Terminal: owners and states are listed, an exited terminal shows its code, typing reaches the PTY and the output comes back (1.6s)
+  ✓   5 e2e/apps-panel.spec.ts:153:1 › the person's input lease: held while typing, the agent's shell.input is refused meanwhile, released on blur (717ms)
+  ✓   6 e2e/apps-panel.spec.ts:178:1 › replay: a reload shows the same bytes; two attaches from the start read identical bytes (byte-exact) (593ms)
+  ✓   7 e2e/apps-panel.spec.ts:219:1 › resize: the viewer's size reaches the PTY and the child prints it (160ms)
+  ✓   8 e2e/apps-panel.spec.ts:244:1 › slow consumer at the IPC level: the Core sends no more than the window beyond the last acknowledgement (2.1s)
+  ✓   9 e2e/apps-panel.spec.ts:306:1 › a stopped terminal: Stop warns that a running process ends, and the list shows it stopped (486ms)
+  ✓  10 e2e/apps-panel.spec.ts:318:1 › Files: the workspace is browsable read-only; binary, oversized, protected and outside paths are refused in the Core's terms (612ms)
+  ✓  11 e2e/apps-panel.spec.ts:369:1 › Evidence: the task's receipts, checks and context accounting are shown read-only (995ms)
+  ✓  12 e2e/apps-panel.spec.ts:407:1 › the apps are keyboard reachable: panes by their toggles, Shift+Escape leaves the terminal, and the terminal keeps the keys it is typed into (118ms)
+  ✓  13 e2e/apps-panel.spec.ts:427:1 › invalid arguments to the new calls are rejected by main (8ms)
+  ✓  14 e2e/autonomy.spec.ts:52:1 › PX-144/145: Autonomous is chosen in the run-mode dialog; a broken TypeScript build is verified by the Core after the edit and the task completes with no approval (4.6s)
+  ✓  15 e2e/autonomy.spec.ts:102:1 › PX-145: a first fix that does not build is a repair attempt the Core records, concludes from its own verification, and the Evidence app shows (7.3s)
+  ✓  16 e2e/fleet-agents.spec.ts:80:1 › M6.6: a delegating parent shows its phase, agents and the nested child; the child is never a primary task (7.2s)
+  ✓  17 e2e/px-202-pane-dock.spec.ts:185:1 › PX-202: panes open together and tile; the set and the sizes are the task's and survive a reload; a minimized terminal keeps its session; Activity lists what was delivered and reads nothing; Background tasks stops a terminal and a child; More stays reachable over a docked approval (32.8s)
+  ✓  18 e2e/px-202-pane-dock.spec.ts:806:1 › PX-202: the Pull request pane opens a request through the docked approval card and shows the checks and comments the Core read; a state that was not read is never shown (6.2s)
+  ✓  19 e2e/px-203-pop-out.spec.ts:156:1 › PX-203: Terminal and Changes pop out and keep working; the guard holds for pane windows; a pane is in one place; no approval is decided from a pane window; the quit question counts pane-window work; closing returns each pane as it was (27.8s)
+  ✓  20 e2e/qual-gaps.spec.ts:18:1 › PX-054: in Ask a write the model asks for is refused by the Core and nothing is written (1.7s)
+  ✓  21 e2e/qual-gaps.spec.ts:45:1 › PX-054: a mode the Core has not acknowledged is drawn unconfirmed and never as active; the Core's acknowledgement confirms it (820ms)
+  ✓  22 e2e/qual-gaps.spec.ts:77:1 › PX-055: the send-behaviour education is shown once and its acknowledgement persists across a reload (2.7s)
+  ✓  23 e2e/qual-gaps.spec.ts:105:1 › PX-062: a checkpoint of another task is refused and nothing changes; a Continue replayed with its command id restores once (3.7s)
+  ✓  24 e2e/qual-gaps.spec.ts:154:1 › PX-056: a pin sent from a session that does not own the task is refused by the Core and the task's preference is unchanged (761ms)
+  ✓  25 e2e/qual-gaps.spec.ts:173:1 › PX-060: after a compaction the ring and the tray still equal the Core's accounting, and the Core recorded the epoch (3.0s)
+  ✓  26 e2e/qual-gaps.spec.ts:202:1 › PX-060: the ring shows the Core's figure for the task's own model across a model switch and never the other model's numbers (5.2s)
+  ✓  27 e2e/qual-gaps.spec.ts:254:1 › PX-060: a provider failure shows the Core's cause with Retry; Retry (even double-clicked) starts one new run that goes on from the log (5.0s)
+  ✓  28 e2e/qual-gaps.spec.ts:303:1 › PX-062: once the agent has worked on after a restore, no redo is offered and the Core refuses the stale redo (4.8s)
+  ✓  29 e2e/qual-gaps.spec.ts:340:1 › PX-060: a budget change the Core does not allow is refused with its typed reason and the caps stay as they were (1.0s)
+  ✓  30 e2e/qual-gaps.spec.ts:376:1 › PX-058: an approval nobody answers expires by the Core and shows as expired; it can no longer be approved; the agent is told and asks again (10.3s)
+  ✓  31 e2e/qual-gaps.spec.ts:445:1 › PX-055: the agent's mode proposal is a card; nothing changes until Switch; Switch moves the mode through the Core and the card says so (2.3s)
+  ✓  32 e2e/qual-gaps.spec.ts:494:1 › PX-055: a proposal left unanswered shows skipped after 15 s, the mode unchanged; Core-side, the late answer is refused (16.8s)
+  ✓  33 e2e/qual-gaps.spec.ts:531:1 › PX-055: a Core killed with a proposal pending comes back with it skipped, never accepted (2.7s)
+  ✓  34 e2e/supervision.spec.ts:33:1 › home: the mode and the pin reach the Core before the first model call; a blocked model is not held; the next task starts from the defaults (2.1s)
+  ✓  35 e2e/supervision.spec.ts:102:1 › home: a mode the Core refuses leaves the task created, unstarted and saying why; no model call is made (836ms)
+  ✓  36 e2e/supervision.spec.ts:135:1 › home: the location is a selector that names this machine and says why cloud cannot be chosen; the shortcut help names no board (956ms)
+  ✓  37 e2e/supervision.spec.ts:171:1 › a stopped task says what is wrong and what to do on its row and in its conversation, with nothing opened (3.4s)
+  ✓  38 e2e/supervision.spec.ts:205:1 › a state nothing else on the screen says stands above the composer: a Core that dies while a task is open (1.7s)
+  ✓  39 e2e/supervision.spec.ts:236:1 › MOD-UX-001: each state a task can be in is a first-class view, holding the Core's class, one click away (3.9s)
+  ✓  40 e2e/supervision.spec.ts:304:1 › PX-196/197: Escape with the details open closes them, not the card; a confirmation keeps its keys from a card docking after it; a denied call is never told as run (2.1s)
+  ✓  41 e2e/supervision.spec.ts:354:1 › PX-196: after a reload the details show the facts the Core folded from the log, not defaults; failed calls are told as failed (2.9s)
+  ✓  42 e2e/wave4.spec.ts:56:1 › Wave 4: compose with an @ chip and an attachment, queue-edit-send-now, decide two approvals on the docked card, read the receipts in Evidence, open the context ring, restore and redo a checkpoint (8.6s)
+  42 passed (3.4m)
