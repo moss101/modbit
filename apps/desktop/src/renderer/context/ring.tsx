@@ -8,7 +8,7 @@
  * summary shows.
  */
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { useTrayStore, type TrayStore } from "@modbit/ui";
+import { Button, useTrayStore, type TrayStore } from "@modbit/ui";
 import type { ReactNode } from "react";
 import type { AccountingInfo } from "../../shared/control-types.ts";
 import type { TaskEconomicsSummary } from "../../preload/preload.ts";
@@ -87,7 +87,7 @@ export function useAccounting(taskId: string | null, connected: boolean): { acco
   return { accounting, economics, refresh };
 }
 
-export function ContextBreakdown({ accounting, economics, setting, onSetting }: { accounting: AccountingInfo | null; economics: TaskEconomicsSummary | null; setting: UsageSetting; onSetting: (s: UsageSetting) => void }) {
+export function ContextBreakdown({ accounting, economics, setting, onSetting, onOpenInspector }: { accounting: AccountingInfo | null; economics: TaskEconomicsSummary | null; setting: UsageSetting; onSetting: (s: UsageSetting) => void; onOpenInspector?: (() => void) | undefined }) {
   if (!accounting || !accounting.available) {
     return (
       <div className="ctx" data-testid="context-tray">
@@ -156,6 +156,14 @@ export function ContextBreakdown({ accounting, economics, setting, onSetting }: 
         {accounting.windowSource === "UNKNOWN" ? " The model's window is unknown." : ` The window comes from the ${accounting.windowSource === "REGISTRY" ? "model registry" : "endpoint"}.`}
         {accounting.compactionSummaries > 0 ? ` ${accounting.compactionSummaries} earlier ${accounting.compactionSummaries === 1 ? "stretch is" : "stretches are"} summarised.` : ""}
       </p>
+      {onOpenInspector && (
+        <p className="meta">
+          <Button size="sm" variant="ghost" onClick={onOpenInspector} data-testid="context-open-inspector">
+            Open the context report
+          </Button>{" "}
+          in Task details: what was retrieved, injected, used and left out.
+        </p>
+      )}
       {bars.length > 0 && (
         <div data-testid="context-budgets">
           {bars.map((b) => (
@@ -229,7 +237,7 @@ const docks = new WeakMap<TrayStore<ReactNode>, () => void>();
  * docked one following the numbers. It draws nothing, and it alone listens to the tray store here, so a tray coming or going
  * never re-renders the conversation around it.
  */
-export function ContextTrayHost({ taskId, accounting, economics }: { taskId: string; accounting: AccountingInfo | null; economics: TaskEconomicsSummary | null }) {
+export function ContextTrayHost({ taskId, accounting, economics, onOpenInspector }: { taskId: string; accounting: AccountingInfo | null; economics: TaskEconomicsSummary | null; onOpenInspector?: (() => void) | undefined }) {
   const [setting, setSetting] = useState<UsageSetting>(loadUsageSetting);
   const trays = useTrayStore();
   const snap = useSyncExternalStore(trays.subscribe, trays.getSnapshot, trays.getSnapshot);
@@ -238,7 +246,7 @@ export function ContextTrayHost({ taskId, accounting, economics }: { taskId: str
     setSetting(s);
     saveUsageSetting(s);
   }, []);
-  const present = useCallback(() => trays.present({ id: TRAY_ID, tone: "info", title: `Context: ${ringLabel(accounting)}`, priority: 10, body: <ContextBreakdown accounting={accounting} economics={economics} setting={setting} onSetting={set} /> }), [trays, accounting, economics, setting, set]);
+  const present = useCallback(() => trays.present({ id: TRAY_ID, tone: "info", title: `Context: ${ringLabel(accounting)}`, priority: 10, body: <ContextBreakdown accounting={accounting} economics={economics} setting={setting} onSetting={set} onOpenInspector={onOpenInspector} /> }), [trays, accounting, economics, setting, set, onOpenInspector]);
   // While the tray is docked it follows the numbers.
   useEffect(() => {
     if (open) present();

@@ -132,6 +132,12 @@ export function Conversation(props: ConversationProps) {
   // PX-196: what the Core folded from the task's log stands in for what this window has not seen since it started.
   const detailsCard = useMemo(() => (card && conv.factsTaskId === taskId ? withCoreFacts(card, conv.facts, conv.asOfOffset) : card), [card, conv.facts, conv.factsTaskId, conv.asOfOffset, taskId]);
   const [moreOpen, setMoreOpen] = useState(false);
+  // The context tray's report link (REQ-PX-060): Details opens on the rail, and More opens first where the rail lives in it.
+  const [inspectorAsk, setInspectorAsk] = useState(0);
+  const openInspector = useCallback(() => {
+    if (!railSlot) setMoreOpen(true);
+    setInspectorAsk((n) => n + 1);
+  }, [railSlot]);
   // A layer: Escape closes More and nothing else, before any key scope (a docked card's Skip) sees it.
   useLayer(moreOpen, "task-more", false, () => setMoreOpen(false));
   // A docked approval card stays on top of More (its answers must always be clickable): More ends above it and scrolls inside.
@@ -357,6 +363,7 @@ export function Conversation(props: ConversationProps) {
       onStopChild={(id) => onStopChild?.(id)}
       onTerminalsChanged={onTerminalsChanged}
       onCustomize={onCustomize}
+      inspectorAsk={inspectorAsk}
     />
   );
 
@@ -367,7 +374,7 @@ export function Conversation(props: ConversationProps) {
       <span className="mb-sr-only" data-testid="conv-status">
         {card ? `${card.state}${card.waitReason ? `, waiting on ${card.waitReason}` : ""}` : conv.taskState}
       </span>
-      {connected && <ContextTrayHost key={taskId} taskId={taskId} accounting={usage.accounting} economics={usage.economics} />}
+      {connected && <ContextTrayHost key={taskId} taskId={taskId} accounting={usage.accounting} economics={usage.economics} onOpenInspector={openInspector} />}
       {railSlot && createPortal(rail, railSlot)}
       {topEndSlot &&
         createPortal(

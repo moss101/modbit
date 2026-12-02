@@ -2,12 +2,12 @@
   "product": "Modbit",
   "edition": "V3.3 EPR v1.1",
   "authority_date": "2026-09-05",
-  "generated_on": "2026-12-01",
+  "generated_on": "2026-12-02",
   "hash_algorithm": "sha256",
   "scope_rule": "docs/*.md, root *.md except MANIFEST.md, docs/decisions/*.md, graph JSON/Markdown, tools/*.py, evidence payloads; manifests exclude themselves and transient caches",
   "counts": {
     "docs": 97,
-    "root_and_tooling": 2564,
+    "root_and_tooling": 2574,
     "docs_bytes": 2415546
   },
   "sections": [
@@ -2512,6 +2512,56 @@
       "path": "evidence/m10/PX-059/tests.log",
       "bytes": 21288,
       "sha256": "ded2a971d625ee36c33dd75da7bba7e089473a2a1eab5ffb0246ee3620f72005"
+    },
+    {
+      "path": "evidence/m10/PX-060/TASK_CARD.md",
+      "bytes": 11366,
+      "sha256": "ae27793437469d3b60c1d7d40032c7d64ae08069073aa95f48f72915d4da43ad"
+    },
+    {
+      "path": "evidence/m10/PX-060/context-spec-2026-12-02.txt",
+      "bytes": 1974,
+      "sha256": "63fa0553a2f2ff00b159cc47670290c3e9437745674d0296eca8bb3dda984ad4"
+    },
+    {
+      "path": "evidence/m10/PX-060/mutation-check-2026-12-02.txt",
+      "bytes": 3198,
+      "sha256": "a5be395509606a582d998f28c8139d368d958a69be733b49f598cfe0a1c3e12f"
+    },
+    {
+      "path": "evidence/m10/PX-060/related-specs-2026-12-02.txt",
+      "bytes": 151,
+      "sha256": "95b3cf15920275a8e6bb3d0f256d0445665fb05d2e1e80c263c106505fe03aee"
+    },
+    {
+      "path": "evidence/m10/PX-060/screens/context-report-opened.png",
+      "bytes": 345427,
+      "sha256": "bd5dcdb737e061e9a039448dc87f1090a45bd368678c78bad44655a2fd557dc9"
+    },
+    {
+      "path": "evidence/m10/PX-060/screens/context-tray-with-report-link.png",
+      "bytes": 282914,
+      "sha256": "ecf10f1a7f787cbae3a66db4f340bda3b1a57921f7481b509e3f03ce3305bd3d"
+    },
+    {
+      "path": "evidence/m10/PX-060/screens/limit-tray-lower-cost-refused-at-ceiling.png",
+      "bytes": 293059,
+      "sha256": "7af210647fcfd853c55ddd413ccf4d1a91b01af16e2c2bb9ec7040d85f4388c5"
+    },
+    {
+      "path": "evidence/m10/PX-060/screens/limit-tray.png",
+      "bytes": 319148,
+      "sha256": "93380e394cf5ffd47f29d941d78aaf2d82facdbefdb26c491dbbf4c9a8a6bd05"
+    },
+    {
+      "path": "evidence/m10/PX-060/screens/network-offline-tray.png",
+      "bytes": 243384,
+      "sha256": "cf45c707749a75b31cea05f68f730eb37d03c6f2defe659d7b215b5924eef5d9"
+    },
+    {
+      "path": "evidence/m10/PX-060/unit-2026-12-02.txt",
+      "bytes": 1067,
+      "sha256": "862e5f1c6ce636afa623ae4793a77303b347a8244bbce01a89fb5eb3415cc116"
     },
     {
       "path": "evidence/m10/PX-061/SEAL.md",
@@ -13686,12 +13736,12 @@
     {
       "path": "graph/PROJECT_GRAPH.md",
       "bytes": 47982,
-      "sha256": "7f4d94fbc8508f14696cf0ac2a4b0be85c36efc3ecc96eb1402000be6e6f28af"
+      "sha256": "3a30fa14fd53c2b9d1647ceb6e5bc69b3b3ded2d23251a090ed19f8d33ca2f3c"
     },
     {
       "path": "graph/project-graph.json",
-      "bytes": 2653850,
-      "sha256": "05973a4f2f26d9c8e92c958c1faaa9631961fa37ce0ad3bbff13c9a5c3acdf34"
+      "bytes": 2654571,
+      "sha256": "78ec2543fbca7388c9bc4781bc0d8d9b74159ad4ca315e4e63984e326c98a4ca"
     },
     {
       "path": "tools/build_graph.py",

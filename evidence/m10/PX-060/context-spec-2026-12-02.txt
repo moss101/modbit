@@ -1,0 +1,11 @@
+# apps/desktop e2e/context.spec.ts, unpackaged, real Core (target/debug/modbit-core) built at 1f2c895b, desktop at the PX-060 source, macOS arm64, 2026-12-02
+  ✓  1 e2e/context.spec.ts:64:1 › PX-060: the ring shows the Core's usage; its tray lists the nine categories that sum to the total; it updates after a turn; the usage summary and the budget caps appear as set (4.7s)
+  ✓  2 e2e/context.spec.ts:170:1 › PX-060: BUDGET_EXHAUSTED docks a limit tray naming what ran out; raising the cap resumes the run with its work kept (3.0s)
+  ✓  3 e2e/context.spec.ts:263:1 › PX-060: a raise above the organisation's ceiling is refused with the Core's typed reason and changes nothing, also after the Core is killed; a raise within it resumes the run (3.8s)
+  ✓  4 e2e/context.spec.ts:303:1 › PX-060: a raise that policy sends for approval waits in the approval stack with its exact caps, applies once approved and asked again, and survives a Core kill (4.0s)
+  ✓  5 e2e/context.spec.ts:346:1 › PX-060: Continue at lower cost records the router's cost objective in the Core, then raises within the budget policy and resumes; above the ceiling the raise is refused and the cap stays (3.5s)
+  ✓  6 e2e/context.spec.ts:380:1 › PX-060: with the limit tray docked Enter is never a dead key: in the composer it acts or says why and keeps the words, and in a cap field it raises (2.0s)
+  ✓  7 e2e/context.spec.ts:410:1 › PX-060: with the network cut the offline tray docks, the transcript stays readable, a turn fails with the Core's cause, and the tray goes when the network is back (4.1s)
+  ✓  8 e2e/context.spec.ts:468:1 › PX-060: a Core that goes away docks an offline tray while it is gone, keeps the conversation readable, and takes the tray away when it is back (2.5s)
+  ✓  9 e2e/context.spec.ts:503:1 › PX-060: when policy blocks the model the turn fails before any token and a tray names the cause in the Core's words (1.8s)
+  9 passed (29.6s)

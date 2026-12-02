@@ -6,7 +6,7 @@
  * The same body stands under the title bar's More where the task area has no room for the rail.
  * Nothing here decides: Stop asks the Core to cancel or kill, Review and restore open the surfaces that already ask.
  */
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button, Icon, type IconName } from "@modbit/ui";
 import type { AgentHeaderView, PendingApprovalView } from "../../shared/conversation-types.ts";
 import type { AccountingInfo, CheckpointListInfo } from "../../shared/control-types.ts";
@@ -53,6 +53,8 @@ export interface DetailsRailProps {
   onTerminalsChanged?: (() => void) | undefined;
   /** Opens Customize, where the session's extensions and their tool servers are listed. */
   onCustomize?: (() => void) | undefined;
+  /** Bumped each time the context tray's report link asks for the context inspector (REQ-PX-060): Details opens on it. */
+  inspectorAsk?: number | undefined;
 }
 
 /** Marks an element as a value of the rail and names the preload read (or reads) it is drawn from. */
@@ -129,22 +131,46 @@ function useRailReads(taskId: string, sessionId: string | null, connected: boole
 }
 
 /** The context inspector and the economics in full, as the popover wrote them: read and shown only while Details is open. */
-function DetailsMore({ taskId, offset, economics }: { taskId: string; offset: string | undefined; economics: TaskEconomicsSummary | null }) {
+function DetailsMore({ taskId, offset, economics, inspectorAsk }: { taskId: string; offset: string | undefined; economics: TaskEconomicsSummary | null; inspectorAsk: number }) {
   const [inspector, setInspector] = useState<ContextInspectorSummary | null>(null);
+  const [loaded, setLoaded] = useState(false);
+  const inspectorEl = useRef<HTMLDetailsElement | null>(null);
+  const emptyEl = useRef<HTMLParagraphElement | null>(null);
+  const answered = useRef(0);
   useEffect(() => {
     let live = true;
     window.modbit
       .contextInspector(taskId)
       .then((i) => live && setInspector(i))
-      .catch(() => live && setInspector(null));
+      .catch(() => live && setInspector(null))
+      .finally(() => live && setLoaded(true));
     return () => {
       live = false;
     };
   }, [taskId, offset]);
+  // The context tray's report link: once the inspector is read, open it and bring it into view (each ask once).
+  useEffect(() => {
+    if (inspectorAsk <= answered.current || !loaded) return;
+    answered.current = inspectorAsk;
+    if (inspectorEl.current) {
+      inspectorEl.current.open = true;
+      inspectorEl.current.scrollIntoView({ block: "nearest" });
+      inspectorEl.current.querySelector<HTMLElement>("summary")?.focus();
+    } else {
+      emptyEl.current?.scrollIntoView({ block: "nearest" });
+      emptyEl.current?.focus();
+    }
+  }, [inspectorAsk, loaded, inspector]);
+  const asked = inspectorAsk > 0;
   return (
     <>
+      {asked && loaded && !(inspector && inspector.packId !== "") && (
+        <p ref={emptyEl} className="meta" tabIndex={-1} data-testid="context-inspector-empty">
+          {inspector ? "The context inspector is empty: the Core has not packed any retrieved context for this task. The breakdown above counts everything the request held." : "The Core did not return the context inspector for this task."}
+        </p>
+      )}
       {inspector && inspector.packId !== "" && (
-        <details className="task-section" data-testid="context-inspector">
+        <details ref={inspectorEl} className="task-section" data-testid="context-inspector">
           <summary>
             Context: {inspector.entries.filter((e) => e.injected).length} of {inspector.entries.length} fragment(s) injected, {inspector.tokenUsed}/{inspector.tokenBudget} tokens, {inspector.omittedCount} omitted
             {inspector.rejectedRefs.length > 0 ? `, ${inspector.rejectedRefs.length} refused for missing provenance` : ""}
@@ -202,6 +228,10 @@ export function DetailsRail(p: DetailsRailProps) {
   const contextTray = useContextTray();
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [checkpointsOpen, setCheckpointsOpen] = useState(false);
+  const inspectorAsk = p.inspectorAsk ?? 0;
+  useEffect(() => {
+    if (inspectorAsk > 0) setDetailsOpen(true);
+  }, [inspectorAsk]);
   const started = !!card && card.state !== "Created" && card.state !== "Queued";
   const reads = useRailReads(taskId, sessionId, connected, started, p.header, `${card?.state ?? ""}:${p.header?.filesChanged ?? ""}`, card?.lastOffset ?? "");
   const header = reads.header;
@@ -289,7 +319,7 @@ export function DetailsRail(p: DetailsRailProps) {
             )}
           </dl>
         )}
-        {detailsOpen && <DetailsMore taskId={taskId} offset={card?.lastOffset} economics={economics} />}
+        {detailsOpen && <DetailsMore taskId={taskId} offset={card?.lastOffset} economics={economics} inspectorAsk={inspectorAsk} />}
       </div>
 
       <Section id="environment" title="Environment">
