@@ -1,0 +1,11 @@
+✔ REQ-PX-060: the ring is unknown until the Core has a request and a window; then ok, warn and danger by share of the window (6.454292ms)
+✔ REQ-PX-060: the nine-category breakdown is checked against the total the Core counted (0.064875ms)
+✔ REQ-PX-060: budgets show as bars when capped; near a limit is the window or a cap at 80% or more; the usage setting decides when the summary shows (0.093917ms)
+✔ REQ-PX-060: trays are due by the Core's typed codes: the Core away, BUDGET_EXHAUSTED, MODEL_NOT_ALLOWED; a start-up is not offline (0.346542ms)
+✔ REQ-PX-060: a new budget cap is whole digits or nothing (0.069917ms)
+✔ REQ-PX-060: the Core's typed answers to a raise are said in words, and an untyped one is shown as the Core's (0.595291ms)
+✔ REQ-PX-060: a network the operating system reports gone docks its own offline tray beside, never in place of, the Core's (0.126209ms)
+✔ REQ-PX-060: the limit tray's stages are the budget policy's, in its order, and the lower-cost note says what the router did (0.095125ms)
+ℹ tests 8
+ℹ pass 8
+ℹ fail 0

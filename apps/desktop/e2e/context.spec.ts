@@ -43,6 +43,24 @@ async function breakdown(page: Page): Promise<{ total: bigint; sum: bigint; rows
   };
 }
 
+/**
+ * Each figure the open tray and the ring show against the Core's own accounting, read in one pass: every category (name and
+ * tokens, in the Core's order), the total and the ring's percent. "ok", or what differed. A refresh between the two reads can
+ * pair snapshots, so callers poll it.
+ */
+async function figuresMatchCore(page: Page, taskId: string): Promise<string> {
+  return page.evaluate(async (t) => {
+    const a = await window.modbit.contextAccounting(t);
+    const shown = [...document.querySelectorAll('[data-testid="context-category"]')].map((e) => `${e.getAttribute("data-category")}=${e.getAttribute("data-tokens")}`);
+    const core = a.categories.map((c) => `${c.category}=${c.tokens}`);
+    const total = document.querySelector('[data-testid="context-tray"]')?.getAttribute("data-total") ?? "";
+    const ring = document.querySelector('[data-testid="context-ring"]')?.getAttribute("data-percent") ?? "";
+    const ringCore = a.available && a.windowSource !== "UNKNOWN" && a.windowTokens !== "0" ? String(Math.min(100, Math.round(a.usedBp / 100))) : "";
+    const same = shown.join(";") === core.join(";") && total === a.totalTokens && ring === ringCore;
+    return same ? "ok" : `shown ${shown.join(";")} total ${total} ring ${ring}; core ${core.join(";")} total ${a.totalTokens} ring ${ringCore}`;
+  }, taskId);
+}
+
 test("PX-060: the ring shows the Core's usage; its tray lists the nine categories that sum to the total; it updates after a turn; the usage summary and the budget caps appear as set", async () => {
   test.setTimeout(240_000);
   const repo = newRepo();
@@ -82,6 +100,8 @@ test("PX-060: the ring shows the Core's usage; its tray lists the nine categorie
     await ring.click();
     await expect(page.getByTestId("context-tray")).toBeVisible();
     const first = await breakdown(page);
+    // Each category, the total and the ring are the Core's own figures, not only a sum that agrees.
+    await expect.poll(() => figuresMatchCore(page, taskId), { timeout: 15_000 }).toBe("ok");
     expect(first.rows, "the Core's nine categories").toBe(9);
     expect(first.sum, `the categories sum to the total: ${first.detail}`).toBe(first.total);
     expect(first.sums).toBe("true");
@@ -111,6 +131,7 @@ test("PX-060: the ring shows the Core's usage; its tray lists the nine categorie
     if ((await ring.getAttribute("aria-expanded")) !== "true") await ring.click();
     await expect(page.getByTestId("context-tray")).toBeVisible();
     const second = await breakdown(page);
+    await expect.poll(() => figuresMatchCore(page, taskId), { timeout: 15_000 }).toBe("ok");
     expect(second.total).toBe(340_000n);
     expect(second.sum, second.detail).toBe(second.total);
     expect(second.rows).toBe(9);
@@ -120,10 +141,25 @@ test("PX-060: the ring shows the Core's usage; its tray lists the nine categorie
     await expect(page.getByTestId("usage-summary")).toBeVisible();
     await expect(page.getByTestId("usage-setting")).toHaveValue("auto");
     await accessible(page, "the context breakdown near the limit, with the usage summary");
+    // The report link opens the context inspector in Task details, beside the conversation at this width.
+    const report = page.locator('[data-testid="context-inspector"][open], [data-testid="context-inspector-empty"]');
+    await page.getByTestId("context-open-inspector").click();
+    await expect(page.getByTestId("task-details")).toHaveAttribute("data-open", "true");
+    await expect(report).toBeVisible();
+    // Focus moves into the report (its summary, or the empty note), so the keyboard is where the eyes are.
+    await expect.poll(() => page.evaluate(() => !!document.activeElement?.closest('[data-testid="context-inspector"], [data-testid="context-inspector-empty"]'))).toBe(true);
     // The ring is a button: Escape from the tray's own Dismiss closes the tray.
     await page.getByTestId("tray-dismiss").click();
     await expect(page.getByTestId("context-tray")).toHaveCount(0);
     await expect(ring).toHaveAttribute("aria-expanded", "false");
+    // Where the task area is 800 px or narrower the rail lives under More: the link opens More first.
+    await setContentSize(app, page, 1000, 700);
+    await ring.click();
+    await expect(page.getByTestId("context-tray")).toBeVisible();
+    await page.getByTestId("context-open-inspector").click();
+    await expect(page.getByTestId("task-more")).toBeVisible();
+    await expect(page.getByTestId("task-more")).toHaveAttribute("data-holds-details", "true");
+    await expect(report).toBeVisible();
   } finally {
     release.open();
     await closeApp(app);
@@ -158,6 +194,9 @@ test("PX-060: BUDGET_EXHAUSTED docks a limit tray naming what ran out; raising t
     await expect(tray).toBeVisible({ timeout: 120_000 });
     await expect(page.getByTestId("tray-budget-text")).toContainText("max_wall_ms");
     await expect(page.getByTestId("tray-budget-bar").first()).toContainText("Time cap");
+    // The staged outcomes, in the budget policy's order: raise, lower cost, the ceiling.
+    expect(await page.getByTestId("tray-budget-stage").evaluateAll((els) => els.map((e) => e.getAttribute("data-stage")))).toEqual(["raise", "lower-cost", "ceiling"]);
+    await expect(page.getByTestId("tray-budget-stage").last()).toContainText("no approval lifts it");
     await accessible(page, "the budget-exhausted tray");
     // A cap that is not a whole number is refused where it is typed.
     await page.getByTestId("tray-budget-wall").fill("ten");
@@ -301,6 +340,128 @@ test("PX-060: a raise that policy sends for approval waits in the approval stack
     expect(await capNow(page, taskId)).toBe("3600000");
   } finally {
     await close();
+  }
+});
+
+test("PX-060: Continue at lower cost records the router's cost objective in the Core, then raises within the budget policy and resumes; above the ceiling the raise is refused and the cap stays", async () => {
+  test.setTimeout(300_000);
+  const { page, taskId, close } = await exhaustedAtTheTray({ MODBIT_BUDGET_POLICY: "ceiling_wall_ms=3600000" }, "lowercost");
+  try {
+    const objective = () => page.evaluate((t) => window.modbit.composerPosture(t).then((p) => p.preference.objective), taskId);
+    const before = await objective();
+    expect(before).not.toBe("COST");
+    // Lower cost alone cannot continue past a spent cap: refused where it is typed, and nothing is recorded.
+    await page.getByTestId("tray-budget-lower-cost").click();
+    await expect(page.getByTestId("tray-budget-note")).toContainText("room under the cap");
+    expect(await objective()).toBe(before);
+    // Above the ceiling: the router's lower cost is recorded in the Core, the raise is refused by the policy, the cap is unchanged.
+    await page.getByTestId("tray-budget-wall").fill("7200");
+    await page.getByTestId("tray-budget-lower-cost").click();
+    await expect(page.getByTestId("tray-budget-routing")).toContainText("Lower cost is recorded");
+    await expect(page.getByTestId("tray-budget-note")).toHaveAttribute("data-outcome", "ceiling");
+    await expect.poll(objective).toBe("COST");
+    // The composer's model chip follows the Core's preference: never a stale objective beside the tray.
+    await expect(page.getByTestId("model-chip-variant")).toHaveText("Cost");
+    expect(await capNow(page, taskId)).toBe("1");
+    await accessible(page, "the limit tray after lower cost was refused at the ceiling");
+    // Within the ceiling it applies, and the run resumes with its work.
+    await page.getByTestId("tray-budget-wall").fill("3600");
+    await page.getByTestId("tray-budget-lower-cost").click();
+    await expect(page.getByTestId("review")).toBeVisible({ timeout: 120_000 });
+    await page.keyboard.press("Escape");
+    await expect(page.getByTestId("tray-budget")).toHaveCount(0);
+    expect(await capNow(page, taskId)).toBe("3600000");
+    expect(await objective()).toBe("COST");
+  } finally {
+    await close();
+  }
+});
+
+test("PX-060: with the limit tray docked Enter is never a dead key: in the composer it acts or says why and keeps the words, and in a cap field it raises", async () => {
+  test.setTimeout(300_000);
+  const { page, taskId, close } = await exhaustedAtTheTray({}, "enter");
+  try {
+    const input = page.getByTestId("composer-input");
+    const words = "carry on after the limit";
+    await input.fill(words);
+    await input.press("Enter");
+    // Either the composer took the words (they are in the transcript or the queue) or it said why inline and kept them.
+    await expect
+      .poll(
+        async () => {
+          const v = await input.inputValue();
+          if (v === words && (await page.getByTestId("composer-error").count()) > 0) return "said why, kept the words";
+          if (v === "" && (await page.getByText(words, { exact: true }).count()) > 0) return "took the words";
+          return `inert: input "${v}"`;
+        },
+        { timeout: 30_000 },
+      )
+      .toMatch(/^(said why|took the words)/);
+    // The tray is still there for its own cause, and Enter in its cap field is its primary action.
+    await expect(page.getByTestId("tray-budget")).toBeVisible({ timeout: 60_000 });
+    await page.getByTestId("tray-budget-wall").fill("3600");
+    await page.getByTestId("tray-budget-wall").press("Enter");
+    await expect.poll(() => capNow(page, taskId), { timeout: 30_000 }).toBe("3600000");
+  } finally {
+    await close();
+  }
+});
+
+test("PX-060: with the network cut the offline tray docks, the transcript stays readable, a turn fails with the Core's cause, and the tray goes when the network is back", async () => {
+  test.setTimeout(360_000);
+  const repo = newRepo();
+  const inner = await routedModel(async (): Promise<ModelPart[]> => ["Hello."]);
+  // The provider as the network sees it: while cut, every connection is dropped without an answer.
+  let cut = false;
+  const proxy = createServer((req, res) => {
+    if (cut) {
+      req.socket.destroy();
+      return;
+    }
+    const chunks: Buffer[] = [];
+    req.on("data", (c: Buffer) => chunks.push(c));
+    req.on("end", () => {
+      void fetch(inner.url + (req.url ?? ""), { method: req.method ?? "POST", headers: { "content-type": "application/json" }, body: new Uint8Array(Buffer.concat(chunks)) }).then(async (r) => {
+        res.writeHead(r.status, { "content-type": r.headers.get("content-type") ?? "text/event-stream" });
+        for await (const part of r.body as unknown as AsyncIterable<Uint8Array>) res.write(part);
+        res.end();
+      });
+    });
+  });
+  await new Promise<void>((r) => proxy.listen(0, "127.0.0.1", r));
+  const url = `http://127.0.0.1:${(proxy.address() as { port: number }).port}`;
+  const dataDir = mkdtempSync(join(tmpdir(), "modbit-e2e-network-"));
+  const { app, page } = await launch(dataDir, { env: { MODBIT_OPENAI_BASE_URL: url } });
+  try {
+    await setContentSize(app, page, 1280, 800);
+    await startAndOpen(page, "say hello", repo);
+    await expect(page.getByTestId("conv-assistant").first()).toBeVisible({ timeout: 60_000 });
+    await expect(page.locator('[data-tray-id="network-offline"]')).toHaveCount(0);
+    // Cut the network: the window's (the operating system's word) and the provider's.
+    cut = true;
+    proxy.closeAllConnections();
+    await page.context().setOffline(true);
+    await expect(page.getByTestId("tray-network-offline-text")).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByTestId("tray-network-offline-text")).toContainText("stay readable");
+    await expect(page.getByTestId("conv-assistant").first()).toBeVisible();
+    await accessible(page, "the offline tray");
+    // Sending goes to the Core, which runs here; the turn that needs the model fails with the Core's cause.
+    await page.getByTestId("composer-input").fill("say it again");
+    await page.getByTestId("composer-input").press("Enter");
+    await expect(page.getByTestId("conv-failure")).toBeVisible({ timeout: 240_000 });
+    await expect(page.getByTestId("conv-failure-cause")).toContainText("provider");
+    await expect(page.getByTestId("tray-network-offline-text")).toBeVisible();
+    await expect(page.getByTestId("conv-assistant").first()).toBeVisible();
+    // The network is back: the tray goes by itself.
+    cut = false;
+    await page.context().setOffline(false);
+    await expect(page.locator('[data-tray-id="network-offline"]')).toHaveCount(0, { timeout: 15_000 });
+  } finally {
+    cut = false;
+    await page.context().setOffline(false).catch(() => {});
+    await closeApp(app);
+    proxy.close();
+    inner.server.close();
   }
 });
 

@@ -7,7 +7,7 @@
   "scope_rule": "docs/*.md, root *.md except MANIFEST.md, docs/decisions/*.md, graph JSON/Markdown, tools/*.py, evidence payloads; manifests exclude themselves and transient caches",
   "counts": {
     "docs": 97,
-    "root_and_tooling": 2569,
+    "root_and_tooling": 2581,
     "docs_bytes": 2419619
   },
   "sections": [
@@ -2520,13 +2520,33 @@
     },
     {
       "path": "evidence/m10/PX-060/DR-022.md",
-      "bytes": 4873,
-      "sha256": "7f8d5ba7aa2ee4c7d2569f33c6a13aa6130801fdc4e4b9976ba2733686fe5c90"
+      "bytes": 4965,
+      "sha256": "59f4d464a1074549f9ceee8b97954d44ef4c5035691b2da1a97870d7da9f049f"
+    },
+    {
+      "path": "evidence/m10/PX-060/TASK_CARD.md",
+      "bytes": 12513,
+      "sha256": "81f829fcf3fef72dc11b25a8239da4ce2c139e187460cc9a33555c24d62d1865"
+    },
+    {
+      "path": "evidence/m10/PX-060/ci-desktop-per-os-46825732694.txt",
+      "bytes": 11776,
+      "sha256": "1f6aa77f4c1bb3bd60bc4bd6d3b9ae4ef2527d1ca713ca843477206d66f400a4"
+    },
+    {
+      "path": "evidence/m10/PX-060/ci-run-46825732694.json",
+      "bytes": 65341,
+      "sha256": "ab95ef55ff9e63a53afa84127c068e4eaacf277263b078c4a4c9d30f24b5857f"
+    },
+    {
+      "path": "evidence/m10/PX-060/context-spec-2026-12-02.txt",
+      "bytes": 1974,
+      "sha256": "63fa0553a2f2ff00b159cc47670290c3e9437745674d0296eca8bb3dda984ad4"
     },
     {
       "path": "evidence/m10/PX-060/dr-022-desktop-e2e-2026-12-02.txt",
-      "bytes": 2220,
-      "sha256": "b8c124b2b14c129e8f712faa943deb6bc06c8a06616f53153cc5ac733e28183e"
+      "bytes": 2900,
+      "sha256": "4733b2c1dd50722abed05f1b8aacfdb77cacd253f92a877292779b74a8f93975"
     },
     {
       "path": "evidence/m10/PX-060/dr-022-mutation-check-2026-12-02.txt",
@@ -2537,6 +2557,46 @@
       "path": "evidence/m10/PX-060/dr-022-rust-tests-2026-12-02.txt",
       "bytes": 990,
       "sha256": "ba3af5d0c38b351820a6385a8c84e84604602802b03a748fbc675568e26b3f70"
+    },
+    {
+      "path": "evidence/m10/PX-060/mutation-check-2026-12-02.txt",
+      "bytes": 3198,
+      "sha256": "a5be395509606a582d998f28c8139d368d958a69be733b49f598cfe0a1c3e12f"
+    },
+    {
+      "path": "evidence/m10/PX-060/related-specs-2026-12-02.txt",
+      "bytes": 151,
+      "sha256": "95b3cf15920275a8e6bb3d0f256d0445665fb05d2e1e80c263c106505fe03aee"
+    },
+    {
+      "path": "evidence/m10/PX-060/screens/context-report-opened.png",
+      "bytes": 345427,
+      "sha256": "bd5dcdb737e061e9a039448dc87f1090a45bd368678c78bad44655a2fd557dc9"
+    },
+    {
+      "path": "evidence/m10/PX-060/screens/context-tray-with-report-link.png",
+      "bytes": 282914,
+      "sha256": "ecf10f1a7f787cbae3a66db4f340bda3b1a57921f7481b509e3f03ce3305bd3d"
+    },
+    {
+      "path": "evidence/m10/PX-060/screens/limit-tray-lower-cost-refused-at-ceiling.png",
+      "bytes": 293059,
+      "sha256": "7af210647fcfd853c55ddd413ccf4d1a91b01af16e2c2bb9ec7040d85f4388c5"
+    },
+    {
+      "path": "evidence/m10/PX-060/screens/limit-tray.png",
+      "bytes": 319148,
+      "sha256": "93380e394cf5ffd47f29d941d78aaf2d82facdbefdb26c491dbbf4c9a8a6bd05"
+    },
+    {
+      "path": "evidence/m10/PX-060/screens/network-offline-tray.png",
+      "bytes": 243384,
+      "sha256": "cf45c707749a75b31cea05f68f730eb37d03c6f2defe659d7b215b5924eef5d9"
+    },
+    {
+      "path": "evidence/m10/PX-060/unit-2026-12-02.txt",
+      "bytes": 1067,
+      "sha256": "862e5f1c6ce636afa623ae4793a77303b347a8244bbce01a89fb5eb3415cc116"
     },
     {
       "path": "evidence/m10/PX-061/SEAL.md",
@@ -13715,8 +13775,8 @@
     },
     {
       "path": "graph/project-graph.json",
-      "bytes": 2653850,
-      "sha256": "812dbb6b7e8cb3f4119b146863ce4cdc5d9a1a3ec02f0dfbd00a5ad8abcf385b"
+      "bytes": 2655372,
+      "sha256": "8a8eb636436d2edd4ceb0382fa584b1cced49d358d7fb5fdde7dceae0599e844"
     },
     {
       "path": "tools/build_graph.py",

@@ -17,7 +17,7 @@ process.env.MODBIT_NEXT_PROMPT_SUGGESTIONS ??= "off";
 
 // PX-048: the typed apps panel (Changes, Terminal with its input lease and replay, per-task panel state, the Browser app) runs on
 // the packaged build too, against the execd and Core the package carries.
-export const PACKAGED_SUBSET = ["conversation", "approvals", "supervision", "perf-budgets", "apps-panel", "changes-app", "apps-panel-state", "apps-browser"];
+export const PACKAGED_SUBSET = ["conversation", "approvals", "supervision", "perf-budgets", "apps-panel", "changes-app", "apps-panel-state", "apps-browser", "context"];
 
 export default defineConfig({
   testDir: ".",

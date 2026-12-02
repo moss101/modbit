@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import type { AccountingInfo } from "../../shared/control-types.ts";
-import { budgetBars, categorySum, countFrom, nearLimit, percentUsed, raiseOutcome, ringLabel, ringLevel, sumsToTotal, trayPlan, usageVisible } from "./model.ts";
+import { BUDGET_STAGES, budgetBars, categorySum, countFrom, lowerCostNote, nearLimit, percentUsed, raiseOutcome, ringLabel, ringLevel, sumsToTotal, trayPlan, usageVisible } from "./model.ts";
 import { parseUsageSetting } from "./prefs.ts";
 
 const acct = (over: Partial<AccountingInfo> = {}): AccountingInfo => ({
@@ -92,4 +92,34 @@ test("REQ-PX-060: the Core's typed answers to a raise are said in words, and an 
   assert.equal(raiseOutcome("BUDGET_POLICY_INVALID: unreadable").kind, "policy");
   const other = raiseOutcome("UNKNOWN_TASK: t");
   assert.deepEqual([other.kind, other.text], ["other", "The Core refused: UNKNOWN_TASK: t"]);
+});
+
+test("REQ-PX-060: a network the operating system reports gone docks its own offline tray beside, never in place of, the Core's", () => {
+  const base = { coreState: "connected" as const, everConnected: true, coreReason: "", diagnostic: null, taskId: "t" };
+  assert.deepEqual(trayPlan({ ...base, networkOnline: true }), []);
+  assert.deepEqual(trayPlan(base), [], "no reading is not offline");
+  const net = trayPlan({ ...base, networkOnline: false });
+  assert.deepEqual(
+    net.map((s) => [s.kind, s.id]),
+    [["offline", "network-offline"]],
+  );
+  assert.match(net[0]!.text, /stay readable/);
+  assert.match(net[0]!.text, /fails with its cause until the connection returns/);
+  assert.deepEqual(
+    trayPlan({ ...base, coreState: "restarting", networkOnline: false }).map((s) => s.id),
+    ["core-offline", "network-offline"],
+  );
+});
+
+test("REQ-PX-060: the limit tray's stages are the budget policy's, in its order, and the lower-cost note says what the router did", () => {
+  assert.deepEqual(
+    BUDGET_STAGES.map((s) => s.id),
+    ["raise", "lower-cost", "ceiling"],
+  );
+  assert.match(BUDGET_STAGES[2]!.text, /no approval lifts it/);
+  const r = (outcome: string, reasonCode: string, detail = "", effective = "NEXT_ROUND_BOUNDARY") => lowerCostNote({ effective, routing: { outcome, reasonCode, detail } });
+  assert.match(r("DIRECT", "NO_ACTIVE_REGISTRY"), /No signed model registry is active, so the router keeps the current model/);
+  assert.match(r("PINNED", "MANUAL_PIN"), /pinned to one model/);
+  assert.equal(r("ROUTED", "FLOOR_APPLIED", "cheapest feasible plan", "IMMEDIATE"), "Lower cost is recorded and applies now. cheapest feasible plan");
+  assert.equal(r("NOT_YET_EVALUATED", "", ""), "Lower cost is recorded and applies from the next step.");
 });

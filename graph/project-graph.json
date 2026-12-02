@@ -36621,17 +36621,43 @@
    ],
    "task_card": "docs/62_PRODUCT_EXTENSION_REQUIREMENTS_TASKS_AND_QUALIFICATIONS.md#px-060",
    "audit_at_adoption": "DOCUMENTED-ONLY; no product caller present",
-   "status": "NOT_STARTED",
-   "evidence": [],
+   "status": "REAL_TESTING",
+   "evidence": [
+    "artifact:evidence/m10/PX-060/TASK_CARD.md",
+    "test:apps/desktop/e2e/context.spec.ts",
+    "artifact:evidence/m10/PX-060/context-spec-2026-12-02.txt",
+    "artifact:evidence/m10/PX-060/related-specs-2026-12-02.txt",
+    "artifact:evidence/m10/PX-060/unit-2026-12-02.txt",
+    "artifact:evidence/m10/PX-060/mutation-check-2026-12-02.txt",
+    "run:gha-46825732694",
+    "commit:4a429b32",
+    "artifact:evidence/m10/PX-060/ci-run-46825732694.json",
+    "artifact:evidence/m10/PX-060/ci-desktop-per-os-46825732694.txt",
+    "artifact:evidence/m10/PX-060/DR-022.md",
+    "test:services/modbit-core/tests/surface_protocol.rs::dr_022_a_provider_failure_names_the_failed_calls_request_ids_on_the_log_and_in_the_status",
+    "artifact:evidence/m10/PX-060/dr-022-mutation-check-2026-12-02.txt"
+   ],
    "notes": [
     {
      "at": "2026-11-07T08:07:29Z",
      "from": "NOT_STARTED",
      "to": "NOT_STARTED",
      "note": "Audit 2026-11-07 at d4c5458a, code read, not run, evidence/m10/graph-audit-2026-11-07: IMPLEMENTED-PARTIAL. Ring, categories, raise via budget policy, ceiling, retry are real: context/ring.tsx, tray-director.tsx, e2e/context.spec.ts, qual-gaps.spec.ts; unpackaged, scripted. First missing link: limit tray has no staged text or lower-cost action. Offline tray keys on Core state, never network; error tray is a block with no request id."
+    },
+    {
+     "at": "2026-12-02T06:25:05Z",
+     "from": "WIRED",
+     "to": "REAL_TESTING",
+     "note": "Re-audited 2026-12-02 at 1f2c895b; limit tray stages and lower cost, context report link, network offline tray, per-category check, Enter, packaged subset. Open: request-id copy needs a DR (Core diagnostic or main-process change); no desktop live-gateway leg."
+    },
+    {
+     "at": "2026-12-02T08:04:41Z",
+     "from": "REAL_TESTING",
+     "to": "REAL_TESTING",
+     "note": "PR 265 merged as 4a429b32 (CI 46825732694 green; context suite 54/54 across packaged and unpackaged desktop on three OSes). Request-id slice under DR-PX-2026-12-02-022 (accepted 2026-12-02) in PR 266. Open: desktop live-gateway leg."
     }
    ],
-   "status_changed_on": "2026-11-07T08:07:29Z"
+   "status_changed_on": "2026-12-02T08:04:41Z"
   },
   {
    "id": "PX-061",
