@@ -149,6 +149,7 @@ Main CI on PR 265's merge commit (4a429b32) failed one test in the packaged macO
 - **Per job, from the logs** (`ci-desktop-per-os-46860450934.txt`): all ten context tests pass in all six desktop jobs, 60 of 60, on the unpackaged desktop E2E and the packaged app on macOS, Linux and Windows. They include the network cut with its fix and the request-id test. `states.spec.ts` passes on all three OSes.
 - **Merge.** Merged to main as f9dd41dc (squash), 2026-12-02.
 - **Main CI** on f9dd41dc: run 46873133101 (`ci-run-46873133101.json`, `main-ci-f9dd41dc.txt`). 17 of 19 jobs green after one rerun of the cloud job (`qual_m8_2`, a worker-failover timeout in `apps/cloud-worker`, passed on attempt 2). The locked-files check fails on that run: the squash message put the `Decision-Record:` trailer in a middle paragraph. The change is authorized by the accepted record in the same commit, and history is not rewritten (details in `DR-022.md`). The summary job fails with it.
+- **Main CI after the record.** Run 46890615664 on 05b77c9b, the commit that recorded PR 266 (`ci-run-46890615664.json`): conclusion success, 19 of 19 jobs, attempt 1. It is the first green main run with PR 266's code, and its packaged macOS job includes the network-cut test that failed on 4a429b32.
 
 ## Status
 

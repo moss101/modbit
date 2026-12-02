@@ -100,6 +100,21 @@ See `hold-test-2026-12-02.txt`, `cli-parity-2026-12-02.txt` and `run-control-sui
 - Send now during a shell command is proven with the scripted provider, not the live one. The broker's cancel path does not depend on the provider, and the live leg cuts a live stream.
 - The unknown-outcome hold and the CLI parity test are unix-only, because they use `pgrep`, `kill` and `sleep`. Windows CI does not run them.
 
+## CI and merge (PR 267)
+
+- **PR 267 CI.** Run 46894447609 on head 3bdb374d (`ci-run-46894447609.json`, `ci-pr267-2026-12-02.txt`).
+  - Attempt 1 failed one job, `rust CI_COMPATIBLE (windows-latest)`, on a test outside this change: PX-179's `gui_suite` (`gui_element/files-archive-confirm`, no completion-time `GuiEvidenceEvaluated FAIL` in the regressed run). Both new tests are unix-only, so that job does not build them.
+  - The Windows job alone was rerun as attempt 2, and it passed, PX-179 included. All 19 jobs are green.
+- **Merge.** Merged to main as ac245287 (squash, no locked file touched), 2026-12-02.
+- **Main CI** on ac245287: run 46925346020 (`ci-run-46925346020.json`): conclusion success, 19 of 19 jobs on attempt 2. Attempt 1 had two macOS jobs (desktop E2E and rust) cancelled before they started: "The job was not acquired by Runner of type hosted even after multiple attempts" (macOS capacity). They were rerun alone.
+
 ## Status
 
-Stays REAL_TESTING until this branch's PR is merged with all CI green. Then E2E_PROVEN and COMPLETE on: the live leg (run 45221342126), the two new tests, the existing suite and main CI on the merge. No release gate is attested.
+REAL_TESTING → E2E_PROVEN → COMPLETE through `tools/graph.py`, on:
+
+- the live leg (live-core 45221342126);
+- the two new tests and the existing `run_control` suite on the real Core;
+- PR CI 46894447609;
+- main CI on the merge.
+
+No release gate is attested.

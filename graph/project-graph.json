@@ -36197,7 +36197,7 @@
    ],
    "task_card": "docs/62_PRODUCT_EXTENSION_REQUIREMENTS_TASKS_AND_QUALIFICATIONS.md#px-050",
    "audit_at_adoption": "DOCUMENTED-ONLY; no product caller present",
-   "status": "REAL_TESTING",
+   "status": "COMPLETE",
    "evidence": [
     "commit:d10d46d7",
     "run:38990216920",
@@ -36213,7 +36213,13 @@
     "artifact:evidence/m10/PX-050/TASK_CARD.md",
     "artifact:evidence/m10/PX-050/hold-test-2026-12-02.txt",
     "artifact:evidence/m10/PX-050/cli-parity-2026-12-02.txt",
-    "artifact:evidence/m10/PX-050/run-control-suite-2026-12-02.txt"
+    "artifact:evidence/m10/PX-050/run-control-suite-2026-12-02.txt",
+    "run:gha-46894447609",
+    "run:gha-46925346020",
+    "commit:ac245287",
+    "artifact:evidence/m10/PX-050/ci-run-46894447609.json",
+    "artifact:evidence/m10/PX-050/ci-pr267-2026-12-02.txt",
+    "artifact:evidence/m10/PX-050/ci-run-46925346020.json"
    ],
    "notes": [
     {
@@ -36230,7 +36236,7 @@
     }
    ],
    "owner_agent": "graph-integrator",
-   "status_changed_on": "2026-12-02T13:40:05Z"
+   "status_changed_on": "2026-12-02T19:29:41Z"
   },
   {
    "id": "PX-051",
@@ -36512,7 +36518,11 @@
     "run:38990216920",
     "test:services/modbit-core/tests/run_control.rs::qual_px_057_ask_allowlist_rules_scope_expiry_and_revocation_against_the_real_approval_flow",
     "test:services/modbit-core/tests/run_control.rs::qual_px_057_always_ask_classes_ask_under_run_everything_and_run_everything_dies_with_the_process",
-    "test:apps/desktop/e2e/approvals.spec.ts"
+    "test:apps/desktop/e2e/approvals.spec.ts",
+    "run:gha-45221342126",
+    "artifact:benchmarks/live-results/live-core/45221342126/px057-allowlist.json",
+    "artifact:evidence/m10/PX-057/FINDING-2026-12-02.md",
+    "artifact:evidence/m10/PX-057/contained-probe-2026-12-02.txt"
    ],
    "notes": [
     {
@@ -36520,10 +36530,16 @@
      "from": "WIRED",
      "to": "REAL_TESTING",
      "note": "graph integration 2026-10-17 on main dbe83fc9: Presets, exact-prefix allow rules with receipts, always-ask classes under Run everything, restart behaviour and revocation are proven on the real approval flow; the sandbox-contained allowlist path is proven at kernel level only and the liv Open: Allowlist-with-sandbox contained/uncontained path proven at kernel level only (PR #64); live-gateway leg not run; 'continue at lower cost' action needs the picker's routing (PR #67)"
+    },
+    {
+     "at": "2026-12-02T19:29:41Z",
+     "from": "REAL_TESTING",
+     "to": "REAL_TESTING",
+     "note": "Audit 2026-12-02 at ac245287: live leg px057-allowlist passed in live-core 45221342126 (29/29, never recorded). Finding: the ALLOWLIST_SANDBOX contained approval is unreachable as built (review_isolated ceiling ReversibleWrite refuses protected writes first; cloud tasks cannot set a run mode). Needs an owner DR. CLI identity of run-mode/allow untested."
     }
    ],
    "owner_agent": "graph-integrator",
-   "status_changed_on": "2026-10-17T06:34:55Z"
+   "status_changed_on": "2026-12-02T19:29:41Z"
   },
   {
    "id": "PX-058",
@@ -36659,7 +36675,9 @@
     "artifact:evidence/m10/PX-060/ci-fix-2026-12-02.txt",
     "artifact:evidence/m10/PX-060/main-ci-f9dd41dc.txt",
     "artifact:evidence/m10/PX-060/ci-run-46873133101.json",
-    "test:apps/desktop/e2e/context.spec.ts::DR-PX-2026-12-02-022"
+    "test:apps/desktop/e2e/context.spec.ts::DR-PX-2026-12-02-022",
+    "run:gha-46890615664",
+    "artifact:evidence/m10/PX-060/ci-run-46890615664.json"
    ],
    "notes": [
     {
@@ -36685,9 +36703,15 @@
      "from": "REAL_TESTING",
      "to": "REAL_TESTING",
      "note": "PR 266 merged as f9dd41dc (CI 46860450934 green 19/19; context suite 60/60 on six desktop jobs, packaged included). Request-id slice under DR-PX-2026-12-02-022 is built. Main run 46873133101: 17/19 after a cloud rerun; the locked-files job is red because the squash message lost the Decision-Record trailer (the accepted record is in the same commit). Open: desktop live-gateway leg."
+    },
+    {
+     "at": "2026-12-02T19:29:41Z",
+     "from": "REAL_TESTING",
+     "to": "REAL_TESTING",
+     "note": "Main CI 46890615664 on 05b77c9b (PR 266's record) green 19/19: the first green main run with PR 266's code, the network-cut fix passing on the packaged macOS job. Open: desktop live-gateway leg."
     }
    ],
-   "status_changed_on": "2026-12-02T13:19:09Z"
+   "status_changed_on": "2026-12-02T19:29:41Z"
   },
   {
    "id": "PX-061",

@@ -1,0 +1,135 @@
+diff --git a/services/modbit-core/tests/run_control.rs b/services/modbit-core/tests/run_control.rs
+index ad658516..fb3311e1 100644
+--- a/services/modbit-core/tests/run_control.rs
++++ b/services/modbit-core/tests/run_control.rs
+@@ -1558,6 +1558,7 @@ fn command_model() -> Script {
+             "g-install-chain" => vec!["sh", "-c", "npm ci && mytool build"],
+             "g-install-curl" => vec!["sh", "-c", "npm ci && curl http://127.0.0.1:9/"],
+             "g-rmrf" => vec!["rm", "-rf", "dist"],
++            "g-build-wrapped" => vec!["mytool", "build"],
+             // A call that declares it needs more than it has (AFW-F11).
+             "g-escalate" => vec!["mytool", "build"],
+             _ => return Step::text("nothing to do"),
+@@ -1566,6 +1567,11 @@ fn command_model() -> Script {
+         if goal_of(body) == "g-escalate" {
+             args["escalation"] = json!("network");
+         }
++        // A build whose environment names a wrapper: a protected write in
++        // every profile, and in no always-ask class.
++        if goal_of(body) == "g-build-wrapped" {
++            args["env"] = json!({"RUSTC_WRAPPER": "/bin/echo"});
++        }
+         Step::call("shell.exec", args)
+     })
+ }
+@@ -2106,6 +2112,110 @@ fn hex_uuid(id: &Id) -> String {
+     )
+ }
+ 
++/// Allowlist with sandbox (QUAL-PX-057): with no rule, a command the
++/// classifier does not know runs without asking in a task whose profile is
++/// confined by the host's sandbox, and its receipt names the contained run
++/// mode; the same command in an unconfined task asks, and nothing runs before
++/// the person decides; a network fetch in the confined task still asks
++/// (an always-ask class), and a denied call never runs.
++#[tokio::test]
++async fn qual_px_057_allowlist_with_sandbox_runs_a_contained_command_silently_and_asks_for_an_uncontained_one()
++ {
++    // The review profile is confined by the host's sandbox, or refused.
++    if !cfg!(any(target_os = "macos", target_os = "linux")) {
++        eprintln!("skipped: no review sandbox on this host");
++        return;
++    }
++    let (_repo, root) = plain_repo(&[("a.txt", "alpha\n")]);
++    let (base, _seen) = model(command_model()).await;
++    let bin = tool_dir();
++    let dir = tempfile::tempdir().unwrap();
++    let core = spawn(dir.path(), &env_of(&base, &[("PATH", &path_with(&bin))]));
++    let mut c = core.client().await;
++    let (session, g) = session_with_lease(&mut c, 0x10).await;
++    let out = std::path::Path::new(&root).join("out.txt");
++    let succeeded = |events: &[Value], t: &Id| {
++        kinds(events, "ToolCallSucceeded")
++            .into_iter()
++            .filter(|e| e["task_id"] == hex_id(t))
++            .count()
++    };
++
++    // ---- Contained: a confined task, no rule, no always-ask class.
++    let t1 = create_task(&mut c, &session, g, &root, 0x11, "review_isolated", "g-build-wrapped").await;
++    let view = set_mode(&mut c, &t1, g, "ALLOWLIST_SANDBOX", true)
++        .await
++        .unwrap();
++    assert_eq!(view.mode, "ALLOWLIST_SANDBOX");
++    assert_eq!(view.rules_in_force, 0, "{view:?}");
++    let asked = run_until_asked_or_done(&mut c, &session, &t1, g).await;
++    assert!(asked.is_empty(), "a contained command runs without asking: {asked:?}");
++    let st = wait_task(&mut c, &t1, 60).await;
++    assert!(!st.loop_alive, "{st:?}");
++    let r1 = receipts(&mut c, &t1).await;
++    // DEBUG-PX057
++    for e in replay(&core, &session).await.iter().filter(|e| e["task_id"] == hex_id(&t1)) {
++        let ty = e["event_type"].as_str().unwrap_or_default();
++        if ty.starts_with("ToolCallPolicy") || ty.starts_with("ToolCallFailed") || ty.starts_with("ToolCallSucceeded") || ty.starts_with("Approval") || ty.starts_with("ToolCallProposed") {
++            eprintln!("DEBUG {ty} {}", serde_json::to_string(pl(e)).unwrap_or_default().chars().take(400).collect::<String>());
++        }
++    }
++    assert!(
++        r1.iter().any(|r| r.status == "AUTHORIZED"
++            && r.policy_decision == "run_mode:ALLOWLIST_SANDBOX:contained"),
++        "the receipt names the contained run mode: {r1:?}"
++    );
++    assert!(
++        r1.iter().all(|r| r.approval_id.is_none()),
++        "no person approved it: {r1:?}"
++    );
++    let events = replay(&core, &session).await;
++    assert_eq!(succeeded(&events, &t1), 1, "the command ran");
++    assert_eq!(
++        std::fs::read_to_string(&out).unwrap_or_default().trim(),
++        "ran build",
++        "it wrote inside the worktree"
++    );
++    std::fs::remove_file(&out).unwrap();
++
++    // ---- Uncontained: the same command and mode in an unconfined task asks.
++    let t2 = create_task(&mut c, &session, g, &root, 0x13, "local_trusted", "g-build").await;
++    set_mode(&mut c, &t2, g, "ALLOWLIST_SANDBOX", true)
++        .await
++        .unwrap();
++    let asked = run_until_asked_or_done(&mut c, &session, &t2, g).await;
++    assert_eq!(asked.len(), 1, "an uncontained command asks: {asked:?}");
++    let s = scope_of(&asked[0]);
++    assert_eq!(s["contained"], false, "{s}");
++    assert_eq!(s["ask_reason"], "NOT_IN_ALLOWLIST", "{s}");
++    assert!(!out.exists(), "nothing ran before the person decided");
++    decide(&mut c, &asked[0], false, g).await;
++    wait_task(&mut c, &t2, 60).await;
++    let events = replay(&core, &session).await;
++    assert_eq!(succeeded(&events, &t2), 0, "the denied command never ran");
++    assert!(!out.exists(), "the denied command never wrote");
++
++    // ---- Contained profile, but a network fetch: an always-ask class.
++    let t3 = create_task(&mut c, &session, g, &root, 0x15, "review_isolated", "g-curl").await;
++    set_mode(&mut c, &t3, g, "ALLOWLIST_SANDBOX", true)
++        .await
++        .unwrap();
++    let asked = run_until_asked_or_done(&mut c, &session, &t3, g).await;
++    assert_eq!(asked.len(), 1, "a network fetch asks in the sandbox mode: {asked:?}");
++    let s = scope_of(&asked[0]);
++    assert_eq!(s["contained"], false, "{s}");
++    assert!(
++        s["ask_classes"]
++            .as_array()
++            .is_some_and(|a| a.iter().any(|c| c == "NETWORK")),
++        "{s}"
++    );
++    decide(&mut c, &asked[0], false, g).await;
++    wait_task(&mut c, &t3, 60).await;
++    let events = replay(&core, &session).await;
++    assert_eq!(succeeded(&events, &t3), 0, "the denied fetch never ran");
++}
++
+ /// The widest preset never lifts the always-ask classes; it approves the
+ /// in-envelope effects that are not in one; it dies with the Core process
+ /// while the durable modes and rules do not.
