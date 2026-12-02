@@ -25,9 +25,9 @@ use modbit_protocol::v1::{
     ContextAccountingView, EditQueuedInput, EffectReceiptList, GetContextAccounting,
     GetReviewBundle, GetRunMode, Id, InputQueued, InterruptAccepted, InterruptTask, ListAllowRules,
     ListApprovals, ListQueuedInputs, QueueInput, QueuedInputChanged, QueuedInputList,
-    RemoveQueuedInput, ReorderQueuedInput, ResolveApproval, ResumeTask, ReviewBundle,
-    RevokeAllowRule, RunModeView, SendQueuedInputNow, SetRunMode, StartTask, TaskResumeResult,
-    TaskRunStarted,
+    ReconcileToolCall, RemoveQueuedInput, ReorderQueuedInput, ResolveApproval, ResumeTask,
+    ReviewBundle, RevokeAllowRule, RunModeView, SendQueuedInputNow, SetRunMode, StartTask,
+    TaskResumeResult, TaskRunStarted, ToolCallReconciledAck,
 };
 use prost::Message;
 use px_common::*;
@@ -979,6 +979,215 @@ fn process_running(needle: &str) -> bool {
         .output()
         .map(|o| !o.stdout.is_empty())
         .unwrap_or(false)
+}
+
+/// The one process whose command line contains `needle`.
+fn pid_of_command(needle: &str) -> Option<u32> {
+    let out = std::process::Command::new("pgrep")
+        .args(["-f", needle])
+        .output()
+        .ok()?;
+    let pids: Vec<u32> = String::from_utf8_lossy(&out.stdout)
+        .split_whitespace()
+        .filter_map(|p| p.parse().ok())
+        .collect();
+    assert!(pids.len() <= 1, "one `{needle}`: {pids:?}");
+    pids.first().copied()
+}
+
+fn ps_field(pid: u32, field: &str) -> String {
+    let out = std::process::Command::new("ps")
+        .args(["-o", &format!("{field}="), "-p", &pid.to_string()])
+        .output()
+        .unwrap();
+    String::from_utf8_lossy(&out.stdout).trim().to_owned()
+}
+
+/// The terminal broker running a command: the `modbit-execd` among the
+/// command's ancestors, which must be the one this Core started for
+/// `data_dir`.
+fn broker_of(command_pid: u32, data_dir: &std::path::Path) -> u32 {
+    let name = data_dir.file_name().unwrap().to_string_lossy().into_owned();
+    let mut pid = command_pid;
+    for _ in 0..8 {
+        let parent: u32 = ps_field(pid, "ppid").parse().unwrap_or(0);
+        if parent <= 1 {
+            break;
+        }
+        let command = ps_field(parent, "command");
+        if command.contains("modbit-execd") {
+            assert!(
+                command.contains(&format!("{name}/execd")),
+                "the broker of this Core's data directory: {command}"
+            );
+            return parent;
+        }
+        pid = parent;
+    }
+    panic!("no modbit-execd among the ancestors of {command_pid}");
+}
+
+fn signal(pid: u32, sig: &str) {
+    let ok = std::process::Command::new("kill")
+        .args([sig, &pid.to_string()])
+        .status()
+        .unwrap()
+        .success();
+    assert!(ok, "kill {sig} {pid}");
+}
+
+/// QUAL-PX-050 negative: an interrupt during an effect whose outcome is
+/// unknown does not start the new turn early. The broker running the command
+/// is frozen, so it cannot report the exit; Send now is asked; the broker is
+/// then killed, and the call ends with an unknown outcome inside the
+/// interrupted round. The interrupt is applied as `UNKNOWN_OUTCOME` with
+/// `HOLD`, the task waits for the person (`INTERRUPT_UNRECONCILED`), no model
+/// request is made and the sent input stays queued, also after the call is
+/// reconciled. Resumed, the run starts the new turn from that input, once.
+#[tokio::test]
+async fn qual_px_050_an_interrupt_during_an_unknown_outcome_effect_holds_the_new_turn_until_it_is_reconciled()
+ {
+    /// The command outlives its killed broker; it is reaped however the test ends.
+    struct Reap(String);
+    impl Drop for Reap {
+        fn drop(&mut self) {
+            let _ = std::process::Command::new("pkill")
+                .args(["-f", &self.0])
+                .status();
+        }
+    }
+    // A duration no other run uses, so the command found is this run's own.
+    let secs = (9000 + rand::random::<u16>() % 1000).to_string();
+    let needle = format!("sleep {secs}");
+    let _reap = Reap(needle.clone());
+    let (_repo, root) = plain_repo(&[("a.txt", "alpha\n")]);
+    let (base, seen) = model(Arc::new(move |_, n| {
+        if n == 0 {
+            Step::call("shell.exec", json!({"argv": ["sleep", secs.as_str()]}))
+        } else {
+            Step::text("after the reconcile")
+        }
+    }))
+    .await;
+    let dir = tempfile::tempdir().unwrap();
+    let core = spawn(dir.path(), &env_of(&base, &[]));
+    let mut c = core.client().await;
+    let (session, g) = session_with_lease(&mut c, 0x10).await;
+    let feed = live(&core, &session).await;
+    let task = create_task(&mut c, &session, g, &root, 0x11, "local_trusted", "wait").await;
+    start(&mut c, &task, g, "gpt-5-mini", 3).await;
+    let deadline = Instant::now() + Duration::from_secs(60);
+    let command = loop {
+        if let Some(pid) = pid_of_command(&needle) {
+            break pid;
+        }
+        assert!(Instant::now() < deadline, "the command never started");
+        tokio::time::sleep(Duration::from_millis(50)).await;
+    };
+    // The broker running this run's command, frozen: it cannot report the
+    // exit, or anything else.
+    let broker = broker_of(command, dir.path());
+    signal(broker, "-STOP");
+    queue(&mut c, &task, g, "x", "FOLLOW_UP", "do this instead").await;
+    let acc: InterruptAccepted = cmd(
+        &mut c,
+        "SendQueuedInputNow",
+        SendQueuedInputNow {
+            task_id: Some(task.clone()),
+            input_id: "x".into(),
+            interrupt_id: String::new(),
+            reason: String::new(),
+        },
+        g,
+    )
+    .await
+    .unwrap();
+    assert!(acc.run_alive, "{acc:?}");
+    // The round is cut and the cancel is sent; the frozen broker never
+    // answers it. Killed, it closes the connection with the exit unreported.
+    tokio::time::sleep(Duration::from_millis(500)).await;
+    signal(broker, "-KILL");
+    let ev = feed
+        .until(60, "the interrupt applied", |e| {
+            !kinds(e, "TaskInterruptApplied").is_empty()
+        })
+        .await;
+    let applied = kinds(&ev, "TaskInterruptApplied");
+    assert_eq!(applied.len(), 1, "{applied:?}");
+    let a = pl(&applied[0]);
+    assert_eq!(a["outcome"], "UNKNOWN_OUTCOME", "{a}");
+    assert_eq!(a["next"], "HOLD", "{a}");
+    assert_eq!(
+        a["unknown_outcome_calls"].as_array().unwrap().len(),
+        1,
+        "{a}"
+    );
+    assert!(a["cancelled_calls"].as_array().unwrap().is_empty(), "{a}");
+    let st = wait_task(&mut c, &task, 30).await;
+    assert!(!st.loop_alive, "{st:?}");
+    assert_eq!(st.failure_code, "INTERRUPT_UNRECONCILED", "{st:?}");
+    // Held: no request for a new turn, and the sent input is still queued.
+    tokio::time::sleep(Duration::from_secs(2)).await;
+    assert_eq!(
+        seen.lock().unwrap().len(),
+        1,
+        "no turn started before the reconcile"
+    );
+    assert_eq!(queued_ids(&list_queue(&mut c, &task, false).await), ["x"]);
+    // The person checks the target and reconciles the call.
+    let ev = feed.all();
+    let unknown = kinds(&ev, "ToolCallUnknownOutcome");
+    assert_eq!(unknown.len(), 1, "{unknown:?}");
+    let call = Id {
+        value: hex::decode(unknown[0]["aggregate_id"].as_str().unwrap()).unwrap(),
+    };
+    let r: ToolCallReconciledAck = cmd(
+        &mut c,
+        "ReconcileToolCall",
+        ReconcileToolCall {
+            task_id: Some(task.clone()),
+            tool_call_id: Some(call),
+            resolution: "EFFECT_ABSENT".into(),
+            note: "checked: the command only slept".into(),
+        },
+        g,
+    )
+    .await
+    .unwrap();
+    assert_eq!(r.resolution, "USER_ABSENT");
+    // Reconciling alone starts nothing.
+    tokio::time::sleep(Duration::from_secs(1)).await;
+    assert_eq!(
+        seen.lock().unwrap().len(),
+        1,
+        "the reconcile alone ran no turn"
+    );
+    assert_eq!(queued_ids(&list_queue(&mut c, &task, false).await), ["x"]);
+    // Resumed, the new turn starts from the input the person sent.
+    let started = start(&mut c, &task, g, "gpt-5-mini", 3).await;
+    assert!(started.resumed, "{started:?}");
+    wait_task(&mut c, &task, 60).await;
+    let bodies = seen.lock().unwrap().clone();
+    let first_with: Vec<usize> = bodies
+        .iter()
+        .enumerate()
+        .filter(|(_, b)| {
+            labelled(b)
+                .iter()
+                .any(|l| l == "[SEND_NOW] do this instead")
+        })
+        .map(|(i, _)| i)
+        .collect();
+    assert_eq!(
+        first_with.first(),
+        Some(&1),
+        "the first request after the resume starts from the sent input"
+    );
+    let ev = replay(&core, &session).await;
+    assert_eq!(kinds(&ev, "TaskInterruptApplied").len(), 1, "applied once");
+    assert_eq!(kinds(&ev, "ToolCallReconciled").len(), 1);
+    assert!(kinds(&ev, "ToolCallSucceeded").is_empty());
+    assert!(queued_ids(&list_queue(&mut c, &task, false).await).is_empty());
 }
 
 /// Stop: the turn ends at a safe point with a user-interrupt abort that is

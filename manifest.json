@@ -7,7 +7,7 @@
   "scope_rule": "docs/*.md, root *.md except MANIFEST.md, docs/decisions/*.md, graph JSON/Markdown, tools/*.py, evidence payloads; manifests exclude themselves and transient caches",
   "counts": {
     "docs": 97,
-    "root_and_tooling": 2586,
+    "root_and_tooling": 2590,
     "docs_bytes": 2419619
   },
   "sections": [
@@ -2467,6 +2467,26 @@
       "path": "evidence/m10/PX-049/evidence.json",
       "bytes": 2080,
       "sha256": "f19a33d095f3910654493009f9570912653ff05218562b1c372c036ca67a3003"
+    },
+    {
+      "path": "evidence/m10/PX-050/TASK_CARD.md",
+      "bytes": 9946,
+      "sha256": "4438122cd46b012c5e43867f99637d53e3bf37e766e8c43dd86f1b5258305a95"
+    },
+    {
+      "path": "evidence/m10/PX-050/cli-parity-2026-12-02.txt",
+      "bytes": 4409,
+      "sha256": "92be71bacc062183003b30b1144e8994f231bd8ba8f75ba608f9cca051d0829c"
+    },
+    {
+      "path": "evidence/m10/PX-050/hold-test-2026-12-02.txt",
+      "bytes": 3730,
+      "sha256": "9e3474fc1fe50f776eb2df129cc3b256e1846b3316ec705eb57e60e1d0ed92ed"
+    },
+    {
+      "path": "evidence/m10/PX-050/run-control-suite-2026-12-02.txt",
+      "bytes": 3220,
+      "sha256": "de1c07c1fa81783a83b76f9cf80b0b5240b9c987e8baed79303e89a9d9a803e6"
     },
     {
       "path": "evidence/m10/PX-052/ci-run-40576148614.json",
@@ -13800,8 +13820,8 @@
     },
     {
       "path": "graph/project-graph.json",
-      "bytes": 2656297,
-      "sha256": "e5a923c8fdc1205c93c14c0e18266680464b38bbf6bf3ee831f4f87265ea059e"
+      "bytes": 2657568,
+      "sha256": "42bb373772c431f31896a822b0dc09c6f25efb90749d9c2929174f8ddb75084f"
     },
     {
       "path": "tools/build_graph.py",
