@@ -117,11 +117,24 @@ test("M6.6: a delegating parent shows its phase, agents and the nested child; th
     await page.getByTestId("conv-start").click();
     // The parent delegates: phase, agents and the nested child come from
     // AgentNodeCreated / SubagentAdmitted, not from logs.
-    await expect(page.getByTestId("task-children").getByTestId("child-card")).toHaveCount(1, { timeout: 60_000 });
-    await expect(page.getByTestId("child-goal")).toHaveText("create src/a/a.txt containing alpha");
-    // A fast child may already have ended by now (a hosted macOS runner saw
-    // it): the evidence line is the delegation or the child's completion.
-    await expect(page.getByTestId("task-evidence")).toContainText(/Started a child task in the background: child-a|A child task finished: created src\/a\/a\.txt/);
+    // A fast child can end between two reads (main run 46502439135, Linux:
+    // the card was counted live, then its goal was gone). Its review then
+    // takes the screen, and back in the conversation the child is under the
+    // finished count, which stays collapsed until opened. So the one card,
+    // its goal and the evidence line (the delegation or the child's
+    // completion; a hosted macOS runner saw the latter) are read wherever
+    // they are. No action here waits unbounded: the config sets no action
+    // timeout.
+    const children = page.getByTestId("task-children");
+    const finished = page.getByTestId("rail-finished");
+    await expect(async () => {
+      const review = page.getByTestId("review-close");
+      if (await review.isVisible()) await review.click({ timeout: 2_000 });
+      if ((await finished.count()) > 0 && (await finished.getAttribute("aria-expanded", { timeout: 1_000 })) === "false") await finished.click({ timeout: 2_000 });
+      await expect(children.getByTestId("child-card")).toHaveCount(1, { timeout: 1_000 });
+      await expect(children.getByTestId("child-goal")).toHaveText("create src/a/a.txt containing alpha", { timeout: 1_000 });
+      await expect(page.getByTestId("task-evidence")).toContainText(/Started a child task in the background: child-a|A child task finished: created src\/a\/a\.txt/, { timeout: 1_000 });
+    }).toPass({ timeout: 60_000 });
     // The child is never a primary task of the list.
     await expect(primaryRows(page)).toHaveCount(1);
     // The child ends; the parent asks to discard its work, a protected
@@ -146,7 +159,9 @@ test("M6.6: a delegating parent shows its phase, agents and the nested child; th
     await expect(page.getByTestId("task-agents")).toHaveText("0/2");
     // The child has ended: it is counted under Background tasks, and listed once the count is opened (MWS-09).
     await expect(page.getByTestId("rail-finished")).toHaveAttribute("data-count", "1");
-    await page.getByTestId("rail-finished").click();
+    // Opened here, unless the list is still open from reading a fast child above.
+    if ((await page.getByTestId("rail-finished").getAttribute("aria-expanded")) !== "true") await page.getByTestId("rail-finished").click();
+    await expect(page.getByTestId("rail-finished")).toHaveAttribute("aria-expanded", "true");
     await expect(page.getByTestId("child-state")).toHaveText("ReadyForReview");
     await expect(primaryRows(page)).toHaveCount(1);
     // Restart the app: the list and the details are rebuilt from the Core, children included.
