@@ -110,6 +110,8 @@ export interface TrayInputs {
   coreState: "starting" | "connected" | "restarting" | "failed";
   /** The Core has been connected at least once in this window (a start-up is not "offline"). */
   everConnected: boolean;
+  /** The operating system reports a network connection (`navigator.onLine`); the Core runs locally either way. */
+  networkOnline?: boolean;
   coreReason: string;
   /** The open task's typed diagnostic (its card's, or the Core's status), or null. */
   diagnostic: { code: string; detail: string; userAction: string } | null;
@@ -117,7 +119,7 @@ export interface TrayInputs {
 }
 
 export type TraySpec =
-  | { kind: "offline"; id: "core-offline"; title: string; text: string }
+  | { kind: "offline"; id: "core-offline" | "network-offline"; title: string; text: string }
   | { kind: "budget"; id: "budget-exhausted"; title: string; text: string; taskId: string }
   | { kind: "policy"; id: "policy-blocked"; title: string; text: string; userAction: string };
 
@@ -130,6 +132,14 @@ export function trayPlan(i: TrayInputs): TraySpec[] {
       id: "core-offline",
       title: i.coreState === "failed" ? "Modbit's Core is not running" : "Reconnecting to Modbit's Core",
       text: `${i.coreState === "failed" ? "The Core stopped and has not come back." : "The Core is restarting."} ${i.coreReason ? `(${i.coreReason}) ` : ""}Open conversations stay readable. Anything that needs the Core fails until it is back, and nothing shown is new progress.`,
+    });
+  }
+  if (i.networkOnline === false) {
+    out.push({
+      kind: "offline",
+      id: "network-offline",
+      title: "You are offline",
+      text: "This computer has no network connection. Open conversations stay readable and Modbit's Core keeps running here, but a turn that needs the model fails with its cause until the connection returns.",
     });
   }
   const d = i.diagnostic;
@@ -148,6 +158,40 @@ export function trayPlan(i: TrayInputs): TraySpec[] {
 export function countFrom(text: string): string | null {
   const t = text.trim();
   return /^\d{1,15}$/.test(t) ? t : null;
+}
+
+/**
+ * The limit tray's staged outcomes (AFW-H03), in the order the Core's budget policy applies them
+ * (`crates/policy/src/budget.rs`). The reference design names a slower pool, a hard block and an
+ * automatic switch. Modbit has no slower pool: a cap is raised, or the router is asked for lower
+ * cost, or the organisation's ceiling stops the raise. These words describe that policy; the Core
+ * decides each case.
+ */
+export const BUDGET_STAGES: readonly { id: "raise" | "lower-cost" | "ceiling"; title: string; text: string }[] = [
+  {
+    id: "raise",
+    title: "Raise the cap",
+    text: "Up to your organisation's ceiling, a raise applies at once, or waits in the approval stack when your organisation asks for one. The run resumes with its work kept.",
+  },
+  {
+    id: "lower-cost",
+    title: "Continue at lower cost",
+    text: "The router prefers cheaper models from the next step, and the run resumes under the cap you give here. It still needs room under that cap.",
+  },
+  {
+    id: "ceiling",
+    title: "Stop at the ceiling",
+    text: "Above the organisation's ceiling the Core refuses the raise, and no approval lifts it. The run stays paused with its work kept.",
+  },
+];
+
+/** What the router did with "lower cost" (the Core's `RoutingOutcomeView`), in words. */
+export function lowerCostNote(r: { effective: string; routing: { outcome: string; reasonCode: string; detail: string } }): string {
+  const when = r.effective === "IMMEDIATE" ? "now" : r.effective === "NEXT_RUN" ? "from the next run" : "from the next step";
+  if (r.routing.outcome === "PINNED" || r.routing.reasonCode === "MANUAL_PIN") return `Lower cost is recorded, but this task is pinned to one model, and the pin wins until you clear it in the model picker.`;
+  if (r.routing.reasonCode === "NO_ACTIVE_REGISTRY") return `Lower cost is recorded. No signed model registry is active, so the router keeps the current model.`;
+  if (r.routing.outcome === "ROUTED") return `Lower cost is recorded and applies ${when}.${r.routing.detail ? ` ${r.routing.detail}` : ""}`;
+  return `Lower cost is recorded and applies ${when}.${r.routing.detail ? ` The router: ${r.routing.detail}` : ""}`;
 }
 
 /** What the Core said to a raise of the caps (REQ-PX-060): its typed code, in words. The Core decides; this only says it. */

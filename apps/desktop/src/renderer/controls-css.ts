@@ -98,6 +98,7 @@ export const controlsCss = `
 .ctx-usage dt { color: var(--mb-color-text-muted); }
 .ctx-usage dd { margin: 0; }
 .ctx-budget { display: flex; flex-wrap: wrap; align-items: end; gap: var(--mb-space-2); }
+.ctx-stages { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: var(--mb-space-1); color: var(--mb-color-text-muted); }
 .ctx-budget label { display: flex; flex-direction: column; gap: var(--mb-space-0_5); font-size: var(--mb-type-caption-size); }
 
 .ckpt { display: inline-flex; align-items: center; flex-wrap: wrap; gap: var(--mb-space-1); font-size: var(--mb-type-caption-size); color: var(--mb-color-text-muted); }

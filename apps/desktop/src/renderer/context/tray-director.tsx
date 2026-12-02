@@ -7,11 +7,11 @@
  * cause does. The budget tray raises the limits through the Core's own command
  * and resumes the run; it never edits a limit anywhere else.
  */
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { Button, trays } from "@modbit/ui";
 import type { AccountingInfo } from "../../shared/control-types.ts";
 import type { TaskCard } from "../model.ts";
-import { budgetBars, countFrom, formatCount, formatWall, raiseOutcome, trayPlan, type RaiseOutcome, type TraySpec } from "./model.ts";
+import { BUDGET_STAGES, budgetBars, countFrom, formatCount, formatWall, lowerCostNote, raiseOutcome, trayPlan, type RaiseOutcome, type TraySpec } from "./model.ts";
 
 export interface TrayDirectorProps {
   core: { state: "starting" | "connected" | "restarting" | "failed"; reason: string };
@@ -30,6 +30,7 @@ interface Diag {
 
 export function TrayDirector({ core, sessionId, taskId, card, onResume }: TrayDirectorProps) {
   const [everConnected, setEverConnected] = useState(false);
+  const networkOnline = useNetworkOnline();
   const [status, setStatus] = useState<{ taskId: string; diag: Diag } | null>(null);
   useEffect(() => {
     if (core.state === "connected") setEverConnected(true);
@@ -50,7 +51,7 @@ export function TrayDirector({ core, sessionId, taskId, card, onResume }: TrayDi
   }, [taskId, waiting, card?.diagnostic, card?.state, card?.waitReason, core.state]);
 
   const diagnostic: Diag | null = !taskId ? null : card?.diagnostic ? { code: card.diagnostic.code, detail: card.diagnostic.detail, userAction: card.diagnostic.userAction } : status && status.taskId === taskId && waiting ? status.diag : null;
-  const specs = trayPlan({ coreState: core.state, everConnected, coreReason: core.reason, diagnostic, taskId }).filter((s): s is PresentedSpec => s.kind !== "policy");
+  const specs = trayPlan({ coreState: core.state, everConnected, networkOnline, coreReason: core.reason, diagnostic, taskId }).filter((s): s is PresentedSpec => s.kind !== "policy");
   const presented = useRef<Set<string>>(new Set());
   // The caps the person last asked for: the approval stack outranks this tray while a raise waits for its approval, so the tray
   // is rebuilt when it comes back and must not make the person type the same numbers again.
@@ -78,6 +79,23 @@ export function TrayDirector({ core, sessionId, taskId, card, onResume }: TrayDi
   return null;
 }
 
+/** The operating system's word on the network (`navigator.onLine` and its events): offline only when it says so. */
+function useNetworkOnline(): boolean {
+  const [online, setOnline] = useState(() => (typeof navigator === "undefined" ? true : navigator.onLine !== false));
+  useEffect(() => {
+    const on = () => setOnline(true);
+    const off = () => setOnline(false);
+    window.addEventListener("online", on);
+    window.addEventListener("offline", off);
+    setOnline(navigator.onLine !== false);
+    return () => {
+      window.removeEventListener("online", on);
+      window.removeEventListener("offline", off);
+    };
+  }, []);
+  return online;
+}
+
 /** The policy-blocked entry is the composer's (composer/trays.tsx PolicyTray, one TrayHost entry at priority 60), so this director never presents it. */
 type PresentedSpec = Exclude<TraySpec, { kind: "policy" }>;
 
@@ -90,7 +108,7 @@ interface LastAsk {
 function trayFor(s: PresentedSpec, ctx: { sessionId: string | null; onResume: (taskId: string) => void; dismiss: () => void; lastAsk: { current: LastAsk | null } }) {
   switch (s.kind) {
     case "offline":
-      return { id: s.id, tone: "warn" as const, title: s.title, priority: 80, dismissible: false, body: <p data-testid="tray-offline-text">{s.text}</p> };
+      return { id: s.id, tone: "warn" as const, title: s.title, priority: 80, dismissible: false, body: <p data-testid={s.id === "network-offline" ? "tray-network-offline-text" : "tray-offline-text"}>{s.text}</p> };
     case "budget":
       return { id: s.id, tone: "warn" as const, title: s.title, priority: 60, dismissible: true, body: <BudgetTray spec={s} sessionId={ctx.sessionId} onResume={ctx.onResume} onDone={ctx.dismiss} lastAsk={ctx.lastAsk} /> };
   }
@@ -116,18 +134,30 @@ export function BudgetTray({ spec, sessionId, onResume, onDone, lastAsk }: { spe
     };
   }, [spec.taskId]);
   const bars = budgetBars(acct);
-  const raise = async () => {
+  const [routingNote, setRoutingNote] = useState("");
+  /** Raise the caps through the budget policy and resume; with `lowerCost`, first ask the router for lower cost (SetExecutionPreference). */
+  const raise = async (lowerCost = false) => {
     if (!sessionId) return;
     const c = cost.trim() === "" ? undefined : countFrom(cost);
     const wsec = wall.trim() === "" ? undefined : countFrom(wall);
     if (c === null || wsec === null || (c === undefined && wsec === undefined)) {
-      setNote("Give a new cap as a whole number: minor currency units for cost, seconds for time. 0 removes a cap.");
+      setNote(lowerCost ? "Lower cost still needs room under the cap: give the new cap above as a whole number (minor currency units for cost, seconds for time)." : "Give a new cap as a whole number: minor currency units for cost, seconds for time. 0 removes a cap.");
       return;
     }
     if (lastAsk) lastAsk.current = { taskId: spec.taskId, cost, wall };
     setBusy(true);
     setNote("");
     setOutcome(null);
+    if (lowerCost) {
+      try {
+        setRoutingNote(lowerCostNote(await window.modbit.composerSetPreference(sessionId, spec.taskId, { objective: "COST" })));
+      } catch (e) {
+        setOutcome("other");
+        setNote(`The Core did not record lower cost, so nothing changed: ${(e as Error).message.replace(/^Error invoking remote method '[^']*': (Error: )?/, "")}`);
+        setBusy(false);
+        return;
+      }
+    }
     try {
       const b = acct?.budgets;
       await window.modbit.setTaskBudgets(sessionId, spec.taskId, { maxCostMinor: c ?? b?.maxCostMinor ?? "0", maxWallMs: wsec === undefined ? (b?.maxWallMs ?? "0") : String(BigInt(wsec) * 1000n) });
@@ -141,6 +171,12 @@ export function BudgetTray({ spec, sessionId, onResume, onDone, lastAsk }: { spe
       setBusy(false);
     }
   };
+  // Enter in a cap field is the tray's primary action, never a dead key (AFW-H01: a tray does not trap input).
+  const onEnter = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key !== "Enter" || e.nativeEvent.isComposing || busy) return;
+    e.preventDefault();
+    void raise();
+  };
   return (
     <div className="ctx" data-testid="tray-budget">
       <p data-testid="tray-budget-text">{spec.text}</p>
@@ -152,22 +188,36 @@ export function BudgetTray({ spec, sessionId, onResume, onDone, lastAsk }: { spe
       <div className="ctx-budget">
         <label>
           New cost cap (minor units)
-          <input inputMode="numeric" value={cost} onChange={(e) => setCost(e.target.value)} disabled={busy} data-testid="tray-budget-cost" />
+          <input inputMode="numeric" value={cost} onChange={(e) => setCost(e.target.value)} onKeyDown={onEnter} disabled={busy} data-testid="tray-budget-cost" />
         </label>
         <label>
           New time cap (seconds)
-          <input inputMode="numeric" value={wall} onChange={(e) => setWall(e.target.value)} disabled={busy} data-testid="tray-budget-wall" />
+          <input inputMode="numeric" value={wall} onChange={(e) => setWall(e.target.value)} onKeyDown={onEnter} disabled={busy} data-testid="tray-budget-wall" />
         </label>
         <Button size="sm" variant="primary" onClick={() => void raise()} disabled={busy} data-testid="tray-budget-raise">
           {outcome === "approval" || outcome === "pending" ? "Apply the approved raise and continue" : "Raise and continue"}
         </Button>
+        <Button size="sm" onClick={() => void raise(true)} disabled={busy} data-testid="tray-budget-lower-cost">
+          Continue at lower cost
+        </Button>
       </div>
+      {routingNote && (
+        <p className="meta" role="status" data-testid="tray-budget-routing">
+          {routingNote}
+        </p>
+      )}
       {note && (
         <p className="appr-note" role="alert" data-testid="tray-budget-note" data-outcome={outcome ?? undefined}>
           {note}
         </p>
       )}
-      <p className="meta">Raising a cap records it on the task and resumes the run with its partial work. The Core refuses a raise above the organisation's ceiling, and one that needs an approval waits for it in the approval stack. Choosing a cheaper model is in the composer's model picker.</p>
+      <ol className="ctx-stages" aria-label="What happens at a limit" data-testid="tray-budget-stages">
+        {BUDGET_STAGES.map((s) => (
+          <li key={s.id} data-stage={s.id} data-testid="tray-budget-stage">
+            <strong>{s.title}.</strong> {s.text}
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }

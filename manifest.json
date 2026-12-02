@@ -2,12 +2,12 @@
   "product": "Modbit",
   "edition": "V3.3 EPR v1.1",
   "authority_date": "2026-09-05",
-  "generated_on": "2026-12-01",
+  "generated_on": "2026-12-02",
   "hash_algorithm": "sha256",
   "scope_rule": "docs/*.md, root *.md except MANIFEST.md, docs/decisions/*.md, graph JSON/Markdown, tools/*.py, evidence payloads; manifests exclude themselves and transient caches",
   "counts": {
     "docs": 97,
-    "root_and_tooling": 2564,
+    "root_and_tooling": 2569,
     "docs_bytes": 2415546
   },
   "sections": [
@@ -2512,6 +2512,31 @@
       "path": "evidence/m10/PX-059/tests.log",
       "bytes": 21288,
       "sha256": "ded2a971d625ee36c33dd75da7bba7e089473a2a1eab5ffb0246ee3620f72005"
+    },
+    {
+      "path": "evidence/m10/PX-060/TASK_CARD.md",
+      "bytes": 10593,
+      "sha256": "850782b262435da9c4935af411fe791de354d92499bc4e38a36eea0fc2ba3185"
+    },
+    {
+      "path": "evidence/m10/PX-060/context-spec-2026-12-02.txt",
+      "bytes": 1981,
+      "sha256": "4d800856fbad7ad51a84bfcd81cf4279d4c0118b2c0ebe159f2acc910e2d8a3d"
+    },
+    {
+      "path": "evidence/m10/PX-060/mutation-check-2026-12-02.txt",
+      "bytes": 2988,
+      "sha256": "c83d9de52a65fd430a06fee67cdf172bf3d429e191f74b58e77d5734c808f771"
+    },
+    {
+      "path": "evidence/m10/PX-060/related-specs-2026-12-02.txt",
+      "bytes": 151,
+      "sha256": "95b3cf15920275a8e6bb3d0f256d0445665fb05d2e1e80c263c106505fe03aee"
+    },
+    {
+      "path": "evidence/m10/PX-060/unit-2026-12-02.txt",
+      "bytes": 1067,
+      "sha256": "862e5f1c6ce636afa623ae4793a77303b347a8244bbce01a89fb5eb3415cc116"
     },
     {
       "path": "evidence/m10/PX-061/SEAL.md",
@@ -13686,12 +13711,12 @@
     {
       "path": "graph/PROJECT_GRAPH.md",
       "bytes": 47982,
-      "sha256": "7f4d94fbc8508f14696cf0ac2a4b0be85c36efc3ecc96eb1402000be6e6f28af"
+      "sha256": "3a30fa14fd53c2b9d1647ceb6e5bc69b3b3ded2d23251a090ed19f8d33ca2f3c"
     },
     {
       "path": "graph/project-graph.json",
-      "bytes": 2653850,
-      "sha256": "05973a4f2f26d9c8e92c958c1faaa9631961fa37ce0ad3bbff13c9a5c3acdf34"
+      "bytes": 2654571,
+      "sha256": "78ec2543fbca7388c9bc4781bc0d8d9b74159ad4ca315e4e63984e326c98a4ca"
     },
     {
       "path": "tools/build_graph.py",
