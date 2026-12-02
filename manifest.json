@@ -2,13 +2,13 @@
   "product": "Modbit",
   "edition": "V3.3 EPR v1.1",
   "authority_date": "2026-09-05",
-  "generated_on": "2026-12-01",
+  "generated_on": "2026-12-02",
   "hash_algorithm": "sha256",
   "scope_rule": "docs/*.md, root *.md except MANIFEST.md, docs/decisions/*.md, graph JSON/Markdown, tools/*.py, evidence payloads; manifests exclude themselves and transient caches",
   "counts": {
     "docs": 97,
-    "root_and_tooling": 2564,
-    "docs_bytes": 2415546
+    "root_and_tooling": 2569,
+    "docs_bytes": 2419619
   },
   "sections": [
     {
@@ -77,8 +77,8 @@
       "section": "authority",
       "section_title": "Authority and orientation",
       "title": "Authority, Decision Register, and Conflict Resolution",
-      "bytes": 34372,
-      "sha256": "99766b0c7a181ae70a16c3c72d4445c72619c06cc0f460ae07064746c9bf7078"
+      "bytes": 35323,
+      "sha256": "8a8ceab47472db8f8ce0c1f8cedffb216633cc6782136b0ef9ca83ad27007738"
     },
     {
       "path": "docs/03_ARCHITECTURAL_CONFLICTS_AND_SUPERSESSIONS.md",
@@ -311,8 +311,8 @@
       "section": "implementation",
       "section_title": "Implementation specifications",
       "title": "Protocol, APIs, and Event Schemas",
-      "bytes": 60554,
-      "sha256": "32a322d82a277d7778347a532cbb6a421660cc96efe3f666f9cde3819b808bee"
+      "bytes": 61419,
+      "sha256": "d32b31e574dcdba6f1987b107e4a70d7d696b88aa9e84cf5a02c2c5393e6d866"
     },
     {
       "path": "docs/31_DATABASE_AND_STORAGE_SCHEMA.md",
@@ -599,8 +599,8 @@
       "section": "verification",
       "section_title": "Verification and testing",
       "title": "Product extension requirements, tasks and qualifications",
-      "bytes": 701365,
-      "sha256": "b573adfda939c5ff35094ef6c75b591f24dae80f59ba220ca0d4b022219e9109"
+      "bytes": 701541,
+      "sha256": "6eabd60b57999f33c7aec1cb4cb7a3b85527a3921fab6efe8e72c0ed7e4d355d"
     },
     {
       "path": "docs/63_AGENT_COMPETENCE_BENCHMARKS_AND_REGRESSION_SUITES.md",
@@ -626,8 +626,8 @@
       "section": "verification",
       "section_title": "Verification and testing",
       "title": "Agent-first workspace specification (clean-room)",
-      "bytes": 89356,
-      "sha256": "76b45f3010326ac972823e68734d5e473e5cc0857fa760174cacd70c50225bf4"
+      "bytes": 89748,
+      "sha256": "a4f02a383b5916331d065fa9c769a36203aab89ac1b1dc4610f89296c24bef89"
     },
     {
       "path": "docs/66_NATIVE_COMPUTER_CONTROL_SPECIFICATION.md",
@@ -914,8 +914,8 @@
       "section": "governance",
       "section_title": "Agent process and governance",
       "title": "Dossier maintenance log",
-      "bytes": 153101,
-      "sha256": "8e849ade000671f773ae93acb23414a2f2b0da79a31ec546ec9a291ff0c57bbb"
+      "bytes": 154790,
+      "sha256": "bdd071e02d5404e4e607b4a6b808e6df4651da165e021bc7e3a77ca667ed4802"
     },
     {
       "path": "docs/98_BUILD_MANIFEST.md",
@@ -1134,9 +1134,14 @@
       "sha256": "b7c8b8dd586bae037c0876e5d82fb017080afbfc52e415d52c04f839e1d9f17b"
     },
     {
+      "path": "docs/decisions/DR-PX-2026-12-02-022-provider-failure-request-ids.md",
+      "bytes": 8436,
+      "sha256": "dcea94b98e10037d521bb29f0c1bde33d2e09a1e327515bbf01b3a5edefacf4d"
+    },
+    {
       "path": "docs/decisions/README.md",
-      "bytes": 11823,
-      "sha256": "d1a3c30789caf348cb5d7c3c8f95b1ec58d9ae34ab21ce2a9d67c88bccee237e"
+      "bytes": 12092,
+      "sha256": "5c9f34b6434820c2f543e9b65288f498869e88e3bc9ef961a19b67a4680a6164"
     },
     {
       "path": "evidence/dossier-epr-v1.1/baseline.json",
@@ -2512,6 +2517,26 @@
       "path": "evidence/m10/PX-059/tests.log",
       "bytes": 21288,
       "sha256": "ded2a971d625ee36c33dd75da7bba7e089473a2a1eab5ffb0246ee3620f72005"
+    },
+    {
+      "path": "evidence/m10/PX-060/DR-022.md",
+      "bytes": 4873,
+      "sha256": "7f8d5ba7aa2ee4c7d2569f33c6a13aa6130801fdc4e4b9976ba2733686fe5c90"
+    },
+    {
+      "path": "evidence/m10/PX-060/dr-022-desktop-e2e-2026-12-02.txt",
+      "bytes": 2220,
+      "sha256": "b8c124b2b14c129e8f712faa943deb6bc06c8a06616f53153cc5ac733e28183e"
+    },
+    {
+      "path": "evidence/m10/PX-060/dr-022-mutation-check-2026-12-02.txt",
+      "bytes": 4991,
+      "sha256": "cc5c8228b3e82988842d3222ad02032ef0da0d3c34862e33cbaaeb9201b9d985"
+    },
+    {
+      "path": "evidence/m10/PX-060/dr-022-rust-tests-2026-12-02.txt",
+      "bytes": 990,
+      "sha256": "ba3af5d0c38b351820a6385a8c84e84604602802b03a748fbc675568e26b3f70"
     },
     {
       "path": "evidence/m10/PX-061/SEAL.md",
@@ -13686,12 +13711,12 @@
     {
       "path": "graph/PROJECT_GRAPH.md",
       "bytes": 47982,
-      "sha256": "7f4d94fbc8508f14696cf0ac2a4b0be85c36efc3ecc96eb1402000be6e6f28af"
+      "sha256": "3a30fa14fd53c2b9d1647ceb6e5bc69b3b3ded2d23251a090ed19f8d33ca2f3c"
     },
     {
       "path": "graph/project-graph.json",
       "bytes": 2653850,
-      "sha256": "05973a4f2f26d9c8e92c958c1faaa9631961fa37ce0ad3bbff13c9a5c3acdf34"
+      "sha256": "812dbb6b7e8cb3f4119b146863ce4cdc5d9a1a3ec02f0dfbd00a5ad8abcf385b"
     },
     {
       "path": "tools/build_graph.py",

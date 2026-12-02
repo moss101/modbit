@@ -178,6 +178,15 @@ pub(crate) enum TranscriptEntry {
 }
 
 /// Outcome of the loop.
+/// The model call a provider failure ended the run on (DR-PX-2026-12-02-022):
+/// Modbit's own id for it (empty when no call was made) and the provider's,
+/// when it returned one. They go into the failure's diagnostic as evidence.
+#[derive(Debug, Default, Clone)]
+struct FailedCall {
+    request_id: String,
+    provider_request_id: Option<String>,
+}
+
 enum LoopEnd {
     /// The session lease the run held was superseded (docs/13, docs/33;
     /// M4.4): the run stops advancing state and suspends for the new owner.
@@ -197,7 +206,7 @@ enum LoopEnd {
     },
     Cancelled,
     BudgetExhausted(harness::Exhausted),
-    ProviderFailed(String, String),
+    ProviderFailed(String, String, FailedCall),
     NoProgress(u32),
     /// The run's capacity ticket lapsed and could not be taken again (M6.2):
     /// the run waits for capacity at the next turn boundary.
@@ -4127,7 +4136,11 @@ async fn run_loop(
             )
             .is_err()
             {
-                break LoopEnd::ProviderFailed("STORE".into(), "append failed".into());
+                break LoopEnd::ProviderFailed(
+                    "STORE".into(),
+                    "append failed".into(),
+                    FailedCall::default(),
+                );
             }
         }
         // The turn's model invocation, unless the run continues at the
@@ -4661,6 +4674,8 @@ async fn run_loop(
                 let stream_cancel = cancel.child_token();
                 // The attempt's latency runs from dispatch to its record.
                 let invoked_at = std::time::Instant::now();
+                // Modbit's id for this call outlives the request the gateway takes.
+                let request_id = request.request_id.clone();
                 let stream = match core.gateway.stream(request, &needs, stream_cancel.clone()) {
                     Ok(s) => s,
                     Err(e) => {
@@ -4721,7 +4736,15 @@ async fn run_loop(
                                 continue 'outer;
                             }
                             crate::escalation::Decision::Stayed { .. } => {
-                                break 'outer LoopEnd::ProviderFailed(code, message);
+                                // The gateway refused the route: no provider answered, so only Modbit's id.
+                                break 'outer LoopEnd::ProviderFailed(
+                                    code,
+                                    message,
+                                    FailedCall {
+                                        request_id: request_id.clone(),
+                                        provider_request_id: None,
+                                    },
+                                );
                             }
                         }
                     }
@@ -5186,6 +5209,10 @@ async fn run_loop(
                             } else {
                                 format!("{message} (a compaction could not reduce the context)")
                             },
+                            FailedCall {
+                                request_id: request_id.clone(),
+                                provider_request_id: provider_request_id(),
+                            },
                         );
                     }
                     // REQ-EV-0030: an approved fallback continues the leg the
@@ -5200,7 +5227,14 @@ async fn run_loop(
                             continue 'outer;
                         }
                         crate::escalation::Decision::Stayed { .. } => {
-                            break 'outer LoopEnd::ProviderFailed(code, message);
+                            break 'outer LoopEnd::ProviderFailed(
+                                code,
+                                message,
+                                FailedCall {
+                                    request_id: request_id.clone(),
+                                    provider_request_id: provider_request_id(),
+                                },
+                            );
                         }
                     }
                 }
@@ -6906,7 +6940,7 @@ async fn run_loop(
             LoopEnd::NeedsAttention { code, .. } => format!("NEEDS_ATTENTION:{code}"),
             LoopEnd::Cancelled => "CANCELLED".to_owned(),
             LoopEnd::BudgetExhausted(_) => "BUDGET_EXHAUSTED".to_owned(),
-            LoopEnd::ProviderFailed(code, _) => format!("PROVIDER_FAILED:{code}"),
+            LoopEnd::ProviderFailed(code, ..) => format!("PROVIDER_FAILED:{code}"),
             LoopEnd::NoProgress(_) => "NO_PROGRESS".to_owned(),
             LoopEnd::CapacityLost(_) => "CAPACITY_LOST".to_owned(),
             LoopEnd::Parked => "PARKED".to_owned(),
@@ -6984,7 +7018,7 @@ async fn run_loop(
             modbit_domain::agent::AgentStatus::Waiting,
             format!("{n} turns without progress"),
         ),
-        LoopEnd::ProviderFailed(code, _) => (
+        LoopEnd::ProviderFailed(code, ..) => (
             modbit_domain::agent::AgentStatus::Waiting,
             format!("provider failure {code}"),
         ),
@@ -7391,7 +7425,7 @@ async fn run_loop(
                 ],
             );
         }
-        LoopEnd::ProviderFailed(code, message) => {
+        LoopEnd::ProviderFailed(code, message, call) => {
             let _ = append_batch(
                 &mut store,
                 &core,
@@ -7425,6 +7459,11 @@ async fn run_loop(
                                         &modbit_core_runtime::FailureSource::Provider {
                                             code: &code,
                                             message: &message,
+                                            request_id: (!call.request_id.is_empty())
+                                                .then_some(call.request_id.as_str()),
+                                            provider_request_id: call
+                                                .provider_request_id
+                                                .as_deref(),
                                         },
                                     )),
                                 },

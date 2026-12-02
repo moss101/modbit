@@ -166,6 +166,8 @@ Requirement text is Modbit's own. The tag column follows section 3; the rows col
 | AFW-C10 | Find in conversation opens with the primary F chord and searches rows, not the DOM. | STATIC | PX-047 |
 | AFW-C11 | All transcript content is untrusted input: no raw HTML, links open only through the main process allow-list, images load through Core artifact reads, and nothing in a row can reach IPC beyond the preload allow-list (REQ-EV-0076). | UNVERIFIED (design choice) | PX-047 |
 
+
+AFW-C09, as built (DR-PX-2026-12-02-022): on a provider failure the failure block shows a "Request id" line, giving Modbit's id for the failed call and the provider's own when the Core kept one. Copy puts both on the clipboard as one line, and the same ids print in `modbit task status`. The ids come from the Core's typed diagnostic (docs/30); the renderer only splits the refs it is sent.
 ### D. Composer and modes
 
 | ID | Requirement | Tag | Rows |

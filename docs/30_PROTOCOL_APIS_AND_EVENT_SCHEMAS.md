@@ -193,6 +193,13 @@ As built (EPR-012; capability `provider.configure` for each): `ActivateModelRegi
 
 As built (IMP-EV-0017): `TaskStatus.user_explanation` (field 14) is the latest attention's diagnosis in a person's words — the class, the code, whether a retry can help and what the person can do, never the source's own message — and `attention_reason` and every `CommandAck.error_message` are redacted as they leave the Core. A tool result the model reads carries the same diagnosis as a `repair: {failure_class, code, retryable, recovery_path, user_action, evidence_refs}` line under its `failure_class`/`retryable`/`recovery` lines. `SecurityEventRecorded { kind: SECRET_IN_TOOL_RESULT, action: REDACTED }` records a credential in the Core's custody that came back from a tool.
 
+As built (DR-PX-2026-12-02-022): a provider failure's typed diagnostic names the failed call's request ids in its `evidence_refs`, so a person can quote them to their provider. The diagnostic is on `TaskNeedsAttention`, `TaskStatus.evidence_refs` and the tool-result repair line.
+- **The refs**, in this order:
+  - `request:<task id>:<ordinal>` is Modbit's own id, the `x-modbit-request-id` the provider was sent. It is present whenever a call was made.
+  - `provider-request:<id>` is the provider's id from `x-request-id`, `request-id` or `cf-ray`, when it returned one.
+- **The provider's id is checked.** It is kept only when it is 1 to 128 printable ASCII characters (`[!-~]`), and dropped whole otherwise.
+- **Nothing else moves.** No class, code, retry flag or failure-memory feature reads these refs. Events written before the record keep their empty refs.
+
 As built (IMP-EV-0142): `ExportDiagnostics { session_id, task_id?, include_content }` → `DiagnosticsExported { package_json, digest, redactions, aggregates, trace_lines }` (capability `events.subscribe`; read-only) and `VerifyDiagnostics { package_json }` → `DiagnosticsVerified { verified, digest_ok, aggregates_checked, mismatches }`; the package schema is `modbit.diagnostics/1` (docs/71).
 
 ## Tool call wire schema

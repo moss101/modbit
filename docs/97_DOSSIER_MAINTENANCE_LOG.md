@@ -1317,3 +1317,25 @@ Section 9 said the suggestion call "writes nothing". PX-210 as built writes noth
 - **Resolved by this record:** DOC-PX-009, which was waiting on a ratification that is now a rejection (it moves forward through the ladder with the landing evidence).
 - **Remaining product work:** none from this record. DOC-PX-011 and DOC-PX-012 stay proposed.
 - **Next safe action:** land the change, then seal DOC-GOV-009 and DOC-PX-009 from the CI run.
+
+## Decision Record DR-PX-2026-12-02-022: request ids on a provider failure (2026-12-02)
+
+Accepted on the owner's chat instruction ("Accept it"). It is a decision record with its register entries and the product change under it. No requirement row, disposition, owner, pinned count, EPR row, gate or algorithm changed, and no graph node changed state.
+
+- **Files:**
+  - `docs/decisions/DR-PX-2026-12-02-022-provider-failure-request-ids.md` (new);
+  - `docs/decisions/README.md` (ledger row);
+  - `docs/02_AUTHORITY_AND_DECISIONS.md` (register section);
+  - `docs/62_PRODUCT_EXTENSION_REQUIREMENTS_TASKS_AND_QUALIFICATIONS.md` (the PX-060 card's tier line);
+  - `docs/30_PROTOCOL_APIS_AND_EVENT_SCHEMAS.md` and `docs/65_AGENT_FIRST_WORKSPACE_SPECIFICATION.md` (as-built notes);
+  - regenerated manifest and graph.
+- **Product change under it:**
+  - **Core:** `FailureSource::Provider` gains `request_id` and `provider_request_id`, and `provider_request_ref` checks the provider's id. `LoopEnd::ProviderFailed` carries the failed call's ids.
+  - **Desktop:** the failure block's "Request id" line with Copy.
+  - **Tests:**
+    - `crates/core-runtime/tests/provider_request_ids.rs`;
+    - `surface_protocol.rs::dr_022_…` (a real Core in four cases: an error with the provider's id, a dropped connection, an id with a space, a 200-character id; each on the log, in the status and after a restart);
+    - `headless.rs::dr_022_…` (the CLI);
+    - the desktop `context.spec.ts` "DR-PX-2026-12-02-022: …" test (the ids shown and copied).
+- **Not done:** a live-provider leg. A live failure cannot be produced on demand, so the scripted provider stands in, as for the other failure clauses.
+

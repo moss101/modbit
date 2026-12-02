@@ -194,3 +194,14 @@ The owner's chat instruction of 2026-11-04 accepted `decisions/DR-PX-2026-11-04-
 ## The measured workspace (DR-PX-2026-11-11-021, accepted 2026-11-11)
 
 The owner's chat instruction of 2026-11-11 accepted `decisions/DR-PX-2026-11-11-021` after rejecting a first draft drawn from memory ("the design would be not same"), choosing measurement of the two installed reference products ("capture screenshots and read app bundle"), approving the structure of the boards that followed ("Structure is right") and asking for the build and for the gaps to be closed. The desktop takes its geometry, density and structure from that measurement in Modbit's own tokens, icons and words: a 288 px task list of one-line rows, 45 px bars, a 768 px column, a one-line composer, a details rail, a pane dock and split view. Rows PX-198..218 are adopted for RELEASE_ZERO, PX-198 at iteration tier and the others release-critical; eight of them add protocol; REQ-PX-219 is deferred. The record supersedes DR-PX-2026-11-03-019 and DR-PX-2026-11-04-020 in the scope it names; AWS-07 to AWS-10, the clean-room posture, AFW-A12, A13 and A14 are unchanged.
+
+## Request ids on a provider failure (DR-PX-2026-12-02-022, accepted 2026-12-02)
+
+The owner's chat instruction of 2026-12-02 ("Accept it") accepted `decisions/DR-PX-2026-12-02-022` after reading the proposed text.
+
+- **What changes.** A provider failure's typed diagnostic names the failed call's request ids in its existing `evidence_refs`:
+  - `request:<task id>:<ordinal>`, Modbit's own id and the `x-modbit-request-id` the provider was sent;
+  - `provider-request:<id>`, the provider's id, kept only when it is 1 to 128 printable ASCII characters.
+- **Where they show.** The desktop's failure block shows them with Copy, and `modbit task status` prints them.
+- **What does not change.** No protocol schema, persistence schema, main-process, policy or capability change; no class, code, retry flag or feature reads them.
+- **Tier.** The Core part is release-critical, re-tiering PX-060's request-id slice; the rest of PX-060 stays iteration tier.

@@ -8,6 +8,7 @@
  */
 import { expect, test, type Page } from "@playwright/test";
 import { mkdtempSync } from "node:fs";
+import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { accessible, closeApp, launch, makeRepo, setContentSize } from "./support/ui-harness.ts";
@@ -354,5 +355,41 @@ test("PX-060: when policy blocks the model the turn fails before any token and a
   } finally {
     await closeApp(app);
     model.server.close();
+  }
+});
+
+test("DR-PX-2026-12-02-022: a provider failure shows the failed call's request ids, Modbit's and the provider's, and Copy puts them on the clipboard as one line", async () => {
+  test.setTimeout(300_000);
+  const repo = newRepo();
+  // A provider that fails every request with its own id, recording the id Modbit sent it.
+  let sent = "";
+  const provider = createServer((req, res) => {
+    const id = req.headers["x-modbit-request-id"];
+    if (typeof id === "string" && id) sent = id;
+    req.resume();
+    req.on("end", () => {
+      res.writeHead(500, { "content-type": "application/json", "x-request-id": "req-e2e-42" });
+      res.end('{"error":{"message":"upstream unavailable"}}');
+    });
+  });
+  await new Promise<void>((r) => provider.listen(0, "127.0.0.1", r));
+  const url = `http://127.0.0.1:${(provider.address() as { port: number }).port}`;
+  const { app, page } = await launch(mkdtempSync(join(tmpdir(), "modbit-e2e-request-id-")), { env: { MODBIT_OPENAI_BASE_URL: url } });
+  try {
+    await setContentSize(app, page, 1280, 800);
+    await startAndOpen(page, "fail at the provider", repo);
+    await expect(page.getByTestId("conv-failure")).toBeVisible({ timeout: 180_000 });
+    expect(sent, "the provider was sent Modbit's request id").not.toBe("");
+    // The ids are the Core's: Modbit's is the x-modbit-request-id the provider received, the provider's its own header.
+    await expect(page.getByTestId("conv-failure-request-id")).toHaveText(sent);
+    await expect(page.getByTestId("conv-failure-provider-request-id")).toHaveText("req-e2e-42");
+    await expect(page.getByTestId("conv-failure-evidence")).not.toContainText("request:");
+    await accessible(page, "the failure block with its request ids");
+    await page.getByTestId("conv-copy-request").click();
+    await expect(page.getByText("The request id is copied.")).toBeVisible();
+    expect(await app.evaluate(({ clipboard }) => clipboard.readText())).toBe(`Modbit request ${sent}; provider request req-e2e-42`);
+  } finally {
+    await closeApp(app);
+    provider.close();
   }
 });

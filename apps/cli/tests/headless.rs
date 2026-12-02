@@ -875,6 +875,144 @@ fn qual_px_000_headless_cli_task_lifecycle() {
 /// and how often the run reused its cached prompt prefix instead of rebuilding
 /// it. Run for real: a fixture repository, a scripted model and a token budget
 /// small enough that the transcript is compacted while the task runs.
+/// DR-PX-2026-12-02-022: `modbit task status` on a run a provider failed
+/// prints the failed call's request ids among its evidence, Modbit's (the
+/// `x-modbit-request-id` the provider was sent) and the provider's own.
+#[test]
+fn dr_022_task_status_prints_the_failed_calls_request_ids() {
+    use std::io::{Read, Write};
+    let core = core_bin();
+    let tmp = tempfile::tempdir().unwrap();
+    let data_dir = tmp.path().join("profile");
+    std::fs::create_dir_all(&data_dir).unwrap();
+    let repo = tmp.path().join("repo");
+    std::fs::create_dir_all(&repo).unwrap();
+    std::fs::write(repo.join("a.txt"), "a\n").unwrap();
+    git(&repo, &["init", "-q", "-b", "main"]);
+    git(&repo, &["add", "-A"]);
+    git(
+        &repo,
+        &[
+            "-c",
+            "user.name=t",
+            "-c",
+            "user.email=t@e",
+            "commit",
+            "-q",
+            "-m",
+            "base",
+        ],
+    );
+    let repo_str = repo
+        .canonicalize()
+        .unwrap()
+        .to_string_lossy()
+        .trim_start_matches(r"\\?\")
+        .to_owned();
+    // A provider that fails every request with HTTP 500 and its own id, recording Modbit's.
+    let l = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+    let base = format!("http://127.0.0.1:{}", l.local_addr().unwrap().port());
+    let sent = std::sync::Arc::new(std::sync::Mutex::new(String::new()));
+    let seen = sent.clone();
+    std::thread::spawn(move || {
+        for conn in l.incoming() {
+            let Ok(mut conn) = conn else { continue };
+            let mut buf = Vec::new();
+            let mut chunk = [0u8; 8192];
+            let h = loop {
+                match conn.read(&mut chunk) {
+                    Ok(0) | Err(_) => break None,
+                    Ok(n) => {
+                        buf.extend_from_slice(&chunk[..n]);
+                        if let Some(p) = buf.windows(4).position(|w| w == b"\r\n\r\n") {
+                            break Some(p);
+                        }
+                    }
+                }
+            };
+            let Some(h) = h else { continue };
+            let head = String::from_utf8_lossy(&buf[..h]).to_string();
+            let header = |name: &str| {
+                head.lines().find_map(|l| {
+                    let (k, v) = l.split_once(':')?;
+                    k.trim()
+                        .eq_ignore_ascii_case(name)
+                        .then(|| v.trim().to_owned())
+                })
+            };
+            let len = header("content-length")
+                .and_then(|v| v.parse::<usize>().ok())
+                .unwrap_or(0);
+            while buf.len() < h + 4 + len {
+                match conn.read(&mut chunk) {
+                    Ok(0) | Err(_) => break,
+                    Ok(n) => buf.extend_from_slice(&chunk[..n]),
+                }
+            }
+            if let Some(v) = header("x-modbit-request-id") {
+                *seen.lock().unwrap() = v;
+            }
+            let body = r#"{"error":{"message":"upstream unavailable"}}"#;
+            let _ = write!(
+                conn,
+                "HTTP/1.1 500 Internal Server Error\r\nx-request-id: req-cli-7\r\ncontent-type: application/json\r\ncontent-length: {}\r\nconnection: close\r\n\r\n{body}",
+                body.len()
+            );
+        }
+    });
+    let cli = Cli {
+        data_dir: data_dir.clone(),
+        core,
+        env: vec![
+            ("MODBIT_OPENAI_BASE_URL".into(), base),
+            ("OPENAI_API_KEY".into(), String::new()),
+            ("ANTHROPIC_API_KEY".into(), String::new()),
+        ],
+    };
+    let (code, out, err) = cli.run(&["session", "create"]);
+    assert_eq!(code, 0, "{err}");
+    let sid = out.trim().strip_prefix("session ").unwrap().to_owned();
+    let (code, out, err) = cli.run(&[
+        "task",
+        "create",
+        "--session",
+        &sid,
+        "--workspace",
+        &repo_str,
+        "fail at the provider",
+    ]);
+    assert_eq!(code, 0, "{err}");
+    let tid = out.trim().strip_prefix("task ").unwrap().to_owned();
+    let (_, out, err) = cli.run(&[
+        "task",
+        "run",
+        "--session",
+        &sid,
+        "--task",
+        &tid,
+        "--endpoint",
+        "openai",
+        "--model",
+        "gpt-5",
+        "--wait",
+    ]);
+    assert!(out.contains("wait_reason=Provider"), "{out}{err}");
+    let modbit_id = sent.lock().unwrap().clone();
+    assert!(
+        !modbit_id.is_empty(),
+        "the provider was sent no x-modbit-request-id"
+    );
+    let (_, out, _) = cli.run(&["task", "status", "--task", &tid]);
+    assert!(
+        out.contains(&format!("evidence: request:{modbit_id}")),
+        "{out}"
+    );
+    assert!(
+        out.contains("evidence: provider-request:req-cli-7"),
+        "{out}"
+    );
+}
+
 #[test]
 fn qual_ev_0111_0268_context_show_reports_compaction_epochs_and_the_cached_prefix() {
     let core = core_bin();
