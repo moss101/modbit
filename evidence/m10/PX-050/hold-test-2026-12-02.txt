@@ -1,0 +1,35 @@
+# PX-050 unknown-outcome hold test (services/modbit-core/tests/run_control.rs), local macOS arm64, real modbit-core and modbit-execd built at branch px-050-unknown-outcome-hold (main 05b77c9b + tests), 2026-12-02
+
+## 1. First version (command found by `pgrep -f "sleep 995"`, broker by data directory)
+run 1 (with the build):
+  test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 29 filtered out; finished in 7.31s
+runs 2-6 (consecutive, cargo test -q, only the panic's first line kept):
+  run 1: qual_px_050_an_interrupt_during_an_unknown_outcome_effect_holds_the_new_turn_until_it_is_reconciled --- FAILED
+  run 1: thread 'qual_px_050_an_interrupt_during_an_unknown_outcome_effect_holds_the_new_turn_until_it_is_reconciled' (7630304) panicked at services/modbit-core/tests/run_control.rs:1082:5:
+  run 1: test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 29 filtered out; finished in 2.26s
+  run 2: qual_px_050_an_interrupt_during_an_unknown_outcome_effect_holds_the_new_turn_until_it_is_reconciled --- FAILED
+  run 2: thread 'qual_px_050_an_interrupt_during_an_unknown_outcome_effect_holds_the_new_turn_until_it_is_reconciled' (7630882) panicked at services/modbit-core/tests/run_control.rs:1082:5:
+  run 2: test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 29 filtered out; finished in 2.25s
+  run 3: qual_px_050_an_interrupt_during_an_unknown_outcome_effect_holds_the_new_turn_until_it_is_reconciled --- FAILED
+  run 3: thread 'qual_px_050_an_interrupt_during_an_unknown_outcome_effect_holds_the_new_turn_until_it_is_reconciled' (7631503) panicked at services/modbit-core/tests/run_control.rs:1082:5:
+  run 3: test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 29 filtered out; finished in 2.27s
+  run 4: qual_px_050_an_interrupt_during_an_unknown_outcome_effect_holds_the_new_turn_until_it_is_reconciled --- FAILED
+  run 4: thread 'qual_px_050_an_interrupt_during_an_unknown_outcome_effect_holds_the_new_turn_until_it_is_reconciled' (7632068) panicked at services/modbit-core/tests/run_control.rs:1082:5:
+  run 4: test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 29 filtered out; finished in 2.26s
+  run 5: qual_px_050_an_interrupt_during_an_unknown_outcome_effect_holds_the_new_turn_until_it_is_reconciled --- FAILED
+  run 5: thread 'qual_px_050_an_interrupt_during_an_unknown_outcome_effect_holds_the_new_turn_until_it_is_reconciled' (7632680) panicked at services/modbit-core/tests/run_control.rs:1082:5:
+  run 5: test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 29 filtered out; finished in 2.26s
+runs 7-38: 1 + 8 + 3 + 20 = 32 passed, 0 failed (the failure did not recur)
+
+## 2. Mutation: held forced to false in record_interrupts (services/modbit-core/src/runtime.rs), then restored and rebuilt
+  thread 'qual_px_050_an_interrupt_during_an_unknown_outcome_effect_holds_the_new_turn_until_it_is_reconciled' (7671890) panicked at services/modbit-core/tests/run_control.rs:1123:5:
+  assertion `left == right` failed: {"cancelled_calls":[],"event_type":"TaskInterruptApplied","interrupt_id":"df81d0f9-f7d7-a3ce-09c9-f68979b7efbd","next":"DISPATCH","outcome":"IDLE","stream_aborted":false,"unknown_outcome_calls":["call_0_0"]}
+    left: String("IDLE")
+  test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 29 filtered out; finished in 2.94s
+
+## 3. Hardened version (random duration per run; the frozen broker must be the command's ancestor and this Core's)
+  1 run: ok
+  hardened: pass=20 fail=0
+  after the final edits:
+  test qual_px_050_an_interrupt_during_an_unknown_outcome_effect_holds_the_new_turn_until_it_is_reconciled ... ok
+  test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 29 filtered out; finished in 6.96s

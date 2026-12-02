@@ -1,0 +1,89 @@
+# PX-050 CLI and desktop-client parity test (apps/cli/tests/px_050_queue.rs), local macOS arm64, real modbit-cli, modbit-core and modbit-execd built at branch px-050-unknown-outcome-hold, 2026-12-02
+
+## 1. The compared outcome (equal for both surfaces; printed by the test)
+compared outcome (both surfaces):
+Outcome {
+    after_changes: [
+        Item {
+            id: "c",
+            mode: "FOLLOW_UP",
+            state: "QUEUED",
+            edited: false,
+            sent_now: false,
+            text: "third",
+        },
+        Item {
+            id: "b",
+            mode: "FOLLOW_UP",
+            state: "QUEUED",
+            edited: true,
+            sent_now: false,
+            text: "second, edited",
+        },
+    ],
+    send_now_kind: "SEND_NOW",
+    after_stop: [
+        Item {
+            id: "a",
+            mode: "FOLLOW_UP",
+            state: "REMOVED",
+            edited: false,
+            sent_now: false,
+            text: "first",
+        },
+        Item {
+            id: "b",
+            mode: "FOLLOW_UP",
+            state: "DISPATCHED",
+            edited: true,
+            sent_now: false,
+            text: "second, edited",
+        },
+        Item {
+            id: "c",
+            mode: "FOLLOW_UP",
+            state: "DISPATCHED",
+            edited: false,
+            sent_now: true,
+            text: "third",
+        },
+    ],
+    events: [
+        "TaskInputQueued {\"event_type\":\"TaskInputQueued\",\"input_id\":\"a\",\"mode\":\"FOLLOW_UP\",\"provenance\":\"\",\"text\":\"first\",\"untrusted\":false}",
+        "TaskInputQueued {\"event_type\":\"TaskInputQueued\",\"input_id\":\"b\",\"mode\":\"FOLLOW_UP\",\"provenance\":\"\",\"text\":\"second\",\"untrusted\":false}",
+        "TaskInputQueued {\"event_type\":\"TaskInputQueued\",\"input_id\":\"c\",\"mode\":\"FOLLOW_UP\",\"provenance\":\"\",\"text\":\"third\",\"untrusted\":false}",
+        "TaskInputEdited {\"event_type\":\"TaskInputEdited\",\"input_id\":\"b\",\"mode\":null,\"model\":\"\",\"text\":\"second, edited\"}",
+        "TaskInputReordered {\"before_input_id\":\"a\",\"event_type\":\"TaskInputReordered\",\"input_id\":\"c\"}",
+        "TaskInputRemoved {\"event_type\":\"TaskInputRemoved\",\"input_id\":\"a\",\"reason\":\"\"}",
+        "TaskInterruptRequested {\"event_type\":\"TaskInterruptRequested\",\"input_id\":\"c\",\"kind\":\"SEND_NOW\",\"reason\":\"\"}",
+        "TaskInterruptApplied {\"cancelled_calls\":[\"call_0_0\"],\"event_type\":\"TaskInterruptApplied\",\"next\":\"DISPATCH\",\"outcome\":\"TOOL_CANCELLED\",\"stream_aborted\":false,\"unknown_outcome_calls\":[]}",
+        "TaskSteered {\"event_type\":\"TaskSteered\",\"input_ids\":[\"c\"],\"provenance\":\"\",\"text\":\"third\",\"untrusted\":false}",
+        "TaskSteered {\"event_type\":\"TaskSteered\",\"input_ids\":[\"b\"],\"provenance\":\"\",\"text\":\"second, edited\",\"untrusted\":false}",
+    ],
+    inputs: [
+        [],
+        [
+            "[SEND_NOW] third",
+        ],
+        [
+            "[SEND_NOW] third",
+            "[FOLLOW_UP] second, edited",
+        ],
+    ],
+}
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.12s
+
+## 2. Mutation: the CLI's `queue move` drops --before (apps/cli/src/run_control_verbs.rs), then restored and rebuilt
+  thread 'qual_px_050_the_queue_commands_give_the_same_results_from_the_cli_and_the_desktop_client' (7703122) panicked at apps/cli/tests/px_050_queue.rs:656:5:
+  assertion `left == right` failed: the queue commands give the same results from either surface
+  test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.24s
+
+## 3. Repeats
+  cli run 1: test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.20s
+  cli run 2: test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.10s
+  cli run 3: test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.88s
+  cli run 4: test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.86s
+  cli run 5: test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.86s
+  after the final edits:
+  test qual_px_050_the_queue_commands_give_the_same_results_from_the_cli_and_the_desktop_client ... ok
+  test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.93s

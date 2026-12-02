@@ -36203,7 +36203,17 @@
     "run:38990216920",
     "test:services/modbit-core/tests/run_control.rs::qual_px_050_queue_edit_delete_and_reorder_take_effect_and_drain_in_order_as_separate_turns",
     "test:services/modbit-core/tests/run_control.rs::qual_px_050_the_queue_survives_sigkill_and_drains_in_order_after_recovery",
-    "test:services/modbit-core/tests/run_control.rs::qual_px_050_send_now_cuts_a_live_stream_as_a_user_interrupt_and_starts_the_new_turn_once"
+    "test:services/modbit-core/tests/run_control.rs::qual_px_050_send_now_cuts_a_live_stream_as_a_user_interrupt_and_starts_the_new_turn_once",
+    "run:gha-45221342126",
+    "artifact:benchmarks/live-results/live-core/45221342126/px050-queue.json",
+    "artifact:benchmarks/live-results/live-core/45221342126/px050-interrupt.json",
+    "artifact:benchmarks/live-results/live-core/45221342126/px050-kill.json",
+    "test:services/modbit-core/tests/run_control.rs::qual_px_050_an_interrupt_during_an_unknown_outcome_effect_holds_the_new_turn_until_it_is_reconciled",
+    "test:apps/cli/tests/px_050_queue.rs::qual_px_050_the_queue_commands_give_the_same_results_from_the_cli_and_the_desktop_client",
+    "artifact:evidence/m10/PX-050/TASK_CARD.md",
+    "artifact:evidence/m10/PX-050/hold-test-2026-12-02.txt",
+    "artifact:evidence/m10/PX-050/cli-parity-2026-12-02.txt",
+    "artifact:evidence/m10/PX-050/run-control-suite-2026-12-02.txt"
    ],
    "notes": [
     {
@@ -36211,10 +36221,16 @@
      "from": "WIRED",
      "to": "REAL_TESTING",
      "note": "graph integration 2026-10-17 on main dbe83fc9: Queue order/edit/reorder, Send now, Stop, SIGKILL recovery and fencing are proven on the real Core with a scripted provider; the QUAL's live-provider leg is not run. Open: live-provider leg of QUAL-PX-050 not run by any workflow; interrupt-during-unknown-outcome-effect negative not located"
+    },
+    {
+     "at": "2026-12-02T13:40:05Z",
+     "from": "REAL_TESTING",
+     "to": "REAL_TESTING",
+     "note": "Re-audit 2026-12-02 at 05b77c9b: the live leg ran on main c5294eb0 in live-core 45221342126 (px050 queue/interrupt/kill passed, 38/38 checks) but was never recorded. Added the two missing proofs: the unknown-outcome interrupt hold on the real Core and broker, and CLI vs desktop-client parity of the queue commands. Waits for this branch's PR and main CI."
     }
    ],
    "owner_agent": "graph-integrator",
-   "status_changed_on": "2026-10-17T06:34:55Z"
+   "status_changed_on": "2026-12-02T13:40:05Z"
   },
   {
    "id": "PX-051",
