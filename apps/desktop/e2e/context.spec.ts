@@ -360,6 +360,8 @@ test("PX-060: Continue at lower cost records the router's cost objective in the 
     await expect(page.getByTestId("tray-budget-routing")).toContainText("Lower cost is recorded");
     await expect(page.getByTestId("tray-budget-note")).toHaveAttribute("data-outcome", "ceiling");
     await expect.poll(objective).toBe("COST");
+    // The composer's model chip follows the Core's preference: never a stale objective beside the tray.
+    await expect(page.getByTestId("model-chip-variant")).toHaveText("Cost");
     expect(await capNow(page, taskId)).toBe("1");
     await accessible(page, "the limit tray after lower cost was refused at the ceiling");
     // Within the ceiling it applies, and the run resumes with its work.

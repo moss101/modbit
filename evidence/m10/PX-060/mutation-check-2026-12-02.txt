@@ -2,8 +2,9 @@
     Error: expect(locator).toBeVisible() failed
     Expected: visible
     Error: element(s) not found
-    > 442 |     await expect(page.getByTestId("tray-network-offline-text")).toBeVisible({ timeout: 15_000 });
+    > 444 |     await expect(page.getByTestId("tray-network-offline-text")).toBeVisible({ timeout: 15_000 });
   1 failed
+    at Session.<anonymous> (node:electron/js2c/browser_init:2:123833)
 
 == lower cost never asks the router (src/renderer/context/tray-director.tsx); test -g 'Continue at lower cost records': exit 1, FAILED as it must
     Error: expect(received).toBe(expected) // Object.is equality
@@ -13,7 +14,6 @@
   1 failed
     at Socket.<anonymous> (/Users/mohsin/projects/modbit/.claude/worktrees/m10-next/apps/desktop/dist/main/main.cjs:3883:16)
     at Session.<anonymous> (node:electron/js2c/browser_init:2:123833)
-    at Session.<anonymous> (node:electron/js2c/browser_init:2:123833)
 
 == categories show each other's tokens (the sum unchanged) (src/renderer/context/ring.tsx); test -g "the ring shows the Core's usage": exit 1, FAILED as it must
     Error: expect(received).toBe(expected) // Object.is equality
@@ -22,13 +22,18 @@
     > 104 |     await expect.poll(() => figuresMatchCore(page, taskId), { timeout: 15_000 }).toBe("ok");
   1 failed
     at Session.<anonymous> (node:electron/js2c/browser_init:2:123833)
+    at Session.<anonymous> (node:electron/js2c/browser_init:2:123833)
+    at Session.<anonymous> (node:electron/js2c/browser_init:2:123833)
+    at Session.<anonymous> (node:electron/js2c/browser_init:2:123833)
+    at Session.<anonymous> (node:electron/js2c/browser_init:2:123833)
 
 == Enter in a cap field is dead (src/renderer/context/tray-director.tsx); test -g 'Enter is never a dead key': exit 1, FAILED as it must
     Error: expect(received).toBe(expected) // Object.is equality
     Expected: "3600000"
     Received: "1"
-    > 402 |     await expect.poll(() => capNow(page, taskId), { timeout: 30_000 }).toBe("3600000");
+    > 404 |     await expect.poll(() => capNow(page, taskId), { timeout: 30_000 }).toBe("3600000");
   1 failed
+    at Session.<anonymous> (node:electron/js2c/browser_init:2:123833)
 
 == the report link asks for nothing (src/renderer/conversation/conversation.tsx); test -g "the ring shows the Core's usage": exit 1, FAILED as it must
     Error: expect(locator).toHaveAttribute(expected) failed
@@ -40,9 +45,7 @@
     at Session.<anonymous> (node:electron/js2c/browser_init:2:123833)
     at Session.<anonymous> (node:electron/js2c/browser_init:2:123833)
     at Session.<anonymous> (node:electron/js2c/browser_init:2:123833)
-    at Session.<anonymous> (node:electron/js2c/browser_init:2:123833)
-    at Session.<anonymous> (node:electron/js2c/browser_init:2:123833)
 
 == restored source, rebuilt: exit 0
 
-== context.spec.ts on the restored source: exit 0;   9 passed (39.3s)
+== context.spec.ts on the restored source: exit 0;   9 passed (29.5s)

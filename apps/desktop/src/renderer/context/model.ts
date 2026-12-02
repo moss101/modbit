@@ -171,17 +171,17 @@ export const BUDGET_STAGES: readonly { id: "raise" | "lower-cost" | "ceiling"; t
   {
     id: "raise",
     title: "Raise the cap",
-    text: "Up to your organisation's ceiling, a raise applies at once, or waits in the approval stack when your organisation asks for one. The run resumes with its work kept.",
+    text: "Up to your organisation's ceiling it applies at once, or waits for an approval when your organisation asks. The run resumes with its work kept.",
   },
   {
     id: "lower-cost",
     title: "Continue at lower cost",
-    text: "The router prefers cheaper models from the next step, and the run resumes under the cap you give here. It still needs room under that cap.",
+    text: "The router prefers cheaper models from the next step. The run still needs room under the cap you give.",
   },
   {
     id: "ceiling",
     title: "Stop at the ceiling",
-    text: "Above the organisation's ceiling the Core refuses the raise, and no approval lifts it. The run stays paused with its work kept.",
+    text: "Above it the Core refuses the raise, and no approval lifts it. The run stays paused with its work kept.",
   },
 ];
 

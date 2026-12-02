@@ -82,7 +82,13 @@ All tests below are in `apps/desktop/e2e/` and run against a real Core, a real S
 - `context.spec.ts`: 9 of 9 pass (`context-spec-2026-12-02.txt`).
 - The specs that touch the trays, ring or rail pass 30 of 30 (`related-specs-2026-12-02.txt`): awl, gallery-controls, keyboard, px-201-details-rail, px-200-task-view, qual-gaps, supervision and wave4.
 - Desktop unit tests: 489 of 489. `model.test.ts`: 8 of 8 (`unit-2026-12-02.txt`). `tsc -p apps/desktop/tsconfig.json`, which includes `e2e/`, is clean.
-- `mutation-check-2026-12-02.txt`: each of five mutations fails its test, and the restored source passes 9 of 9. The mutations:
+- `mutation-check-2026-12-02.txt`: each of five mutations fails its test, and the restored source passes 9 of 9.
+- **Screens** (`screens/`, 1280×800, light): a real app and a real Core.
+  - `limit-tray.png`: the limit tray with its stages.
+  - `limit-tray-lower-cost-refused-at-ceiling.png`: the routing note, the ceiling refusal, and the model chip reading "Auto Cost".
+  - `network-offline-tray.png`, `context-tray-with-report-link.png` and `context-report-opened.png`.
+  - No approved board draws these trays. The boards show only the Core-disconnected and task-failed states, which are unchanged.
+- **Chip check.** A first capture caught the composer's model chip still reading "Auto Balance" just after lower cost was recorded. The chip refreshes on the `ExecutionPreferenceSet` event within one second. The lower-cost test now waits for "Cost", so a chip that stays stale fails. The mutations:
   - the network tray dropped;
   - lower cost never asking the router;
   - the categories showing each other's tokens with the sum unchanged;
