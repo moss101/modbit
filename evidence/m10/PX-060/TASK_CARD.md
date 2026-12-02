@@ -105,3 +105,50 @@ All tests below are in `apps/desktop/e2e/` and run against a real Core, a real S
 ## Graph
 
 NOT_STARTED → AUDITING → IMPLEMENTING → WIRED → REAL_TESTING on this proof, through `tools/graph.py`. The row stays at REAL_TESTING after the PR's CI, until the request-id copy (a Decision Record) and a desktop live-gateway leg are settled. No release gate is attested.
+
+## CI and merge (PR 265)
+
+- **PR 265 CI.** Run 46825732694 on head 2bde122e (attempt 1): conclusion success, all 19 jobs green (`ci-run-46825732694.json`).
+- **Per job, from the logs** (`ci-desktop-per-os-46825732694.txt`): the nine context tests pass in all six desktop jobs, 54 of 54:
+  - the unpackaged desktop E2E on macOS, Linux and Windows;
+  - **the packaged app** (UNSIGNED test build, starting the Core it carries) on macOS, Linux and Windows.
+- **Merge.** Merged to main as 4a429b32 (squash), 2026-12-02.
+
+## Request-id slice (DR-PX-2026-12-02-022)
+
+The owner accepted DR-PX-2026-12-02-022 in chat on 2026-12-02 ("Accept it"). The request-id copy that this card left out is built under it in PR 266, and recorded in `DR-022.md`:
+
+- the Core names the failed call's request ids in the provider failure's diagnostic;
+- the failure block shows them with Copy;
+- the CLI prints them.
+
+## The network-cut test's race (main run 46837560372)
+
+Main CI on PR 265's merge commit (4a429b32) failed one test in the packaged macOS job: `context.spec.ts:410`, the network cut (`ci-fix-2026-12-02.txt`, section 2). It had passed in all six desktop jobs on the PR.
+
+- **Cause.** A race in the test, not in the product:
+  - the scripted model answered every call with text only, which does not finish a task;
+  - on the fast runner the run's next turns all answered before the test cut the network;
+  - so the Core's stall rule stopped the run after three turns without progress, waiting for a person;
+  - the message sent while offline was then queued until Resume, and no call failed.
+
+  The screenshot at close shows three "Hello." turns, the stall notice and the queued message.
+- **Fix** (in PR 266, which carries main). Two changes to the test:
+  - **The second call is held.** The provider answers the first call, then holds every later call open until the test ends. The run's next call is the one the cut drops. The run stops with the Core's provider cause, naming the failed call.
+  - **Sending is proven to start a turn.** The test waits for the composer to offer Resume, then sends while offline. The new turn's call must fail with a new request id. Before, the test only checked that some failure was on screen.
+- **Checks** (`ci-fix-2026-12-02.txt`, section 3). Each check is a temporary edit, restored afterwards:
+  - **A.** With the cut made 3 s late, the test passes.
+  - **B.** With the cut 3 s late and no hold, it fails as CI did.
+  - **C.** With a message sent to a waiting task never starting a turn, it fails on the request id.
+  - **Repeats.** 10 of 10.
+- **A second race, found while repeating** (1 of 5 before the Resume wait). Pressed the moment the failure appears, Enter can queue the message instead of starting a turn. The composer reads the Core's queue state, which can still report the run alive for a moment. The message is not lost: the queue says it runs when the task runs again, beside Resume. The test now waits for Resume, as a person would see it. Whether the composer should start a turn from the event alone is a question for the composer's rows, not changed here.
+
+## Status
+
+REAL_TESTING. Two things are open:
+
+- **PR 266** must merge. It also carries the network-cut test's fix.
+- **A desktop live-gateway leg** must be settled. QUAL-PX-060 asks for one, and none exists. The Core's figures on the live gateway are PX-059's proof.
+
+No release gate is attested.
+

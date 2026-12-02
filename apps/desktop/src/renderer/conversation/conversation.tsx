@@ -38,6 +38,7 @@ import { useCheckpointSurface } from "./use-checkpoint-surface.tsx";
 import { useComputerCards } from "../computer/use-computer.ts";
 import { callKey } from "../computer/model.ts";
 import type { ComputerCardContext } from "../computer/action-card.tsx";
+import { failureRefs, requestIdLine } from "./failure-refs.ts";
 
 export interface ConversationProps {
   taskId: string;
@@ -546,7 +547,10 @@ export function FailureBlock({ taskId, card, onResume, promptText }: { taskId: s
   const d = card?.diagnostic
     ? { failureClass: card.diagnostic.class, failureCode: card.diagnostic.code, attentionReason: card.diagnostic.detail, userAction: card.diagnostic.userAction, recoveryPath: card.diagnostic.recoveryPath, retryable: card.diagnostic.retryable, evidenceRefs: card.diagnostic.evidenceRefs, lastOffset: card.lastOffset }
     : status;
-  const evidence = d?.evidenceRefs.join(", ") || (d ? `offset ${d.lastOffset}` : "");
+  // The failed call's request ids (DR-PX-2026-12-02-022) have their own line and Copy; the rest stay evidence.
+  const refs = failureRefs(d?.evidenceRefs ?? []);
+  const requestLine = requestIdLine(refs);
+  const evidence = refs.other.join(", ") || (d ? `offset ${d.lastOffset}` : "");
   const words = (x: string) => x.replace(/_/g, " ").toLowerCase();
   return (
     <div className="conv-failure" role="alert" data-testid="conv-failure" aria-label="The task needs attention">
@@ -568,6 +572,30 @@ export function FailureBlock({ taskId, card, onResume, promptText }: { taskId: s
       {evidence && (
         <p className="meta" data-testid="conv-failure-evidence">
           Evidence: {evidence}
+        </p>
+      )}
+      {requestLine && (
+        <p className="meta" data-testid="conv-failure-request">
+          Request id: {refs.request && <code data-testid="conv-failure-request-id">{refs.request}</code>}
+          {refs.providerRequest && (
+            <>
+              {refs.request ? "; the provider's " : "the provider's "}
+              <code data-testid="conv-failure-provider-request-id">{refs.providerRequest}</code>
+            </>
+          )}{" "}
+          <Button
+            size="sm"
+            variant="ghost"
+            onClick={() => {
+              navigator.clipboard
+                .writeText(requestLine)
+                .then(() => setNote("The request id is copied."))
+                .catch(() => setNote("Copying is unavailable here."));
+            }}
+            data-testid="conv-copy-request"
+          >
+            Copy
+          </Button>
         </p>
       )}
       <div className="decision">

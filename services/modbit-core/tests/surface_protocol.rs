@@ -21802,6 +21802,168 @@ async fn qual_ev_0073_fault_injection_never_reports_a_generic_success() {
     assert_eq!(attention["diagnostic"]["retryable"], true, "{attention}");
 }
 
+/// A provider for DR-PX-2026-12-02-022: every request is answered with HTTP
+/// 500 and the given `x-request-id`, or, with `None`, dropped unanswered once
+/// read. It records each `x-modbit-request-id` it was sent.
+fn failing_provider(id: Option<String>) -> (String, std::sync::Arc<std::sync::Mutex<Vec<String>>>) {
+    use std::io::{Read, Write};
+    let l = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+    let url = format!("http://127.0.0.1:{}", l.local_addr().unwrap().port());
+    let seen = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let sent = seen.clone();
+    std::thread::spawn(move || {
+        for conn in l.incoming() {
+            let Ok(mut conn) = conn else { continue };
+            let mut buf = Vec::new();
+            let mut chunk = [0u8; 8192];
+            let head_end = loop {
+                match conn.read(&mut chunk) {
+                    Ok(0) | Err(_) => break None,
+                    Ok(n) => {
+                        buf.extend_from_slice(&chunk[..n]);
+                        if let Some(p) = buf.windows(4).position(|w| w == b"\r\n\r\n") {
+                            break Some(p);
+                        }
+                    }
+                }
+            };
+            let Some(h) = head_end else { continue };
+            let head = String::from_utf8_lossy(&buf[..h]).to_string();
+            let header = |name: &str| {
+                head.lines().find_map(|l| {
+                    let (k, v) = l.split_once(':')?;
+                    k.trim()
+                        .eq_ignore_ascii_case(name)
+                        .then(|| v.trim().to_owned())
+                })
+            };
+            let len = header("content-length")
+                .and_then(|v| v.parse::<usize>().ok())
+                .unwrap_or(0);
+            while buf.len() < h + 4 + len {
+                match conn.read(&mut chunk) {
+                    Ok(0) | Err(_) => break,
+                    Ok(n) => buf.extend_from_slice(&chunk[..n]),
+                }
+            }
+            if let Some(v) = header("x-modbit-request-id") {
+                sent.lock().unwrap().push(v);
+            }
+            match &id {
+                None => {
+                    let _ = conn.shutdown(std::net::Shutdown::Both);
+                }
+                Some(id) => {
+                    let body = r#"{"error":{"message":"upstream unavailable"}}"#;
+                    let _ = write!(
+                        conn,
+                        "HTTP/1.1 500 Internal Server Error\r\nx-request-id: {id}\r\ncontent-type: application/json\r\ncontent-length: {}\r\nconnection: close\r\n\r\n{body}",
+                        body.len()
+                    );
+                }
+            }
+        }
+    });
+    (url, seen)
+}
+
+/// DR-PX-2026-12-02-022 (PX-060's request-id slice): a provider failure's
+/// typed diagnostic names the failed call's request ids, Modbit's own (the
+/// `x-modbit-request-id` the provider was sent) and then the provider's,
+/// on the log and in the status, and again after a restart. A provider id
+/// that is not 1 to 128 printable ASCII characters is dropped whole;
+/// Modbit's stays.
+#[tokio::test]
+async fn dr_022_a_provider_failure_names_the_failed_calls_request_ids_on_the_log_and_in_the_status()
+{
+    use modbit_protocol::v1::{StartTask, TaskRunStarted};
+    let (_repo, root) = plain_repo(&[("a.txt", "a\n")]);
+    let cases: [(&str, Option<String>, Option<String>); 4] = [
+        (
+            "an error with the provider's id",
+            Some("req-abc_9".into()),
+            Some("provider-request:req-abc_9".into()),
+        ),
+        ("a connection dropped unanswered", None, None),
+        ("a provider id with a space", Some("req abc".into()), None),
+        (
+            "a provider id of 200 characters",
+            Some("a".repeat(200)),
+            None,
+        ),
+    ];
+    for (case, id, provider_ref) in cases {
+        let (url, seen) = failing_provider(id);
+        let dir = tempfile::tempdir().unwrap();
+        let env = [
+            ("MODBIT_OPENAI_BASE_URL", url.as_str()),
+            ("OPENAI_API_KEY", ""),
+            ("ANTHROPIC_API_KEY", ""),
+        ];
+        let core = CoreProcess::spawn_with_env(dir.path(), &env);
+        let mut c = core.client().await;
+        let (session, _) = create_session(&mut c, id16(0xa1)).await;
+        let g = lease_for(&session);
+        let task =
+            create_task_with_profile(&mut c, &session, g, &root, 0xa2, "local_trusted").await;
+        let start = StartTask {
+            task_id: Some(task.clone()),
+            endpoint: "openai".into(),
+            model: "gpt-5".into(),
+            ..Default::default()
+        };
+        let ack = c
+            .command(envelope_fenced(
+                id16(0xa3),
+                "StartTask",
+                start.encode_to_vec(),
+                g,
+            ))
+            .await
+            .unwrap();
+        let _: TaskRunStarted = Client::result(&ack).unwrap();
+        let st = wait_for_state(&mut c, &task, "Waiting", 180).await;
+        assert_eq!(
+            (st.state.as_str(), st.wait_reason.as_str()),
+            ("Waiting", "Provider"),
+            "{case}: {st:?}"
+        );
+        let modbit_id = seen
+            .lock()
+            .unwrap()
+            .last()
+            .cloned()
+            .unwrap_or_else(|| panic!("{case}: the provider was sent no x-modbit-request-id"));
+        let mut want = vec![format!("request:{modbit_id}")];
+        want.extend(provider_ref);
+        assert_eq!(st.evidence_refs, want, "{case}: {st:?}");
+        // The same refs are on the log, in the typed attention event.
+        let evs = task_events(&core, &session, &task).await;
+        let attention = evs
+            .iter()
+            .rev()
+            .find(|(a, t, _)| a == "task" && t == "TaskNeedsAttention")
+            .map(|(_, _, p)| p.clone())
+            .unwrap_or_else(|| panic!("{case}: {evs:#?}"));
+        let logged: Vec<String> = attention["diagnostic"]["evidence_refs"]
+            .as_array()
+            .map(|a| {
+                a.iter()
+                    .filter_map(|v| v.as_str().map(str::to_owned))
+                    .collect()
+            })
+            .unwrap_or_default();
+        assert_eq!(logged, want, "{case}: {attention}");
+        // The status after a restart reads them from the log.
+        drop(c);
+        drop(core);
+        let core = CoreProcess::spawn_with_env(dir.path(), &env);
+        let mut c = core.client().await;
+        let st = wait_task(&mut c, &task, 5).await;
+        assert_eq!(st.evidence_refs, want, "{case}, after a restart: {st:?}");
+    }
+}
+
 /// Everything durable about one session, read straight from the store while
 /// no Core runs: every event with its offset, aggregate, sequence, type,
 /// integrity hash and payload, plus every object the store holds.

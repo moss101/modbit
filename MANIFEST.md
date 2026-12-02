@@ -13,15 +13,15 @@ A dossier package is valid only if every path below exists with the listed SHA-2
 
 | Section | Range | Files | Bytes |
 |---|---|---:|---:|
-| Authority and orientation | 00–09 | 8 | 91304 |
+| Authority and orientation | 00–09 | 8 | 92255 |
 | Architecture and subsystems | 10–29 | 20 | 410430 |
-| Implementation specifications | 30–39 | 10 | 183130 |
+| Implementation specifications | 30–39 | 10 | 183995 |
 | Requirements, tasks and traceability | 40–49 | 10 | 351840 |
-| Verification and testing | 50–69 | 20 | 1019389 |
+| Verification and testing | 50–69 | 20 | 1019957 |
 | Delivery and operations | 70–79 | 10 | 125527 |
-| Agent process and governance | 80–97 | 18 | 218965 |
+| Agent process and governance | 80–97 | 18 | 220654 |
 | Live state | 98–99 | 1 | 14961 |
-| **Total docs** | | **97** | **2415546** |
+| **Total docs** | | **97** | **2419619** |
 
 ## Specification files (`docs/`)
 
@@ -29,7 +29,7 @@ A dossier package is valid only if every path below exists with the listed SHA-2
 |---:|---|---|---|---:|---|
 | 00 | `docs/00_MASTER_INDEX.md` | Modbit — AI-Agent Build Dossier V3.3 EPR v1.1 | authority | 18551 | `7a97e88d93f94cd25df65d49290a742c3b7c11663ac4c83279b2b9ec8fbe7f03` |
 | 01 | `docs/01_START_HERE_FOR_BUILD_AGENTS.md` | Start Here for Build Agents | authority | 3036 | `e5ad750bd3c5c0a219f135bf3878c91c6230d417a66fca664becef682eb78fc2` |
-| 02 | `docs/02_AUTHORITY_AND_DECISIONS.md` | Authority, Decision Register, and Conflict Resolution | authority | 34372 | `99766b0c7a181ae70a16c3c72d4445c72619c06cc0f460ae07064746c9bf7078` |
+| 02 | `docs/02_AUTHORITY_AND_DECISIONS.md` | Authority, Decision Register, and Conflict Resolution | authority | 35323 | `8a8ceab47472db8f8ce0c1f8cedffb216633cc6782136b0ef9ca83ad27007738` |
 | 03 | `docs/03_ARCHITECTURAL_CONFLICTS_AND_SUPERSESSIONS.md` | Architectural Conflicts and Supersessions | authority | 12148 | `f3dcd205bf9076d04098dadafa7c05382ea5602816703571079ab588f7db2946` |
 | 04 | `docs/04_REQUIREMENT_BASIS_AND_LIMITS.md` | Requirement Basis and Limits | authority | 1724 | `d9e07d840b4b006d79d00251d9525de503d5676e10e09b2229c7bfe5e2f04344` |
 | 05 | `docs/05_EXECUTION_POLICY_ROUTER_ADOPTION_DECISION.md` | Execution policy router adoption decision | authority | 6756 | `ebb8376a8f733b5214f7e3ae7b14a83a865d3bfff6d2afe1a445a9f3a7763866` |
@@ -55,7 +55,7 @@ A dossier package is valid only if every path below exists with the listed SHA-2
 | 27 | `docs/27_EXECUTION_POLICY_ROUTER_AND_VERIFIED_ORCHESTRATION.md` | Execution policy router and verified orchestration | architecture | 67667 | `e4957aff5554b6eea8b04b43dfcecbb1871a11b7e16cdb278f8b110bc86daf5a` |
 | 28 | `docs/28_AGENT_COMPETENCE_PLANNING_VERIFICATION_AND_REPAIR.md` | Agent competence: planning, verification and repair | architecture | 14318 | `1037dbbe5ae316e72827de32ad5429124f0a29e71fb79d00588d178540b8acfc` |
 | 29 | `docs/29_CLIENT_SURFACES_AND_SOURCE_CONTROL_INTEGRATION.md` | Client surfaces and source-control integration | architecture | 28218 | `ac88f10f03a5f7d9b3aae49df50c33518d3d6912828d27c5e913db56a65c4187` |
-| 30 | `docs/30_PROTOCOL_APIS_AND_EVENT_SCHEMAS.md` | Protocol, APIs, and Event Schemas | implementation | 60554 | `32a322d82a277d7778347a532cbb6a421660cc96efe3f666f9cde3819b808bee` |
+| 30 | `docs/30_PROTOCOL_APIS_AND_EVENT_SCHEMAS.md` | Protocol, APIs, and Event Schemas | implementation | 61419 | `d32b31e574dcdba6f1987b107e4a70d7d696b88aa9e84cf5a02c2c5393e6d866` |
 | 31 | `docs/31_DATABASE_AND_STORAGE_SCHEMA.md` | Database and Storage Schema | implementation | 15551 | `665eb1ebb6297481640d3b0f0c05c49c5fb351c67189a9e7bdd5439fb6078063` |
 | 32 | `docs/32_DESKTOP_FRONTEND_IMPLEMENTATION.md` | Desktop Frontend Implementation | implementation | 17934 | `c4cad78dd26c840c6375d7c4ad8191be3ea8e1bf1a705e3728e324699f69cff6` |
 | 33 | `docs/33_CORE_AND_CLOUD_BACKEND_IMPLEMENTATION.md` | Core and Cloud Backend Implementation | implementation | 13639 | `907fccbdc9e41e1002f8576ebdccf2b5875e9368760e8b41849d0f53a6057a84` |
@@ -87,10 +87,10 @@ A dossier package is valid only if every path below exists with the listed SHA-2
 | 59 | `docs/59_RELEASE_ZERO_PROOF_SCENARIO.md` | Release Zero — Single Proof Scenario | verification | 3669 | `15fbb005f7a8196b4987468034f8de113dcd15a1ebd3f34dba822075012064fc` |
 | 60 | `docs/60_RELEASE_ZERO_EXPANDED_PROOF.md` | Release Zero Expanded Proof — Clean-Slate V2 | verification | 4001 | `0a3cc3ce5329c15cafb402833cb6bd70c9c6e4afdbdb838d2a811176c975939e` |
 | 61 | `docs/61_EXECUTION_POLICY_QUALIFICATION_AND_ROLLOUT_GATES.md` | Execution policy qualification and rollout gates | verification | 44986 | `c9929445ac4d98fde8fea87be19d54d9e01808052af53d09ed3f1b113db3badb` |
-| 62 | `docs/62_PRODUCT_EXTENSION_REQUIREMENTS_TASKS_AND_QUALIFICATIONS.md` | Product extension requirements, tasks and qualifications | verification | 701365 | `b573adfda939c5ff35094ef6c75b591f24dae80f59ba220ca0d4b022219e9109` |
+| 62 | `docs/62_PRODUCT_EXTENSION_REQUIREMENTS_TASKS_AND_QUALIFICATIONS.md` | Product extension requirements, tasks and qualifications | verification | 701541 | `6eabd60b57999f33c7aec1cb4cb7a3b85527a3921fab6efe8e72c0ed7e4d355d` |
 | 63 | `docs/63_AGENT_COMPETENCE_BENCHMARKS_AND_REGRESSION_SUITES.md` | Agent competence benchmarks and regression suites | verification | 10372 | `0123956ac1431d47487f96049e83a395704f6b1ae0c4b11d7503d4f8ae347c62` |
 | 64 | `docs/64_VERIFICATION_EXECUTION_CONTRACTS.md` | Verification execution contracts: baseline, targeting, result normalization, flake handling and diff invariants | verification | 17948 | `5a293d4a39999f8043a17fe7eb75a17a828f91816fe8e2cb53b72a76df04b5f3` |
-| 65 | `docs/65_AGENT_FIRST_WORKSPACE_SPECIFICATION.md` | Agent-first workspace specification (clean-room) | verification | 89356 | `76b45f3010326ac972823e68734d5e473e5cc0857fa760174cacd70c50225bf4` |
+| 65 | `docs/65_AGENT_FIRST_WORKSPACE_SPECIFICATION.md` | Agent-first workspace specification (clean-room) | verification | 89748 | `a4f02a383b5916331d065fa9c769a36203aab89ac1b1dc4610f89296c24bef89` |
 | 66 | `docs/66_NATIVE_COMPUTER_CONTROL_SPECIFICATION.md` | Native computer control specification (clean-room) | verification | 29772 | `06505729d55fe7ab7dc8de8c87deb9df2349131de04afc19b260c3d3cccb313b` |
 | 67 | `docs/67_WORKSPACE_EDITOR_SPECIFICATION.md` | Workspace Editor specification (clean-room) — WITHDRAWN | verification | 22428 | `2577c248d4acaaafe9d663b8e2fbb60a0a2b2bf6ae910311996c11f74cedb67e` |
 | 68 | `docs/68_AUTOMATIONS_SPECIFICATION.md` | Automations specification (clean-room) | verification | 20700 | `eb7ec629f4ac2d6e835004dba761f35ab0b3ecef5dddedd8d785da3b0684df22` |
@@ -122,7 +122,7 @@ A dossier package is valid only if every path below exists with the listed SHA-2
 | 94 | `docs/94_EXECUTION_POLICY_DOSSIER_TASK_AND_HANDOFF.md` | Execution policy dossier task and handoff | governance | 11506 | `bc3c83f033db8ca5934751227cce2437f4cd7772a21917551618ae03f79b81ba` |
 | 95 | `docs/95_EPR_V1_1_DOSSIER_TASK_AND_HANDOFF.md` | EPR v1.1 dossier task and handoff | governance | 10525 | `264069b600baf40d1e54d2f89be7e9804a8b77c0dbf3ddb0a9dca41111582413` |
 | 96 | `docs/96_DOSSIER_GOVERNANCE_MAINTENANCE_TASK_AND_HANDOFF.md` | Dossier governance maintenance task and handoff | governance | 9070 | `af650309e48dd7fd60dd6d286c460ed7c3128a2201964078c7f50aea385bfb8c` |
-| 97 | `docs/97_DOSSIER_MAINTENANCE_LOG.md` | Dossier maintenance log | governance | 153101 | `8e849ade000671f773ae93acb23414a2f2b0da79a31ec546ec9a291ff0c57bbb` |
+| 97 | `docs/97_DOSSIER_MAINTENANCE_LOG.md` | Dossier maintenance log | governance | 154790 | `bdd071e02d5404e4e607b4a6b808e6df4651da165e021bc7e3a77ca667ed4802` |
 | 98 | `docs/98_BUILD_MANIFEST.md` | Build Manifest | live-state | 14961 | `824d5b749252e6cba1de566c5e766cbfaefce23f4cda2fd64bc07398e251b102` |
 
 ## Root governing files and tooling
@@ -170,7 +170,8 @@ A dossier package is valid only if every path below exists with the listed SHA-2
 | `docs/decisions/DR-PX-2026-11-03-019-agent-workspace-language.md` | source patch provenance | 14683 | `fa544e8bb20d252c50c3f7c658bb564eeb20bb0ce2cefe6c371811cb769567c6` |
 | `docs/decisions/DR-PX-2026-11-04-020-agent-workspace-screens.md` | source patch provenance | 18990 | `5c464105969bf7e764cd677fcb2545cf9132978c60e28fef4c1c80ad5ffcacdc` |
 | `docs/decisions/DR-PX-2026-11-11-021-measured-workspace.md` | source patch provenance | 22901 | `b7c8b8dd586bae037c0876e5d82fb017080afbfc52e415d52c04f839e1d9f17b` |
-| `docs/decisions/README.md` | source patch provenance | 11823 | `d1a3c30789caf348cb5d7c3c8f95b1ec58d9ae34ab21ce2a9d67c88bccee237e` |
+| `docs/decisions/DR-PX-2026-12-02-022-provider-failure-request-ids.md` | source patch provenance | 8436 | `dcea94b98e10037d521bb29f0c1bde33d2e09a1e327515bbf01b3a5edefacf4d` |
+| `docs/decisions/README.md` | source patch provenance | 12092 | `5c9f34b6434820c2f543e9b65288f498869e88e3bc9ef961a19b67a4680a6164` |
 | `evidence/dossier-epr-v1.1/baseline.json` | retained evidence | 11128 | `ae11c9be07272788d2957bff45bc1333f879e121d2b5205ebc01ce780ec62543` |
 | `evidence/dossier-epr-v1.1/tests.log` | retained evidence | 2071 | `2f4bbebb6db1f0f0c6802f8dee65e5d6aa7933db6d1bda28a8acd70aa9bd88b3` |
 | `evidence/dossier-epr-v1.1/validation.json` | retained evidence | 14010 | `288bf2fff83122240110c926d18d8ef616a9257fc62bc54eb70b536088dfbfb5` |
@@ -446,8 +447,15 @@ A dossier package is valid only if every path below exists with the listed SHA-2
 | `evidence/m10/PX-059/clippy.log` | retained evidence | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `evidence/m10/PX-059/main-ci-run-46377831164.json` | retained evidence | 65341 | `22528fc55844468cde95a2ce274ceb12dc6e2044cffea25805e315dfb62255c4` |
 | `evidence/m10/PX-059/tests.log` | retained evidence | 21288 | `ded2a971d625ee36c33dd75da7bba7e089473a2a1eab5ffb0246ee3620f72005` |
-| `evidence/m10/PX-060/TASK_CARD.md` | retained evidence | 11366 | `ae27793437469d3b60c1d7d40032c7d64ae08069073aa95f48f72915d4da43ad` |
+| `evidence/m10/PX-060/DR-022.md` | retained evidence | 6575 | `f70c92003cfb5e64e821a3f29ed755c41599fe82ef945aa616f1c420e2a3b197` |
+| `evidence/m10/PX-060/TASK_CARD.md` | retained evidence | 14769 | `cef2339ee80be88d5876bc2fe39d4c44ad342537d9ddbc7cd10f909fc2af47c4` |
+| `evidence/m10/PX-060/ci-desktop-per-os-46825732694.txt` | retained evidence | 11776 | `1f6aa77f4c1bb3bd60bc4bd6d3b9ae4ef2527d1ca713ca843477206d66f400a4` |
+| `evidence/m10/PX-060/ci-fix-2026-12-02.txt` | retained evidence | 16566 | `c515f826e7cf935e45234b87e194695887e674b61c13350d79f55e4f5113415b` |
+| `evidence/m10/PX-060/ci-run-46825732694.json` | retained evidence | 65341 | `ab95ef55ff9e63a53afa84127c068e4eaacf277263b078c4a4c9d30f24b5857f` |
 | `evidence/m10/PX-060/context-spec-2026-12-02.txt` | retained evidence | 1974 | `63fa0553a2f2ff00b159cc47670290c3e9437745674d0296eca8bb3dda984ad4` |
+| `evidence/m10/PX-060/dr-022-desktop-e2e-2026-12-02.txt` | retained evidence | 2900 | `4733b2c1dd50722abed05f1b8aacfdb77cacd253f92a877292779b74a8f93975` |
+| `evidence/m10/PX-060/dr-022-mutation-check-2026-12-02.txt` | retained evidence | 4991 | `cc5c8228b3e82988842d3222ad02032ef0da0d3c34862e33cbaaeb9201b9d985` |
+| `evidence/m10/PX-060/dr-022-rust-tests-2026-12-02.txt` | retained evidence | 990 | `ba3af5d0c38b351820a6385a8c84e84604602802b03a748fbc675568e26b3f70` |
 | `evidence/m10/PX-060/mutation-check-2026-12-02.txt` | retained evidence | 3198 | `a5be395509606a582d998f28c8139d368d958a69be733b49f598cfe0a1c3e12f` |
 | `evidence/m10/PX-060/related-specs-2026-12-02.txt` | retained evidence | 151 | `95b3cf15920275a8e6bb3d0f256d0445665fb05d2e1e80c263c106505fe03aee` |
 | `evidence/m10/PX-060/screens/context-report-opened.png` | retained evidence | 345427 | `bd5dcdb737e061e9a039448dc87f1090a45bd368678c78bad44655a2fd557dc9` |
@@ -2691,7 +2699,7 @@ A dossier package is valid only if every path below exists with the listed SHA-2
 | `evidence/zcode-ui/reference/zcode-computed.json` | retained evidence | 718674 | `9ae8821ce72aa0fff3be44aacd0f4c9d995465c54bad7f17d1a81f92841d1c2d` |
 | `evidence/zcode-ui/reference/zcode-tokens-resolved.json` | retained evidence | 30635 | `066725c00059a05d073fbcdac9a8d965eab05f05c1f5df16e654854ff3e22b91` |
 | `graph/PROJECT_GRAPH.md` | human view of the graph | 47982 | `3a30fa14fd53c2b9d1647ceb6e5bc69b3b3ded2d23251a090ed19f8d33ca2f3c` |
-| `graph/project-graph.json` | project driver graph with live status | 2654571 | `78ec2543fbca7388c9bc4781bc0d8d9b74159ad4ca315e4e63984e326c98a4ca` |
+| `graph/project-graph.json` | project driver graph with live status | 2655372 | `8a8eb636436d2edd4ceb0382fa584b1cced49d358d7fb5fdde7dceae0599e844` |
 | `tools/build_graph.py` | regenerates graph structure from docs | 69551 | `75bcc309c03df0b898705f3bf58a8c289431dc60cbaf52e1c38f4c5d41d06dd7` |
 | `tools/build_manifest.py` | regenerates this manifest | 14871 | `b35f87f995ebea778ef5002f42c4dcb2f195f303ae121d7b4d73070d95d665b7` |
 | `tools/check_dossier.py` | integrity gate | 18887 | `1bd2634078a0c20b34a565ccf0f6d9061e83bd0945b7bf719ac137611e3fcf35` |

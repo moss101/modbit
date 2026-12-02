@@ -110,6 +110,17 @@ test("PX-023: every screen has the six states and a degraded/error state names c
   assert.equal(settingsState({ provider: { keychainAvailable: true, configured: true }, organizationOverrides: [{ key: "policy.mode", value: "plan", by: "org" }] }).label, "1 organization override(s) shown");
 });
 
+test("DR-PX-2026-12-02-022: a provider failure's request ids are not the screen state's evidence; it keeps pointing into the log", () => {
+  const providerFailed = (refs: string[]) => cardAfter([["TaskStarted", {}], ["TaskWaiting", { reason: "Provider" }], ["TaskNeedsAttention", { reason: "provider", diagnostic: { class: "PROVIDER", code: "CONNECT_FAILED", detail: "connection refused", user_action: "check the provider endpoint is reachable", recovery_path: "resume", retryable: true, evidence_refs: refs } }]]);
+  const ids = taskState({ card: providerFailed(["request:t:1", "provider-request:req-abc"]), core: connected, attention: [] });
+  assert.equal(ids.label, "provider stopped the task");
+  assert.equal(ids.evidence, "offset 4", "only the failed call's ids: the card's offset, as before the ids were named");
+  const mixed = taskState({ card: providerFailed(["request:t:1", "event:3"]), core: connected, attention: [] });
+  assert.equal(mixed.evidence, "event:3", "a ref into the log is still shown");
+  const failed = cardAfter([["TaskStarted", {}], ["TaskFailed", { reason: "x" }], ["TaskNeedsAttention", { reason: "failed", diagnostic: { class: "PROVIDER", code: "PROVIDER_ERROR", detail: "HTTP 500", user_action: "", recovery_path: "retry", retryable: true, evidence_refs: ["request:t:2"] } }]]);
+  assert.equal(taskState({ card: failed, core: connected, attention: [] }).evidence, "offset 4");
+});
+
 test("PX-023: TaskStarted/Resumed clear the diagnostic and the awaiting-human phase; the card's evidence offset follows the last event", () => {
   const resumed = cardAfter([["TaskStarted", {}], ["TaskWaiting", { reason: "Provider" }], ["TaskNeedsAttention", { reason: "provider", diagnostic: { class: "PROVIDER", code: "P", detail: "d", user_action: "", recovery_path: "", retryable: true, evidence_refs: [] } }], ["TaskResumed", {}]]);
   assert.equal(resumed.diagnostic, null);

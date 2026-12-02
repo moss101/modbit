@@ -38,6 +38,13 @@ pub enum FailureSource<'a> {
         code: &'a str,
         /// Message.
         message: &'a str,
+        /// Modbit's id of the failed call (`<task>:<ordinal>`, the
+        /// `x-modbit-request-id` the provider was sent), when a call was made
+        /// (DR-PX-2026-12-02-022).
+        request_id: Option<&'a str>,
+        /// The provider's own id for the failed call, when it returned one.
+        /// External input: kept only if [`provider_request_ref`] accepts it.
+        provider_request_id: Option<&'a str>,
     },
     /// The event store or an object read.
     Store {
@@ -93,6 +100,17 @@ fn bounded(s: &str) -> String {
         cut -= 1;
     }
     s[..cut].to_owned()
+}
+
+/// The evidence ref for a provider's own request id, or `None` when the id is
+/// not 1 to 128 printable ASCII characters. The id is the provider's (a
+/// response header or body field), so it is hostile input: an id with a
+/// control character, a newline, an escape sequence, a space or an outsized
+/// value is dropped whole, never escaped or cut (DR-PX-2026-12-02-022).
+#[must_use]
+pub fn provider_request_ref(id: &str) -> Option<String> {
+    let ok = (1..=128).contains(&id.len()) && id.bytes().all(|b| (b'!'..=b'~').contains(&b));
+    ok.then(|| format!("provider-request:{id}"))
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -355,8 +373,22 @@ pub fn classify(source: &FailureSource<'_>) -> FailureDiagnostic {
                 ),
             }
         }
-        FailureSource::Provider { code, message } => {
+        FailureSource::Provider {
+            code,
+            message,
+            request_id,
+            provider_request_id,
+        } => {
             let f = vec!["source:provider".to_owned()];
+            // The failed call's ids, for a person to quote (DR-PX-2026-12-02-022):
+            // Modbit's own first, then the provider's when it is well formed.
+            // They are evidence only; nothing below classifies on them.
+            let refs: Vec<String> = request_id
+                .filter(|r| !r.is_empty())
+                .map(|r| format!("request:{r}"))
+                .into_iter()
+                .chain(provider_request_id.and_then(provider_request_ref))
+                .collect();
             let (class, retryable, action, recovery) = match *code {
                 "MODEL_REVOKED" | "PIN_NOT_ELIGIBLE" => (
                     FailureClass::Policy,
@@ -405,7 +437,7 @@ pub fn classify(source: &FailureSource<'_>) -> FailureDiagnostic {
                     "resume with StartTask; the failed attempt is recorded and not repeated",
                 ),
             };
-            diag(class, code, retryable, action, recovery, vec![], f, message)
+            diag(class, code, retryable, action, recovery, refs, f, message)
         }
         FailureSource::Store { code, message } => {
             let f = vec!["source:store".to_owned()];

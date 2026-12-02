@@ -78,7 +78,12 @@ fn run(source: &Source) -> FailureDiagnostic {
             timed_out: *timed_out,
             cancelled: *cancelled,
         }),
-        Source::Provider { code, message } => classify(&FailureSource::Provider { code, message }),
+        Source::Provider { code, message } => classify(&FailureSource::Provider {
+            code,
+            message,
+            request_id: None,
+            provider_request_id: None,
+        }),
         Source::Store { code, message } => classify(&FailureSource::Store { code, message }),
         Source::Budget {
             budget,
