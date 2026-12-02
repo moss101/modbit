@@ -1,0 +1,2752 @@
+{
+  "report": {
+    "arms": [
+      {
+        "accuracy": {
+          "hi": 1.0,
+          "k": 30,
+          "lo": 0.8864829086095221,
+          "n": 30,
+          "p": 1.0
+        },
+        "arm": "direct",
+        "errored": 0,
+        "failed_runs": [],
+        "model_calls": {
+          "ci95": [
+            7.633333333333334,
+            9.066666666666666
+          ],
+          "mean": 8.333333333333334
+        },
+        "runs": 30,
+        "schema_bytes": {
+          "ci95": [
+            134293.8,
+            159214.1
+          ],
+          "mean": 146419.6
+        },
+        "tool_calls": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "mean": 1.0
+        },
+        "total_tokens": {
+          "ci95": [
+            73751.1,
+            98854.76666666666
+          ],
+          "mean": 84671.3
+        }
+      },
+      {
+        "accuracy": {
+          "hi": 1.0,
+          "k": 30,
+          "lo": 0.8864829086095221,
+          "n": 30,
+          "p": 1.0
+        },
+        "arm": "procedural",
+        "errored": 0,
+        "failed_runs": [],
+        "model_calls": {
+          "ci95": [
+            7.1,
+            8.333333333333334
+          ],
+          "mean": 7.733333333333333
+        },
+        "runs": 30,
+        "schema_bytes": {
+          "ci95": [
+            138081.36666666667,
+            161439.83333333334
+          ],
+          "mean": 150025.86666666667
+        },
+        "tool_calls": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "mean": 1.0
+        },
+        "total_tokens": {
+          "ci95": [
+            71789.93333333333,
+            86822.86666666667
+          ],
+          "mean": 79171.46666666666
+        }
+      },
+      {
+        "accuracy": {
+          "hi": 0.4444830204431169,
+          "k": 8,
+          "lo": 0.14182495553910618,
+          "n": 30,
+          "p": 0.26666666666666666
+        },
+        "arm": "exec_only",
+        "errored": 22,
+        "failed_runs": [
+          "range-sum-inclusive#0",
+          "count-multiples-inclusive#0",
+          "last-n-items#0",
+          "implement-truncate-words#0",
+          "rename-get-user#0",
+          "rename-load-order#0",
+          "rename-find-item#0",
+          "validate-port#0",
+          "validate-percent#0",
+          "validate-age#0",
+          "mutable-default-append-item#0",
+          "mutable-default-collect#0",
+          "config-retries-count#0",
+          "config-timeout-units#0",
+          "sort-top-scores#0",
+          "sort-oldest-first#0",
+          "parse-duration#0",
+          "parse-size#0",
+          "dedupe-keep-order#0",
+          "merge-counts#0",
+          "flatten-nested#0",
+          "cart-discount-order#0"
+        ],
+        "model_calls": {
+          "ci95": [
+            0.6666666666666666,
+            2.566666666666667
+          ],
+          "mean": 1.5666666666666667
+        },
+        "runs": 30,
+        "schema_bytes": {
+          "ci95": [
+            5611.0,
+            21511.9
+          ],
+          "mean": 13102.1
+        },
+        "tool_calls": {
+          "ci95": [
+            0.13333333333333333,
+            0.43333333333333335
+          ],
+          "mean": 0.26666666666666666
+        },
+        "total_tokens": {
+          "ci95": [
+            4515.866666666667,
+            17547.1
+          ],
+          "mean": 10473.766666666666
+        }
+      }
+    ],
+    "comparisons": [
+      {
+        "accuracy_delta": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        },
+        "against": "direct",
+        "arm": "procedural",
+        "direction": "INCONCLUSIVE",
+        "pairs": 30,
+        "schema_bytes_delta": {
+          "ci95": [
+            -12111.933333333332,
+            19757.333333333332
+          ],
+          "mean": 3606.266666666667
+        },
+        "tokens_delta": {
+          "ci95": [
+            -20080.133333333335,
+            6280.933333333333
+          ],
+          "mean": -5499.833333333333
+        },
+        "tool_calls_delta": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0
+        }
+      },
+      {
+        "accuracy_delta": {
+          "ci95": [
+            -0.8666666666666667,
+            -0.5666666666666667
+          ],
+          "mean": -0.7333333333333333
+        },
+        "against": "direct",
+        "arm": "exec_only",
+        "direction": "WORSE",
+        "pairs": 30,
+        "schema_bytes_delta": {
+          "ci95": [
+            -147800.5,
+            -119355.9
+          ],
+          "mean": -133317.5
+        },
+        "tokens_delta": {
+          "ci95": [
+            -89261.13333333333,
+            -61550.166666666664
+          ],
+          "mean": -74197.53333333334
+        },
+        "tool_calls_delta": {
+          "ci95": [
+            -0.8666666666666667,
+            -0.5666666666666667
+          ],
+          "mean": -0.7333333333333333
+        }
+      },
+      {
+        "accuracy_delta": {
+          "ci95": [
+            -0.8666666666666667,
+            -0.5666666666666667
+          ],
+          "mean": -0.7333333333333333
+        },
+        "against": "procedural",
+        "arm": "exec_only",
+        "direction": "WORSE",
+        "pairs": 30,
+        "schema_bytes_delta": {
+          "ci95": [
+            -150423.13333333333,
+            -122554.56666666667
+          ],
+          "mean": -136923.76666666666
+        },
+        "tokens_delta": {
+          "ci95": [
+            -78137.83333333333,
+            -58683.86666666667
+          ],
+          "mean": -68697.7
+        },
+        "tool_calls_delta": {
+          "ci95": [
+            -0.8666666666666667,
+            -0.5666666666666667
+          ],
+          "mean": -0.7333333333333333
+        }
+      }
+    ],
+    "live": true,
+    "method": "30 tasks x 1 repeats x 3 arms, each run a fresh repository and a fresh Core under the arm's projection mode, driven through modbit-cli; tokens, model calls and verification from the Core's economics view, tool calls and schema bytes from the event log. Arms are interleaved per task. Accuracy is the share of runs whose mandatory check passed at completion (Wilson interval); the paired differences use a deterministic bootstrap. The provider was live: the numbers are the model's, on this suite, and say nothing about other models or tasks.",
+    "model": "gemini-3.8-flash",
+    "recommendation": "exec_only is WORSE than today's default under the stated rule; the default stays as it is.",
+    "repeats": 1,
+    "rule": "An arm is BETTER than the arm it is compared with when, over at least 30 paired tasks, the 95% bootstrap interval of the accuracy difference has a lower bound of at least -0.05 (non-inferior) and the interval of the total-token difference lies entirely below zero; WORSE when the accuracy interval lies entirely below zero, or the token interval lies entirely above zero while the accuracy interval does not lie above zero; INCONCLUSIVE otherwise or with fewer pairs. A scripted provider decides nothing (NOT_EVALUATED). The recommendation follows exec_only against procedural (today's default): the default changes only on BETTER, and only by the owner's decision.",
+    "tasks": 30
+  },
+  "runs": [
+    {
+      "arm": "direct",
+      "error": null,
+      "schema_bytes_per_request": [
+        16095,
+        16095,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 32378,
+        "cached_input_tokens": 39032,
+        "cold_ms": 0,
+        "input_tokens": 74008,
+        "model_calls": 8,
+        "normalized_tool_calls": 1,
+        "output_tokens": 890,
+        "repeat": 0,
+        "task": "range-sum-inclusive",
+        "tool_calls": 1,
+        "tool_schema_bytes": 140658,
+        "variant": "direct",
+        "verified": true
+      }
+    },
+    {
+      "arm": "procedural",
+      "error": null,
+      "schema_bytes_per_request": [
+        18013,
+        18013,
+        20024,
+        20024,
+        20024,
+        20024,
+        20024
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 25995,
+        "cached_input_tokens": 32561,
+        "cold_ms": 0,
+        "input_tokens": 66801,
+        "model_calls": 7,
+        "normalized_tool_calls": 1,
+        "output_tokens": 832,
+        "repeat": 0,
+        "task": "range-sum-inclusive",
+        "tool_calls": 1,
+        "tool_schema_bytes": 136146,
+        "variant": "procedural",
+        "verified": true
+      }
+    },
+    {
+      "arm": "exec_only",
+      "error": "modbit-cli [\"task\", \"run\", \"--session\", \"a12f0888f411ef736553aabf1bc37f57\", \"--task\", \"0136a2988ca54d087ad98c0bf29a0d6d\", \"--model\", \"gemini-3.8-flash\", \"--max-turns\", \"40\", \"--wait\"]: run 01a2382e4eb57e4286a5f136bacbe072 resumed=false endpoint=openai model=gemini-3.8-flash\ntask state=Waiting wait_reason=Approval run_state=Running\n\nVerificationRunRecorded: non-passing checks []\nVerificationRunRecorded: non-passing checks []\nAcceptanceGateEvaluated: {\"candidate_revision\":2,\"event_type\":\"AcceptanceGateEvaluated\",\"gate_ref\":\"d5448a97cec308c4b8f140865b6279c080cc1eeeb0fd72fa085f616f7ccc8de1\",\"gate_version\":\"gate-1\",\"human_required\":false,\"independent_review_required\":true,\"missing_evidence\":[\"independent_review\"],\"realized_risk_ref\":\"494be9605a5c2d6d30d0cd8f8365748075435fda60dd3b8a28f64bacf835adcf\",\"reject_reasons\":[\"a DENY-class diff invariant stands\"],\"required_assurance\":\"GOVERNED\",\"trigger\":\"COMPLETION_RUN\",\"verdict\":\"REJECT\",\"verification_run_id\":\"vr-b8d14464202ff1b7\"}\nVerificationRunRecorded: non-passing checks []\nVerificationRunRecorded: non-passing checks []\nlast events:\n  CheckpointCommitted {\"base_checkpoint_id\":\"01a23835-64a1-7ec3-927e-599bbdde2b94\",\"blobs_written\":0,\"bytes_written\":0,\"cache_hits\":3,\"capture_ms\":11,\"checkpoint_id\":\"01a23835-93d4-7d50-ba99-d21f4193321d\",\"epoch\":40,\"event\n  TurnPrepared {\"event_type\":\"TurnPrepared\",\"ordinal\":40,\"plan_version\":4,\"run_id\":\"01a2382e-4eb5-7e42-86a5-f136bacbe072\"}\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":null,\"ordinal\":1,\"step_type\":{\"kind\":\"CONTEXT_COMPILE\"},\"turn_id\":\"01a23835-93ea-7a01-b764-9fca14156733\"}\n  StepStarted {\"event_type\":\"StepStarted\"}\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"b16cd8e165957f934c2fc98a1cfcd97c1ffd3ff59bafc549e4c3bb93afa38938\"}\n  ContextPackCompiled {\"context_pack_id\":\"4c4d580a5855ccff9ed254ab22a28f3ee59cc78fa565a3fd031280df2fa6e6a7\",\"event_type\":\"ContextPackCompiled\"}\n  ToolProjectionSelected {\"dropped\":[],\"event_type\":\"ToolProjectionSelected\",\"leg_role\":\"solver\",\"max_projection_bytes\":32768,\"mode\":\"exec_only\",\"projected\":[\"plan.update\",\"proc.exec\",\"proc.wait\",\"repair.attempt\",\"task.comple\n  CapabilitySnapshotRecorded {\"event_type\":\"CapabilitySnapshotRecorded\",\"snapshot\":{\"config_generation\":\"d86df14f4a53374348f688d7\",\"config_ref\":\"d86df14f4a53374348f688d7e1ac7484bd50b68b2ae091f46f300a27c7cdefba\",\"epoch\":40,\"execut\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":\"b16cd8e165957f934c2fc98a1cfcd97c1ffd3ff59bafc549e4c3bb93afa38938\",\"ordinal\":2,\"step_type\":{\"kind\":\"MODEL_INVOKE\"},\"turn_id\":\"01a23835-93ea-7a01-b764-9fca1415\n  StepStarted {\"event_type\":\"StepStarted\"}\n  ModelInvocationStarted {\"event_type\":\"ModelInvocationStarted\",\"model_route\":{\"cache_key\":\"326fadea6ba05af64a51814e894fde1feb1081b72c6a146f97d1c4b7b055f26f\",\"endpoint\":\"openai\",\"max_output_tokens\":16384,\"model\":\"gemini-3.8-f\n  ModelUsageRecorded {\"cached_input_tokens\":51236,\"event_type\":\"ModelUsageRecorded\",\"input_tokens\":54511,\"output_tokens\":100,\"reported\":true,\"route\":{\"endpoint\":\"openai\",\"kind\":\"open_ai\",\"provider_request_id\":null,\"reason\n  ModelInvocationCompleted {\"event_type\":\"ModelInvocationCompleted\",\"requested_actions\":true}\n  RoutingAttemptRecorded {\"attempt\":40,\"cache_write_tokens\":0,\"cached_input_tokens\":51236,\"cost_minor\":null,\"event_type\":\"RoutingAttemptRecorded\",\"input_tokens\":54511,\"latency_ms\":4684,\"outcome\":\"SUCCEEDED\",\"output_tokens\":10\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"44f9175ad4475701fbda13b098eb233c0b80e08ad6fc559e41726004d9ffc661\"}\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":null,\"ordinal\":3,\"step_type\":{\"kind\":\"SELF_REVIEW\"},\"turn_id\":\"01a23835-93ea-7a01-b764-9fca14156733\"}\n  StepStarted {\"event_type\":\"StepStarted\"}\n  StepFailed {\"event_type\":\"StepFailed\",\"failure_code\":\"PROGRAM_RUNNING\",\"output_ref\":\"919312c4a8706c087311681eddc0d6e45235edcdffc804e9704fe5bdc205cc3f\"}\n  TurnVerifying {\"event_type\":\"TurnVerifying\"}\n  TurnCompleted {\"event_type\":\"TurnCompleted\"}\n  CheckpointStarted {\"base_checkpoint_id\":\"01a23835-93d4-7d50-ba99-d21f4193321d\",\"checkpoint_id\":\"01a23835-a657-7610-82d8-a94dd844daaa\",\"epoch\":41,\"event_type\":\"CheckpointStarted\",\"kind\":\"DELTA\",\"reason\":\"turn_boundary\"}\n  CheckpointCommitted {\"base_checkpoint_id\":\"01a23835-93d4-7d50-ba99-d21f4193321d\",\"blobs_written\":0,\"bytes_written\":0,\"cache_hits\":3,\"capture_ms\":11,\"checkpoint_id\":\"01a23835-a657-7610-82d8-a94dd844daaa\",\"epoch\":41,\"event\n  RouteReevaluated {\"boundary\":\"QUALITY\",\"cache_state\":null,\"chosen\":\"openai/gemini-3.8-flash\",\"current\":\"openai/gemini-3.8-flash\",\"decision\":\"STAY\",\"economics_version\":\"economics-1\",\"event_type\":\"RouteReevaluated\",\"pla\n  AgentNodeTransitioned {\"agent_id\":\"01a2382e-4ecc-7f13-9a1e-d7a0415be5cf\",\"event_type\":\"AgentNodeTransitioned\",\"from\":\"RUNNING\",\"reason\":\"3 turns without progress\",\"run_id\":\"01a2382e-4eb5-7e42-86a5-f136bacbe072\",\"to\":\"WAITI\n  CapacityTicketReleased {\"event_type\":\"CapacityTicketReleased\",\"holder\":\"run:0136a298-8ca5-4d08-7ad9-8c0bf29a0d6d\",\"reason\":\"RELEASED\",\"ticket_id\":\"t-1\"}",
+      "schema_bytes_per_request": [],
+      "state": "NotRun",
+      "trial": {
+        "agent_ms": 0,
+        "cached_input_tokens": 0,
+        "cold_ms": 0,
+        "input_tokens": 0,
+        "model_calls": 0,
+        "normalized_tool_calls": 0,
+        "output_tokens": 0,
+        "repeat": 0,
+        "task": "range-sum-inclusive",
+        "tool_calls": 0,
+        "tool_schema_bytes": 0,
+        "variant": "exec_only",
+        "verified": false
+      }
+    },
+    {
+      "arm": "direct",
+      "error": null,
+      "schema_bytes_per_request": [
+        16095,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 41267,
+        "cached_input_tokens": 42288,
+        "cold_ms": 0,
+        "input_tokens": 72082,
+        "model_calls": 8,
+        "normalized_tool_calls": 1,
+        "output_tokens": 806,
+        "repeat": 0,
+        "task": "count-multiples-inclusive",
+        "tool_calls": 1,
+        "tool_schema_bytes": 142641,
+        "variant": "direct",
+        "verified": true
+      }
+    },
+    {
+      "arm": "procedural",
+      "error": null,
+      "schema_bytes_per_request": [
+        18013,
+        18013,
+        20024,
+        20024,
+        20024,
+        20024,
+        20024,
+        20024,
+        20024
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 41918,
+        "cached_input_tokens": 50419,
+        "cold_ms": 0,
+        "input_tokens": 89281,
+        "model_calls": 9,
+        "normalized_tool_calls": 1,
+        "output_tokens": 984,
+        "repeat": 0,
+        "task": "count-multiples-inclusive",
+        "tool_calls": 1,
+        "tool_schema_bytes": 176194,
+        "variant": "procedural",
+        "verified": true
+      }
+    },
+    {
+      "arm": "exec_only",
+      "error": "modbit-cli [\"task\", \"run\", \"--session\", \"d518e4681004d6ae009bf06c0600df78\", \"--task\", \"daa7cfc8e072ccb7bf180e82d53d5766\", \"--model\", \"gemini-3.8-flash\", \"--max-turns\", \"40\", \"--wait\"]: run 01a2382ecf347bf19c510d23662a60a8 resumed=false endpoint=openai model=gemini-3.8-flash\ntask state=Waiting wait_reason=Approval run_state=Running\n\nVerificationRunRecorded: non-passing checks []\nVerificationRunRecorded: non-passing checks []\nAcceptanceGateEvaluated: {\"candidate_revision\":2,\"event_type\":\"AcceptanceGateEvaluated\",\"gate_ref\":\"d662b472694efc9bcc0a9b058dee2af37d8010af122c918fcabe4f1094a75291\",\"gate_version\":\"gate-1\",\"human_required\":false,\"independent_review_required\":true,\"missing_evidence\":[\"independent_review\"],\"realized_risk_ref\":\"d8f0debb9cd2e3b7c02dc6020245115d93beee71c62b6ad405102da7ac507386\",\"reject_reasons\":[\"a DENY-class diff invariant stands\"],\"required_assurance\":\"GOVERNED\",\"trigger\":\"COMPLETION_RUN\",\"verdict\":\"REJECT\",\"verification_run_id\":\"vr-ef7a0ea53cc23dc6\"}\nlast events:\n  StepFailed {\"event_type\":\"StepFailed\",\"failure_code\":\"PROGRAM_FAILED\",\"output_ref\":\"ab923df6f9d99ffd780af99804d9501a9abd03c6460a36ea2c6a5e3dbaebea64\"}\n  TurnVerifying {\"event_type\":\"TurnVerifying\"}\n  TurnCompleted {\"event_type\":\"TurnCompleted\"}\n  CheckpointStarted {\"base_checkpoint_id\":\"01a23835-4d78-7f02-977b-585333691479\",\"checkpoint_id\":\"01a23835-5a77-70c1-ae64-1bb0d2206f95\",\"epoch\":36,\"event_type\":\"CheckpointStarted\",\"kind\":\"DELTA\",\"reason\":\"turn_boundary\"}\n  CheckpointCommitted {\"base_checkpoint_id\":\"01a23835-4d78-7f02-977b-585333691479\",\"blobs_written\":0,\"bytes_written\":0,\"cache_hits\":2,\"capture_ms\":12,\"checkpoint_id\":\"01a23835-5a77-70c1-ae64-1bb0d2206f95\",\"epoch\":36,\"event\n  TurnPrepared {\"event_type\":\"TurnPrepared\",\"ordinal\":36,\"plan_version\":4,\"run_id\":\"01a2382e-cf34-7bf1-9c51-0d23662a60a8\"}\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":null,\"ordinal\":1,\"step_type\":{\"kind\":\"CONTEXT_COMPILE\"},\"turn_id\":\"01a23835-5a8c-7292-b9de-5c16e7931d4b\"}\n  StepStarted {\"event_type\":\"StepStarted\"}\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"8e1df31b99a59b22ccfbb573b15f9af191de542f4d854d8237ec7459364d890c\"}\n  ContextPackCompiled {\"context_pack_id\":\"386778d7d5969876dc599f56dc0422a1042412ef7e4a8afe7c5d4c7665e2caec\",\"event_type\":\"ContextPackCompiled\"}\n  ToolProjectionSelected {\"dropped\":[],\"event_type\":\"ToolProjectionSelected\",\"leg_role\":\"solver\",\"max_projection_bytes\":32768,\"mode\":\"exec_only\",\"projected\":[\"plan.update\",\"proc.exec\",\"proc.wait\",\"task.complete\",\"tool.search\"\n  CapabilitySnapshotRecorded {\"event_type\":\"CapabilitySnapshotRecorded\",\"snapshot\":{\"config_generation\":\"d86df14f4a53374348f688d7\",\"config_ref\":\"d86df14f4a53374348f688d7e1ac7484bd50b68b2ae091f46f300a27c7cdefba\",\"epoch\":36,\"execut\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":\"8e1df31b99a59b22ccfbb573b15f9af191de542f4d854d8237ec7459364d890c\",\"ordinal\":2,\"step_type\":{\"kind\":\"MODEL_INVOKE\"},\"turn_id\":\"01a23835-5a8c-7292-b9de-5c16e793\n  StepStarted {\"event_type\":\"StepStarted\"}\n  ModelInvocationStarted {\"event_type\":\"ModelInvocationStarted\",\"model_route\":{\"cache_key\":\"9e772f5df7d0bff88eb4b15eaa93c09d83c6e215db660cfe3e89499832d460b8\",\"endpoint\":\"openai\",\"max_output_tokens\":16384,\"model\":\"gemini-3.8-f\n  ModelUsageRecorded {\"cached_input_tokens\":73469,\"event_type\":\"ModelUsageRecorded\",\"input_tokens\":76549,\"output_tokens\":94,\"reported\":true,\"route\":{\"endpoint\":\"openai\",\"kind\":\"open_ai\",\"provider_request_id\":null,\"reason\"\n  ModelInvocationCompleted {\"event_type\":\"ModelInvocationCompleted\",\"requested_actions\":true}\n  RoutingAttemptRecorded {\"attempt\":36,\"cache_write_tokens\":0,\"cached_input_tokens\":73469,\"cost_minor\":null,\"event_type\":\"RoutingAttemptRecorded\",\"input_tokens\":76549,\"latency_ms\":5713,\"outcome\":\"SUCCEEDED\",\"output_tokens\":94\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"664c0f39d621cb6f9b0247d000502a05a6c3d16cf05361a01ee43e20d0b004f4\"}\n  UserQuestionAsked {\"allow_free_text\":false,\"call_id\":\"call_13971813253866683093\",\"event_type\":\"UserQuestionAsked\",\"flags\":[],\"options\":[{\"id\":\"approve\",\"label\":\"Approve modifying check.py to add test coverage\"},{\"id\":\"\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":null,\"ordinal\":3,\"step_type\":{\"kind\":\"USER_QUESTION\"},\"turn_id\":\"01a23835-5a8c-7292-b9de-5c16e7931d4b\"}\n  StepStarted {\"event_type\":\"StepStarted\"}\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"c02c93b93cbfdf5ccc08f6963422696707da66ea21032f0b67209cce98912687\"}\n  AgentNodeTransitioned {\"agent_id\":\"01a2382e-cf42-72e3-8c57-0530f714ee65\",\"event_type\":\"AgentNodeTransitioned\",\"from\":\"RUNNING\",\"reason\":\"question q-call13971813253866683093 pending\",\"run_id\":\"01a2382e-cf34-7bf1-9c51-0d2366\n  CapacityTicketReleased {\"event_type\":\"CapacityTicketReleased\",\"holder\":\"run:daa7cfc8-e072-ccb7-bf18-0e82d53d5766\",\"reason\":\"RELEASED\",\"ticket_id\":\"t-1\"}",
+      "schema_bytes_per_request": [],
+      "state": "NotRun",
+      "trial": {
+        "agent_ms": 0,
+        "cached_input_tokens": 0,
+        "cold_ms": 0,
+        "input_tokens": 0,
+        "model_calls": 0,
+        "normalized_tool_calls": 0,
+        "output_tokens": 0,
+        "repeat": 0,
+        "task": "count-multiples-inclusive",
+        "tool_calls": 0,
+        "tool_schema_bytes": 0,
+        "variant": "exec_only",
+        "verified": false
+      }
+    },
+    {
+      "arm": "direct",
+      "error": null,
+      "schema_bytes_per_request": [
+        16095,
+        16095,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 43312,
+        "cached_input_tokens": 49624,
+        "cold_ms": 0,
+        "input_tokens": 87996,
+        "model_calls": 9,
+        "normalized_tool_calls": 1,
+        "output_tokens": 773,
+        "repeat": 0,
+        "task": "last-n-items",
+        "tool_calls": 1,
+        "tool_schema_bytes": 158736,
+        "variant": "direct",
+        "verified": true
+      }
+    },
+    {
+      "arm": "procedural",
+      "error": null,
+      "schema_bytes_per_request": [
+        18013,
+        18013,
+        20024,
+        20024,
+        20024,
+        20024,
+        20024
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 36977,
+        "cached_input_tokens": 35918,
+        "cold_ms": 0,
+        "input_tokens": 71337,
+        "model_calls": 7,
+        "normalized_tool_calls": 1,
+        "output_tokens": 808,
+        "repeat": 0,
+        "task": "last-n-items",
+        "tool_calls": 1,
+        "tool_schema_bytes": 136146,
+        "variant": "procedural",
+        "verified": true
+      }
+    },
+    {
+      "arm": "exec_only",
+      "error": "modbit-cli [\"task\", \"run\", \"--session\", \"b68dc29479136185266c4ad446259ef3\", \"--task\", \"d9bcff0597546e58af4e9ebe5d250a08\", \"--model\", \"gemini-3.8-flash\", \"--max-turns\", \"40\", \"--wait\"]: run 01a2382f9d4e7f739d43daa1c29339c5 resumed=false endpoint=openai model=gemini-3.8-flash\ntask state=Waiting wait_reason=Approval run_state=Running\n\nVerificationRunRecorded: non-passing checks []\nVerificationRunRecorded: non-passing checks []\nAcceptanceGateEvaluated: {\"candidate_revision\":2,\"event_type\":\"AcceptanceGateEvaluated\",\"gate_ref\":\"fae19ac98ab80afd501d9304edc8edf54ef6f3b9f8d54d1d0b8d97fa0b5de379\",\"gate_version\":\"gate-1\",\"human_required\":false,\"independent_review_required\":true,\"missing_evidence\":[\"independent_review\"],\"realized_risk_ref\":\"81ba7aa0ef5f898359c2d9c18fb13bf8889f64c9eb5cb21abf478bd3c07406d3\",\"reject_reasons\":[\"a DENY-class diff invariant stands\"],\"required_assurance\":\"GOVERNED\",\"trigger\":\"COMPLETION_RUN\",\"verdict\":\"REJECT\",\"verification_run_id\":\"vr-2c5b12d88b1caed5\"}\nVerificationRunRecorded: non-passing checks []\nlast events:\n  CheckpointCommitted {\"base_checkpoint_id\":null,\"blobs_written\":0,\"bytes_written\":0,\"cache_hits\":2,\"capture_ms\":12,\"checkpoint_id\":\"01a23835-bf4f-7c93-aa65-0bf72a851f9e\",\"epoch\":28,\"event_offset\":766,\"event_type\":\"Checkpo\n  TurnPrepared {\"event_type\":\"TurnPrepared\",\"ordinal\":28,\"plan_version\":4,\"run_id\":\"01a2382f-9d4e-7f73-9d43-daa1c29339c5\"}\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":null,\"ordinal\":1,\"step_type\":{\"kind\":\"CONTEXT_COMPILE\"},\"turn_id\":\"01a23835-bf64-7561-9bbc-2805a18f02ab\"}\n  StepStarted {\"event_type\":\"StepStarted\"}\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"3d9fcc905a02f5d98d01d03ac7a1bf81d0712f6dc80fa2da1ecd77a2c84a9cab\"}\n  ContextPackCompiled {\"context_pack_id\":\"5e23ad1d0b32ccbc3485f5beda8b39014ef8cbdff5a0ed641ae5bbe9b861a65c\",\"event_type\":\"ContextPackCompiled\"}\n  ToolProjectionSelected {\"dropped\":[],\"event_type\":\"ToolProjectionSelected\",\"leg_role\":\"solver\",\"max_projection_bytes\":32768,\"mode\":\"exec_only\",\"projected\":[\"plan.update\",\"proc.exec\",\"proc.wait\",\"task.complete\",\"tool.search\"\n  CapabilitySnapshotRecorded {\"event_type\":\"CapabilitySnapshotRecorded\",\"snapshot\":{\"config_generation\":\"d86df14f4a53374348f688d7\",\"config_ref\":\"d86df14f4a53374348f688d7e1ac7484bd50b68b2ae091f46f300a27c7cdefba\",\"epoch\":28,\"execut\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":\"3d9fcc905a02f5d98d01d03ac7a1bf81d0712f6dc80fa2da1ecd77a2c84a9cab\",\"ordinal\":2,\"step_type\":{\"kind\":\"MODEL_INVOKE\"},\"turn_id\":\"01a23835-bf64-7561-9bbc-2805a18f\n  StepStarted {\"event_type\":\"StepStarted\"}\n  ModelInvocationStarted {\"event_type\":\"ModelInvocationStarted\",\"model_route\":{\"cache_key\":\"640e414e02fdef0718b27a48824d31a9427042b2da91dd4e9b49eec40b23d288\",\"endpoint\":\"openai\",\"max_output_tokens\":16384,\"model\":\"gemini-3.8-f\n  ModelUsageRecorded {\"cached_input_tokens\":39870,\"event_type\":\"ModelUsageRecorded\",\"input_tokens\":42819,\"output_tokens\":42,\"reported\":true,\"route\":{\"endpoint\":\"openai\",\"kind\":\"open_ai\",\"provider_request_id\":null,\"reason\"\n  ModelInvocationCompleted {\"event_type\":\"ModelInvocationCompleted\",\"requested_actions\":true}\n  RoutingAttemptRecorded {\"attempt\":28,\"cache_write_tokens\":0,\"cached_input_tokens\":39870,\"cost_minor\":null,\"event_type\":\"RoutingAttemptRecorded\",\"input_tokens\":42819,\"latency_ms\":3969,\"outcome\":\"SUCCEEDED\",\"output_tokens\":42\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"9e6360a2d48ad027248a040104df8f54cfc003f78d28ff9d0635dbec036ea50f\"}\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":null,\"ordinal\":3,\"step_type\":{\"kind\":\"PROCEDURE_RUN\"},\"turn_id\":\"01a23835-bf64-7561-9bbc-2805a18f02ab\"}\n  StepStarted {\"event_type\":\"StepStarted\"}\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"b78084ba3433b99b3686b89ba87a5bf9b27df666266b5d85551b1181ec8cb543\"}\n  TurnVerifying {\"event_type\":\"TurnVerifying\"}\n  TurnCompleted {\"event_type\":\"TurnCompleted\"}\n  CheckpointStarted {\"base_checkpoint_id\":\"01a23835-bf4f-7c93-aa65-0bf72a851f9e\",\"checkpoint_id\":\"01a23836-b964-7131-9af3-81915873ce1e\",\"epoch\":29,\"event_type\":\"CheckpointStarted\",\"kind\":\"DELTA\",\"reason\":\"turn_boundary\"}\n  CheckpointCommitted {\"base_checkpoint_id\":\"01a23835-bf4f-7c93-aa65-0bf72a851f9e\",\"blobs_written\":0,\"bytes_written\":0,\"cache_hits\":2,\"capture_ms\":10,\"checkpoint_id\":\"01a23836-b964-7131-9af3-81915873ce1e\",\"epoch\":29,\"event\n  RouteReevaluated {\"boundary\":\"QUALITY\",\"cache_state\":null,\"chosen\":\"openai/gemini-3.8-flash\",\"current\":\"openai/gemini-3.8-flash\",\"decision\":\"STAY\",\"economics_version\":\"economics-1\",\"event_type\":\"RouteReevaluated\",\"pla\n  AgentNodeTransitioned {\"agent_id\":\"01a2382f-9d5c-7cf1-aa4c-6d6c465de752\",\"event_type\":\"AgentNodeTransitioned\",\"from\":\"RUNNING\",\"reason\":\"3 turns without progress\",\"run_id\":\"01a2382f-9d4e-7f73-9d43-daa1c29339c5\",\"to\":\"WAITI\n  CapacityTicketReleased {\"event_type\":\"CapacityTicketReleased\",\"holder\":\"run:d9bcff05-9754-6e58-af4e-9ebe5d250a08\",\"reason\":\"RELEASED\",\"ticket_id\":\"t-1\"}",
+      "schema_bytes_per_request": [],
+      "state": "NotRun",
+      "trial": {
+        "agent_ms": 0,
+        "cached_input_tokens": 0,
+        "cold_ms": 0,
+        "input_tokens": 0,
+        "model_calls": 0,
+        "normalized_tool_calls": 0,
+        "output_tokens": 0,
+        "repeat": 0,
+        "task": "last-n-items",
+        "tool_calls": 0,
+        "tool_schema_bytes": 0,
+        "variant": "exec_only",
+        "verified": false
+      }
+    },
+    {
+      "arm": "direct",
+      "error": null,
+      "schema_bytes_per_request": [
+        16095,
+        16095,
+        16095,
+        16095,
+        18078,
+        18078,
+        18078,
+        18078
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 49248,
+        "cached_input_tokens": 40201,
+        "cold_ms": 0,
+        "input_tokens": 78862,
+        "model_calls": 8,
+        "normalized_tool_calls": 1,
+        "output_tokens": 613,
+        "repeat": 0,
+        "task": "implement-slugify",
+        "tool_calls": 1,
+        "tool_schema_bytes": 136692,
+        "variant": "direct",
+        "verified": true
+      }
+    },
+    {
+      "arm": "procedural",
+      "error": null,
+      "schema_bytes_per_request": [
+        18013,
+        20024,
+        20024,
+        20024,
+        20024
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 54637,
+        "cached_input_tokens": 24692,
+        "cold_ms": 0,
+        "input_tokens": 51493,
+        "model_calls": 5,
+        "normalized_tool_calls": 1,
+        "output_tokens": 431,
+        "repeat": 0,
+        "task": "implement-slugify",
+        "tool_calls": 1,
+        "tool_schema_bytes": 98109,
+        "variant": "procedural",
+        "verified": true
+      }
+    },
+    {
+      "arm": "exec_only",
+      "error": null,
+      "schema_bytes_per_request": [
+        8115,
+        8517,
+        8517,
+        8517,
+        8517,
+        8517
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 41277,
+        "cached_input_tokens": 16656,
+        "cold_ms": 0,
+        "input_tokens": 41503,
+        "model_calls": 6,
+        "normalized_tool_calls": 1,
+        "output_tokens": 758,
+        "repeat": 0,
+        "task": "implement-slugify",
+        "tool_calls": 1,
+        "tool_schema_bytes": 50700,
+        "variant": "exec_only",
+        "verified": true
+      }
+    },
+    {
+      "arm": "direct",
+      "error": null,
+      "schema_bytes_per_request": [
+        16095,
+        16095,
+        16095,
+        16095,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 114311,
+        "cached_input_tokens": 58165,
+        "cold_ms": 0,
+        "input_tokens": 103937,
+        "model_calls": 9,
+        "normalized_tool_calls": 1,
+        "output_tokens": 854,
+        "repeat": 0,
+        "task": "implement-snake-case",
+        "tool_calls": 1,
+        "tool_schema_bytes": 154770,
+        "variant": "direct",
+        "verified": true
+      }
+    },
+    {
+      "arm": "procedural",
+      "error": null,
+      "schema_bytes_per_request": [
+        18013,
+        18013,
+        18013,
+        18013,
+        20024,
+        20024,
+        20024,
+        20024
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 55430,
+        "cached_input_tokens": 39863,
+        "cold_ms": 0,
+        "input_tokens": 78474,
+        "model_calls": 8,
+        "normalized_tool_calls": 1,
+        "output_tokens": 817,
+        "repeat": 0,
+        "task": "implement-snake-case",
+        "tool_calls": 1,
+        "tool_schema_bytes": 152148,
+        "variant": "procedural",
+        "verified": true
+      }
+    },
+    {
+      "arm": "exec_only",
+      "error": null,
+      "schema_bytes_per_request": [
+        8115,
+        8115,
+        8115,
+        8115,
+        8517,
+        8517,
+        8517
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 35469,
+        "cached_input_tokens": 15636,
+        "cold_ms": 0,
+        "input_tokens": 46515,
+        "model_calls": 7,
+        "normalized_tool_calls": 1,
+        "output_tokens": 973,
+        "repeat": 0,
+        "task": "implement-snake-case",
+        "tool_calls": 1,
+        "tool_schema_bytes": 58011,
+        "variant": "exec_only",
+        "verified": true
+      }
+    },
+    {
+      "arm": "direct",
+      "error": null,
+      "schema_bytes_per_request": [
+        16095,
+        16095,
+        16095,
+        16095,
+        16095,
+        16095,
+        16095,
+        16095,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 149094,
+        "cached_input_tokens": 169405,
+        "cold_ms": 0,
+        "input_tokens": 242160,
+        "model_calls": 15,
+        "normalized_tool_calls": 1,
+        "output_tokens": 1606,
+        "repeat": 0,
+        "task": "implement-truncate-words",
+        "tool_calls": 1,
+        "tool_schema_bytes": 255306,
+        "variant": "direct",
+        "verified": true
+      }
+    },
+    {
+      "arm": "procedural",
+      "error": null,
+      "schema_bytes_per_request": [
+        18013,
+        18013,
+        18013,
+        20024,
+        20024,
+        20024,
+        20024,
+        20024
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 108511,
+        "cached_input_tokens": 54946,
+        "cold_ms": 0,
+        "input_tokens": 98892,
+        "model_calls": 8,
+        "normalized_tool_calls": 1,
+        "output_tokens": 827,
+        "repeat": 0,
+        "task": "implement-truncate-words",
+        "tool_calls": 1,
+        "tool_schema_bytes": 154159,
+        "variant": "procedural",
+        "verified": true
+      }
+    },
+    {
+      "arm": "exec_only",
+      "error": "modbit-cli [\"task\", \"run\", \"--session\", \"e4cb5b30838b79b43c3e0f384cb06c64\", \"--task\", \"e0145c14f9b166fe505715a643c4adfa\", \"--model\", \"gemini-3.8-flash\", \"--max-turns\", \"40\", \"--wait\"]: run 01a23835a9d17f50afdf5b091262f95b resumed=false endpoint=openai model=gemini-3.8-flash\ntask state=Waiting wait_reason=Approval run_state=Running\n\nVerificationRunRecorded: non-passing checks []\nVerificationRunRecorded: non-passing checks []\nAcceptanceGateEvaluated: {\"candidate_revision\":2,\"event_type\":\"AcceptanceGateEvaluated\",\"gate_ref\":\"dad697ae7ed84cd6aec16744cc07e04f4e1a1f27a6665d0b9cdd2ae4d58a2dc4\",\"gate_version\":\"gate-1\",\"human_required\":false,\"independent_review_required\":true,\"missing_evidence\":[\"independent_review\"],\"realized_risk_ref\":\"9b9f7708e915b9bee7de9b1b36cd896c0ad7c157b345c469d11d62fb628f2576\",\"reject_reasons\":[\"a DENY-class diff invariant stands\"],\"required_assurance\":\"GOVERNED\",\"trigger\":\"COMPLETION_RUN\",\"verdict\":\"REJECT\",\"verification_run_id\":\"vr-8727a21629deb912\"}\nVerificationRunRecorded: non-passing checks []\nlast events:\n  CheckpointCommitted {\"base_checkpoint_id\":\"01a2383b-7ee3-7b00-ae9c-93e7935e1913\",\"blobs_written\":0,\"bytes_written\":0,\"cache_hits\":2,\"capture_ms\":11,\"checkpoint_id\":\"01a2383c-0d86-7aa0-83ea-645eb7665145\",\"epoch\":32,\"event\n  TurnPrepared {\"event_type\":\"TurnPrepared\",\"ordinal\":32,\"plan_version\":3,\"run_id\":\"01a23835-a9d1-7f50-afdf-5b091262f95b\"}\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":null,\"ordinal\":1,\"step_type\":{\"kind\":\"CONTEXT_COMPILE\"},\"turn_id\":\"01a2383c-0d9e-7441-a4f0-6df5bef61c44\"}\n  StepStarted {\"event_type\":\"StepStarted\"}\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"e67c7d74722f2973413bc9a9f8d1ec55e44c00e534aa22da48020857c0ef086e\"}\n  ContextPackCompiled {\"context_pack_id\":\"11d173284af3d6422b9114cd686eb29641c7542209a77e0c5a21d4b8771cb819\",\"event_type\":\"ContextPackCompiled\"}\n  ToolProjectionSelected {\"dropped\":[],\"event_type\":\"ToolProjectionSelected\",\"leg_role\":\"solver\",\"max_projection_bytes\":32768,\"mode\":\"exec_only\",\"projected\":[\"plan.update\",\"proc.exec\",\"proc.wait\",\"task.complete\",\"tool.search\"\n  CapabilitySnapshotRecorded {\"event_type\":\"CapabilitySnapshotRecorded\",\"snapshot\":{\"config_generation\":\"d86df14f4a53374348f688d7\",\"config_ref\":\"d86df14f4a53374348f688d7e1ac7484bd50b68b2ae091f46f300a27c7cdefba\",\"epoch\":32,\"execut\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":\"e67c7d74722f2973413bc9a9f8d1ec55e44c00e534aa22da48020857c0ef086e\",\"ordinal\":2,\"step_type\":{\"kind\":\"MODEL_INVOKE\"},\"turn_id\":\"01a2383c-0d9e-7441-a4f0-6df5bef6\n  StepStarted {\"event_type\":\"StepStarted\"}\n  ModelInvocationStarted {\"event_type\":\"ModelInvocationStarted\",\"model_route\":{\"cache_key\":\"a199ffb662bb30e29d0957ec3270d6741d0bedac03c41c31c4c073708a57021b\",\"endpoint\":\"openai\",\"max_output_tokens\":16384,\"model\":\"gemini-3.8-f\n  ModelUsageRecorded {\"cached_input_tokens\":57698,\"event_type\":\"ModelUsageRecorded\",\"input_tokens\":60899,\"output_tokens\":141,\"reported\":true,\"route\":{\"endpoint\":\"openai\",\"kind\":\"open_ai\",\"provider_request_id\":null,\"reason\n  ModelInvocationCompleted {\"event_type\":\"ModelInvocationCompleted\",\"requested_actions\":true}\n  RoutingAttemptRecorded {\"attempt\":32,\"cache_write_tokens\":0,\"cached_input_tokens\":57698,\"cost_minor\":null,\"event_type\":\"RoutingAttemptRecorded\",\"input_tokens\":60899,\"latency_ms\":5427,\"outcome\":\"SUCCEEDED\",\"output_tokens\":14\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"bc866cd306388e794fab129965aed0166aa83139a38de9617f4a7902865a5316\"}\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":null,\"ordinal\":3,\"step_type\":{\"kind\":\"SELF_REVIEW\"},\"turn_id\":\"01a2383c-0d9e-7441-a4f0-6df5bef61c44\"}\n  StepStarted {\"event_type\":\"StepStarted\"}\n  StepFailed {\"event_type\":\"StepFailed\",\"failure_code\":\"PROGRAM_RUNNING\",\"output_ref\":\"20291f5a43b20275280adbfe9ad615f414675c4b9684be22b4784a2cd378e461\"}\n  TurnVerifying {\"event_type\":\"TurnVerifying\"}\n  TurnCompleted {\"event_type\":\"TurnCompleted\"}\n  CheckpointStarted {\"base_checkpoint_id\":\"01a2383c-0d86-7aa0-83ea-645eb7665145\",\"checkpoint_id\":\"01a2383c-22f8-7713-87b2-f55fc514fe46\",\"epoch\":33,\"event_type\":\"CheckpointStarted\",\"kind\":\"DELTA\",\"reason\":\"turn_boundary\"}\n  CheckpointCommitted {\"base_checkpoint_id\":\"01a2383c-0d86-7aa0-83ea-645eb7665145\",\"blobs_written\":0,\"bytes_written\":0,\"cache_hits\":2,\"capture_ms\":11,\"checkpoint_id\":\"01a2383c-22f8-7713-87b2-f55fc514fe46\",\"epoch\":33,\"event\n  RouteReevaluated {\"boundary\":\"QUALITY\",\"cache_state\":null,\"chosen\":\"openai/gemini-3.8-flash\",\"current\":\"openai/gemini-3.8-flash\",\"decision\":\"STAY\",\"economics_version\":\"economics-1\",\"event_type\":\"RouteReevaluated\",\"pla\n  AgentNodeTransitioned {\"agent_id\":\"01a23835-a9e5-76a0-b404-dc4841b0689f\",\"event_type\":\"AgentNodeTransitioned\",\"from\":\"RUNNING\",\"reason\":\"3 turns without progress\",\"run_id\":\"01a23835-a9d1-7f50-afdf-5b091262f95b\",\"to\":\"WAITI\n  CapacityTicketReleased {\"event_type\":\"CapacityTicketReleased\",\"holder\":\"run:e0145c14-f9b1-66fe-5057-15a643c4adfa\",\"reason\":\"RELEASED\",\"ticket_id\":\"t-1\"}",
+      "schema_bytes_per_request": [],
+      "state": "NotRun",
+      "trial": {
+        "agent_ms": 0,
+        "cached_input_tokens": 0,
+        "cold_ms": 0,
+        "input_tokens": 0,
+        "model_calls": 0,
+        "normalized_tool_calls": 0,
+        "output_tokens": 0,
+        "repeat": 0,
+        "task": "implement-truncate-words",
+        "tool_calls": 0,
+        "tool_schema_bytes": 0,
+        "variant": "exec_only",
+        "verified": false
+      }
+    },
+    {
+      "arm": "direct",
+      "error": null,
+      "schema_bytes_per_request": [
+        16095,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 32704,
+        "cached_input_tokens": 35513,
+        "cold_ms": 0,
+        "input_tokens": 65029,
+        "model_calls": 7,
+        "normalized_tool_calls": 1,
+        "output_tokens": 975,
+        "repeat": 0,
+        "task": "rename-get-user",
+        "tool_calls": 1,
+        "tool_schema_bytes": 124563,
+        "variant": "direct",
+        "verified": true
+      }
+    },
+    {
+      "arm": "procedural",
+      "error": null,
+      "schema_bytes_per_request": [
+        18013,
+        20024,
+        20024,
+        20024,
+        20024
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 26914,
+        "cached_input_tokens": 22616,
+        "cold_ms": 0,
+        "input_tokens": 48101,
+        "model_calls": 5,
+        "normalized_tool_calls": 1,
+        "output_tokens": 1037,
+        "repeat": 0,
+        "task": "rename-get-user",
+        "tool_calls": 1,
+        "tool_schema_bytes": 98109,
+        "variant": "procedural",
+        "verified": true
+      }
+    },
+    {
+      "arm": "exec_only",
+      "error": "modbit-cli [\"task\", \"run\", \"--session\", \"61ed494951a1147d739c4ed92390e6f8\", \"--task\", \"bda46c430f2d5c739e7e76013c1182c2\", \"--model\", \"gemini-3.8-flash\", \"--max-turns\", \"40\", \"--wait\"]: run 01a238373eed74309ae5117519e4d5f0 resumed=false endpoint=openai model=gemini-3.8-flash\ntask state=Waiting wait_reason=UserInput run_state=Suspended\n\nVerificationRunRecorded: non-passing checks []\nVerificationRunRecorded: non-passing checks []\nAcceptanceGateEvaluated: {\"candidate_revision\":4,\"event_type\":\"AcceptanceGateEvaluated\",\"gate_ref\":\"f1de3bbda89c2d5ceafd6e113a803753644d9ad71d0ca4d027c2d5f0998a993a\",\"gate_version\":\"gate-1\",\"human_required\":false,\"independent_review_required\":true,\"missing_evidence\":[\"independent_review\"],\"realized_risk_ref\":\"81c2dd5727b5dead8d3faf8893cb5fc8f4d4128bcb789736c69d970bc49ac48b\",\"reject_reasons\":[\"a DENY-class diff invariant stands\"],\"required_assurance\":\"GOVERNED\",\"trigger\":\"COMPLETION_RUN\",\"verdict\":\"REJECT\",\"verification_run_id\":\"vr-12bd30e5b51b9838\"}\nlast events:\n  CheckpointCommitted {\"base_checkpoint_id\":\"01a23838-e3dd-7eb2-8c2c-b7b8c6b225d6\",\"blobs_written\":0,\"bytes_written\":0,\"cache_hits\":6,\"capture_ms\":12,\"checkpoint_id\":\"01a23839-15cf-7bf0-8f37-a722ad90c0f7\",\"epoch\":17,\"event\n  TurnPrepared {\"event_type\":\"TurnPrepared\",\"ordinal\":17,\"plan_version\":2,\"run_id\":\"01a23837-3eed-7430-9ae5-117519e4d5f0\"}\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":null,\"ordinal\":1,\"step_type\":{\"kind\":\"CONTEXT_COMPILE\"},\"turn_id\":\"01a23839-15e4-7861-8111-403ac5651c29\"}\n  StepStarted {\"event_type\":\"StepStarted\"}\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"c2118818f3efccf2f65d1009a3175b0a511304ad2737e23ab224b5d4104dff92\"}\n  ContextPackCompiled {\"context_pack_id\":\"5764b767c3dc8ff1a8ca6d8c1468a4bf06632d857171f8aadf440508d47e4105\",\"event_type\":\"ContextPackCompiled\"}\n  ToolProjectionSelected {\"dropped\":[],\"event_type\":\"ToolProjectionSelected\",\"leg_role\":\"solver\",\"max_projection_bytes\":32768,\"mode\":\"exec_only\",\"projected\":[\"plan.update\",\"proc.exec\",\"proc.wait\",\"task.complete\",\"tool.search\"\n  CapabilitySnapshotRecorded {\"event_type\":\"CapabilitySnapshotRecorded\",\"snapshot\":{\"config_generation\":\"d86df14f4a53374348f688d7\",\"config_ref\":\"d86df14f4a53374348f688d7e1ac7484bd50b68b2ae091f46f300a27c7cdefba\",\"epoch\":17,\"execut\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":\"c2118818f3efccf2f65d1009a3175b0a511304ad2737e23ab224b5d4104dff92\",\"ordinal\":2,\"step_type\":{\"kind\":\"MODEL_INVOKE\"},\"turn_id\":\"01a23839-15e4-7861-8111-403ac565\n  StepStarted {\"event_type\":\"StepStarted\"}\n  ModelInvocationStarted {\"event_type\":\"ModelInvocationStarted\",\"model_route\":{\"cache_key\":\"565824d89bc24191b49cd5b8f4ed5f2c61df1807bcecb0f1651d23aed02c1cf3\",\"endpoint\":\"openai\",\"max_output_tokens\":16384,\"model\":\"gemini-3.8-f\n  ModelUsageRecorded {\"cached_input_tokens\":19896,\"event_type\":\"ModelUsageRecorded\",\"input_tokens\":22956,\"output_tokens\":123,\"reported\":true,\"route\":{\"endpoint\":\"openai\",\"kind\":\"open_ai\",\"provider_request_id\":null,\"reason\n  ModelInvocationCompleted {\"event_type\":\"ModelInvocationCompleted\",\"requested_actions\":true}\n  RoutingAttemptRecorded {\"attempt\":17,\"cache_write_tokens\":0,\"cached_input_tokens\":19896,\"cost_minor\":null,\"event_type\":\"RoutingAttemptRecorded\",\"input_tokens\":22956,\"latency_ms\":10539,\"outcome\":\"SUCCEEDED\",\"output_tokens\":1\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"1d732e93078e5d19ac4905ae61ef953e7939ab7aaff8272221bde1aacff44fc3\"}\n  UserQuestionAsked {\"allow_free_text\":false,\"call_id\":\"call_7207204209511054883\",\"event_type\":\"UserQuestionAsked\",\"flags\":[],\"options\":[{\"id\":\"approve\",\"label\":\"Approve renaming get_user to fetch_user across users.py, v\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":null,\"ordinal\":3,\"step_type\":{\"kind\":\"USER_QUESTION\"},\"turn_id\":\"01a23839-15e4-7861-8111-403ac5651c29\"}\n  StepStarted {\"event_type\":\"StepStarted\"}\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"c85c0f26473737c3e29fbac6b0a0e8c745550fd2433a4de1cd7ebb55cf09ebec\"}\n  RunSuspended {\"event_type\":\"RunSuspended\"}\n  TaskWaiting {\"event_type\":\"TaskWaiting\",\"reason\":\"USER_INPUT\"}\n  TaskNeedsAttention {\"diagnostic\":{\"class\":\"HARNESS\",\"code\":\"QUESTION_PENDING\",\"detail\":\"question pending: q-call7207204209511054883\",\"evidence_refs\":[],\"features\":[\"class:harness\",\"code:question_pending\",\"not_retryable\"\n  RequestOutcomeRecorded {\"accounting_version\":\"request-accounting/1\",\"currency\":\"USD\",\"event_type\":\"RequestOutcomeRecorded\",\"final_outcome\":\"open\",\"first_pass_success\":false,\"initial_leg_success\":null,\"missing_signals\":[\"exp\n  AgentNodeTransitioned {\"agent_id\":\"01a23837-3efb-7bf2-a75f-7605cf605ee7\",\"event_type\":\"AgentNodeTransitioned\",\"from\":\"RUNNING\",\"reason\":\"question q-call7207204209511054883 pending\",\"run_id\":\"01a23837-3eed-7430-9ae5-117519e\n  CapacityTicketReleased {\"event_type\":\"CapacityTicketReleased\",\"holder\":\"run:bda46c43-0f2d-5c73-9e7e-76013c1182c2\",\"reason\":\"RELEASED\",\"ticket_id\":\"t-1\"}",
+      "schema_bytes_per_request": [],
+      "state": "NotRun",
+      "trial": {
+        "agent_ms": 0,
+        "cached_input_tokens": 0,
+        "cold_ms": 0,
+        "input_tokens": 0,
+        "model_calls": 0,
+        "normalized_tool_calls": 0,
+        "output_tokens": 0,
+        "repeat": 0,
+        "task": "rename-get-user",
+        "tool_calls": 0,
+        "tool_schema_bytes": 0,
+        "variant": "exec_only",
+        "verified": false
+      }
+    },
+    {
+      "arm": "direct",
+      "error": null,
+      "schema_bytes_per_request": [
+        16095,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 36041,
+        "cached_input_tokens": 43052,
+        "cold_ms": 0,
+        "input_tokens": 74505,
+        "model_calls": 8,
+        "normalized_tool_calls": 1,
+        "output_tokens": 1067,
+        "repeat": 0,
+        "task": "rename-load-order",
+        "tool_calls": 1,
+        "tool_schema_bytes": 142641,
+        "variant": "direct",
+        "verified": true
+      }
+    },
+    {
+      "arm": "procedural",
+      "error": null,
+      "schema_bytes_per_request": [
+        18013,
+        20024,
+        20024,
+        20024,
+        20024,
+        20024,
+        20024
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 36548,
+        "cached_input_tokens": 39996,
+        "cold_ms": 0,
+        "input_tokens": 69315,
+        "model_calls": 7,
+        "normalized_tool_calls": 1,
+        "output_tokens": 1033,
+        "repeat": 0,
+        "task": "rename-load-order",
+        "tool_calls": 1,
+        "tool_schema_bytes": 138157,
+        "variant": "procedural",
+        "verified": true
+      }
+    },
+    {
+      "arm": "exec_only",
+      "error": "modbit-cli [\"task\", \"run\", \"--session\", \"b38164f9a9f46ff619755e9eb44775bd\", \"--task\", \"d28f10336d80e7b022daa2e5e93aabe1\", \"--model\", \"gemini-3.8-flash\", \"--max-turns\", \"40\", \"--wait\"]: run 01a2383819497be1a38bf24c3ca9641b resumed=false endpoint=openai model=gemini-3.8-flash\ntask state=Waiting wait_reason=UserInput run_state=Suspended\n\nVerificationRunRecorded: non-passing checks []\nVerificationRunRecorded: non-passing checks []\nAcceptanceGateEvaluated: {\"candidate_revision\":4,\"event_type\":\"AcceptanceGateEvaluated\",\"gate_ref\":\"33bc148bc08c7d5a2f6ac40b6e262ad3c138fb60c71fc86001c618564c01672c\",\"gate_version\":\"gate-1\",\"human_required\":false,\"independent_review_required\":true,\"missing_evidence\":[\"independent_review\"],\"realized_risk_ref\":\"9a2a4be3fba7db23240c40948e3307e838a7620b891cd2d4bdb1c89f4834f713\",\"reject_reasons\":[\"a DENY-class diff invariant stands\"],\"required_assurance\":\"GOVERNED\",\"trigger\":\"COMPLETION_RUN\",\"verdict\":\"REJECT\",\"verification_run_id\":\"vr-11cb8573e294153b\"}\nlast events:\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"b9d012a93aaf5e0c30851b172ee0039f4bcef87f105ae9c1fc1aa900587e32e5\"}\n  ContextPackCompiled {\"context_pack_id\":\"da7447bb93f4d641b0a12a190be1d9007c8a5845218d031b00e4fd3ca40ac8bd\",\"event_type\":\"ContextPackCompiled\"}\n  ToolProjectionSelected {\"dropped\":[],\"event_type\":\"ToolProjectionSelected\",\"leg_role\":\"solver\",\"max_projection_bytes\":32768,\"mode\":\"exec_only\",\"projected\":[\"plan.update\",\"proc.exec\",\"proc.wait\",\"task.complete\",\"tool.search\"\n  CapabilitySnapshotRecorded {\"event_type\":\"CapabilitySnapshotRecorded\",\"snapshot\":{\"config_generation\":\"d86df14f4a53374348f688d7\",\"config_ref\":\"d86df14f4a53374348f688d7e1ac7484bd50b68b2ae091f46f300a27c7cdefba\",\"epoch\":40,\"execut\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":\"b9d012a93aaf5e0c30851b172ee0039f4bcef87f105ae9c1fc1aa900587e32e5\",\"ordinal\":2,\"step_type\":{\"kind\":\"MODEL_INVOKE\"},\"turn_id\":\"01a2383b-e4e2-7d50-a04c-b0b82ee5\n  StepStarted {\"event_type\":\"StepStarted\"}\n  ModelInvocationStarted {\"event_type\":\"ModelInvocationStarted\",\"model_route\":{\"cache_key\":\"640e414e02fdef0718b27a48824d31a9427042b2da91dd4e9b49eec40b23d288\",\"endpoint\":\"openai\",\"max_output_tokens\":16384,\"model\":\"gemini-3.8-f\n  ModelUsageRecorded {\"cached_input_tokens\":50566,\"event_type\":\"ModelUsageRecorded\",\"input_tokens\":55629,\"output_tokens\":183,\"reported\":true,\"route\":{\"endpoint\":\"openai\",\"kind\":\"open_ai\",\"provider_request_id\":null,\"reason\n  ModelInvocationCompleted {\"event_type\":\"ModelInvocationCompleted\",\"requested_actions\":true}\n  RoutingAttemptRecorded {\"attempt\":40,\"cache_write_tokens\":0,\"cached_input_tokens\":50566,\"cost_minor\":null,\"event_type\":\"RoutingAttemptRecorded\",\"input_tokens\":55629,\"latency_ms\":10871,\"outcome\":\"SUCCEEDED\",\"output_tokens\":1\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"c23b9d27ea6a1fca59e4e79ee318870778f1862523150f57cee19c65ca49333b\"}\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":null,\"ordinal\":3,\"step_type\":{\"kind\":\"SELF_REVIEW\"},\"turn_id\":\"01a2383b-e4e2-7d50-a04c-b0b82ee51bd7\"}\n  StepStarted {\"event_type\":\"StepStarted\"}\n  StepFailed {\"event_type\":\"StepFailed\",\"failure_code\":\"PROGRAM_RUNNING\",\"output_ref\":\"fc4db0b87084137229441b4f7656038ee06b2b5878ea3d0b208d3af5adbf7623\"}\n  TurnVerifying {\"event_type\":\"TurnVerifying\"}\n  TurnCompleted {\"event_type\":\"TurnCompleted\"}\n  CheckpointStarted {\"base_checkpoint_id\":\"01a2383b-e4cc-74a1-8a82-85d0ddd00c8e\",\"checkpoint_id\":\"01a2383c-0f7f-73d2-9424-016e64bdc8a1\",\"epoch\":41,\"event_type\":\"CheckpointStarted\",\"kind\":\"DELTA\",\"reason\":\"turn_boundary\"}\n  CheckpointCommitted {\"base_checkpoint_id\":\"01a2383b-e4cc-74a1-8a82-85d0ddd00c8e\",\"blobs_written\":0,\"bytes_written\":0,\"cache_hits\":6,\"capture_ms\":11,\"checkpoint_id\":\"01a2383c-0f7f-73d2-9424-016e64bdc8a1\",\"epoch\":41,\"event\n  RunSuspended {\"event_type\":\"RunSuspended\"}\n  HarnessBudgetExhausted {\"budget\":\"max_turns\",\"event_type\":\"HarnessBudgetExhausted\",\"limit\":40,\"used\":40}\n  TaskWaiting {\"event_type\":\"TaskWaiting\",\"reason\":\"USER_INPUT\"}\n  TaskNeedsAttention {\"diagnostic\":{\"class\":\"BUDGET\",\"code\":\"BUDGET_EXHAUSTED\",\"detail\":\"max_turns: 40/40\",\"evidence_refs\":[],\"features\":[\"budget:max_turns\",\"class:budget\",\"code:budget_exhausted\",\"not_retryable\",\"source:h\n  RequestOutcomeRecorded {\"accounting_version\":\"request-accounting/1\",\"currency\":\"USD\",\"event_type\":\"RequestOutcomeRecorded\",\"final_outcome\":\"fail\",\"first_pass_success\":false,\"initial_leg_success\":false,\"missing_signals\":[\"ex\n  AgentNodeTransitioned {\"agent_id\":\"01a23838-1957-7612-9f2f-a379d9d34531\",\"event_type\":\"AgentNodeTransitioned\",\"from\":\"RUNNING\",\"reason\":\"budget exhausted: max_turns 40/40 (BUDGET_EXHAUSTED)\",\"run_id\":\"01a23838-1949-7be1-a3\n  CapacityTicketReleased {\"event_type\":\"CapacityTicketReleased\",\"holder\":\"run:d28f1033-6d80-e7b0-22da-a2e5e93aabe1\",\"reason\":\"RELEASED\",\"ticket_id\":\"t-1\"}",
+      "schema_bytes_per_request": [],
+      "state": "NotRun",
+      "trial": {
+        "agent_ms": 0,
+        "cached_input_tokens": 0,
+        "cold_ms": 0,
+        "input_tokens": 0,
+        "model_calls": 0,
+        "normalized_tool_calls": 0,
+        "output_tokens": 0,
+        "repeat": 0,
+        "task": "rename-load-order",
+        "tool_calls": 0,
+        "tool_schema_bytes": 0,
+        "variant": "exec_only",
+        "verified": false
+      }
+    },
+    {
+      "arm": "direct",
+      "error": null,
+      "schema_bytes_per_request": [
+        16095,
+        16095,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 34979,
+        "cached_input_tokens": 51226,
+        "cold_ms": 0,
+        "input_tokens": 91632,
+        "model_calls": 9,
+        "normalized_tool_calls": 1,
+        "output_tokens": 1231,
+        "repeat": 0,
+        "task": "rename-find-item",
+        "tool_calls": 1,
+        "tool_schema_bytes": 158736,
+        "variant": "direct",
+        "verified": true
+      }
+    },
+    {
+      "arm": "procedural",
+      "error": null,
+      "schema_bytes_per_request": [
+        18013,
+        20024,
+        20024,
+        20024,
+        20024,
+        20024
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 44911,
+        "cached_input_tokens": 34831,
+        "cold_ms": 0,
+        "input_tokens": 63298,
+        "model_calls": 6,
+        "normalized_tool_calls": 1,
+        "output_tokens": 1291,
+        "repeat": 0,
+        "task": "rename-find-item",
+        "tool_calls": 1,
+        "tool_schema_bytes": 118133,
+        "variant": "procedural",
+        "verified": true
+      }
+    },
+    {
+      "arm": "exec_only",
+      "error": "modbit-cli [\"task\", \"run\", \"--session\", \"1cda7a52d40f55799e48e624af77e5f2\", \"--task\", \"d08f0caeb6e6f8efeab7f7df423a9297\", \"--model\", \"gemini-3.8-flash\", \"--max-turns\", \"40\", \"--wait\"]: run 01a2383942347f3084e012426b5566fd resumed=false endpoint=openai model=gemini-3.8-flash\ntask state=Waiting wait_reason=Approval run_state=Running\n\nVerificationRunRecorded: non-passing checks []\nVerificationRunRecorded: non-passing checks []\nAcceptanceGateEvaluated: {\"candidate_revision\":4,\"event_type\":\"AcceptanceGateEvaluated\",\"gate_ref\":\"8965bf692ace84291a3115288ed0b6f423999b3618b1c21c46d57a5ecfdd5541\",\"gate_version\":\"gate-1\",\"human_required\":false,\"independent_review_required\":true,\"missing_evidence\":[\"independent_review\"],\"realized_risk_ref\":\"4d9e1ea40fb7ed879293d34503954d7434789ea1c825ad00038e02f0cb7d2423\",\"reject_reasons\":[\"a DENY-class diff invariant stands\"],\"required_assurance\":\"GOVERNED\",\"trigger\":\"COMPLETION_RUN\",\"verdict\":\"REJECT\",\"verification_run_id\":\"vr-567a71cc5f5028a9\"}\nlast events:\n  CheckpointStarted {\"base_checkpoint_id\":\"01a2383c-f06b-7733-8dac-5781b840cf8e\",\"checkpoint_id\":\"01a2383d-f2f5-7551-a2a2-19a5606d216e\",\"epoch\":40,\"event_type\":\"CheckpointStarted\",\"kind\":\"DELTA\",\"reason\":\"turn_boundary\"}\n  CheckpointCommitted {\"base_checkpoint_id\":\"01a2383c-f06b-7733-8dac-5781b840cf8e\",\"blobs_written\":0,\"bytes_written\":0,\"cache_hits\":6,\"capture_ms\":10,\"checkpoint_id\":\"01a2383d-f2f5-7551-a2a2-19a5606d216e\",\"epoch\":40,\"event\n  TurnPrepared {\"event_type\":\"TurnPrepared\",\"ordinal\":40,\"plan_version\":2,\"run_id\":\"01a23839-4234-7f30-84e0-12426b5566fd\"}\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":null,\"ordinal\":1,\"step_type\":{\"kind\":\"CONTEXT_COMPILE\"},\"turn_id\":\"01a2383d-f309-7092-b2e1-776d51046e67\"}\n  StepStarted {\"event_type\":\"StepStarted\"}\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"44a142674960f77d1469e05e30e9337970a938917e19fc52073e2c1a882cf60f\"}\n  ContextPackCompiled {\"context_pack_id\":\"ffd2ffcd7fc1dfc0218521a7ad022b32caf7ab5cdcead7e4873321ee9acee08a\",\"event_type\":\"ContextPackCompiled\"}\n  ToolProjectionSelected {\"dropped\":[],\"event_type\":\"ToolProjectionSelected\",\"leg_role\":\"solver\",\"max_projection_bytes\":32768,\"mode\":\"exec_only\",\"projected\":[\"plan.update\",\"proc.exec\",\"proc.wait\",\"task.complete\",\"tool.search\"\n  CapabilitySnapshotRecorded {\"event_type\":\"CapabilitySnapshotRecorded\",\"snapshot\":{\"config_generation\":\"d86df14f4a53374348f688d7\",\"config_ref\":\"d86df14f4a53374348f688d7e1ac7484bd50b68b2ae091f46f300a27c7cdefba\",\"epoch\":40,\"execut\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":\"44a142674960f77d1469e05e30e9337970a938917e19fc52073e2c1a882cf60f\",\"ordinal\":2,\"step_type\":{\"kind\":\"MODEL_INVOKE\"},\"turn_id\":\"01a2383d-f309-7092-b2e1-776d5104\n  StepStarted {\"event_type\":\"StepStarted\"}\n  ModelInvocationStarted {\"event_type\":\"ModelInvocationStarted\",\"model_route\":{\"cache_key\":\"e4bdaeff8a41d359f74f9dc881bcf18e763212e83f17fc4cc2adbf3efcc734d5\",\"endpoint\":\"openai\",\"max_output_tokens\":16384,\"model\":\"gemini-3.8-f\n  ModelUsageRecorded {\"cached_input_tokens\":50033,\"event_type\":\"ModelUsageRecorded\",\"input_tokens\":53013,\"output_tokens\":107,\"reported\":true,\"route\":{\"endpoint\":\"openai\",\"kind\":\"open_ai\",\"provider_request_id\":null,\"reason\n  ModelInvocationCompleted {\"event_type\":\"ModelInvocationCompleted\",\"requested_actions\":true}\n  RoutingAttemptRecorded {\"attempt\":40,\"cache_write_tokens\":0,\"cached_input_tokens\":50033,\"cost_minor\":null,\"event_type\":\"RoutingAttemptRecorded\",\"input_tokens\":53013,\"latency_ms\":17687,\"outcome\":\"SUCCEEDED\",\"output_tokens\":1\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"646ade6e6945941b9c431929682bc841e4e9a86dab3cc9ff19adb2d0f2dd2fa4\"}\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":null,\"ordinal\":3,\"step_type\":{\"kind\":\"SELF_REVIEW\"},\"turn_id\":\"01a2383d-f309-7092-b2e1-776d51046e67\"}\n  StepStarted {\"event_type\":\"StepStarted\"}\n  StepFailed {\"event_type\":\"StepFailed\",\"failure_code\":\"PROGRAM_RUNNING\",\"output_ref\":\"505076ae9a0701a67318071acc4c91ab3251b0f04289e19bd2206d6ee41b5973\"}\n  TurnVerifying {\"event_type\":\"TurnVerifying\"}\n  TurnCompleted {\"event_type\":\"TurnCompleted\"}\n  CheckpointStarted {\"base_checkpoint_id\":\"01a2383d-f2f5-7551-a2a2-19a5606d216e\",\"checkpoint_id\":\"01a2383e-3845-7553-8c64-c2a364055c0a\",\"epoch\":41,\"event_type\":\"CheckpointStarted\",\"kind\":\"DELTA\",\"reason\":\"turn_boundary\"}\n  CheckpointCommitted {\"base_checkpoint_id\":\"01a2383d-f2f5-7551-a2a2-19a5606d216e\",\"blobs_written\":0,\"bytes_written\":0,\"cache_hits\":6,\"capture_ms\":11,\"checkpoint_id\":\"01a2383e-3845-7553-8c64-c2a364055c0a\",\"epoch\":41,\"event\n  AgentNodeTransitioned {\"agent_id\":\"01a23839-4245-7a30-bf38-e93f93be8770\",\"event_type\":\"AgentNodeTransitioned\",\"from\":\"RUNNING\",\"reason\":\"budget exhausted: max_turns 40/40 (BUDGET_EXHAUSTED)\",\"run_id\":\"01a23839-4234-7f30-84\n  CapacityTicketReleased {\"event_type\":\"CapacityTicketReleased\",\"holder\":\"run:d08f0cae-b6e6-f8ef-eab7-f7df423a9297\",\"reason\":\"RELEASED\",\"ticket_id\":\"t-1\"}",
+      "schema_bytes_per_request": [],
+      "state": "NotRun",
+      "trial": {
+        "agent_ms": 0,
+        "cached_input_tokens": 0,
+        "cold_ms": 0,
+        "input_tokens": 0,
+        "model_calls": 0,
+        "normalized_tool_calls": 0,
+        "output_tokens": 0,
+        "repeat": 0,
+        "task": "rename-find-item",
+        "tool_calls": 0,
+        "tool_schema_bytes": 0,
+        "variant": "exec_only",
+        "verified": false
+      }
+    },
+    {
+      "arm": "direct",
+      "error": null,
+      "schema_bytes_per_request": [
+        16095,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 56974,
+        "cached_input_tokens": 53480,
+        "cold_ms": 0,
+        "input_tokens": 85829,
+        "model_calls": 9,
+        "normalized_tool_calls": 1,
+        "output_tokens": 1170,
+        "repeat": 0,
+        "task": "validate-port",
+        "tool_calls": 1,
+        "tool_schema_bytes": 160719,
+        "variant": "direct",
+        "verified": true
+      }
+    },
+    {
+      "arm": "procedural",
+      "error": null,
+      "schema_bytes_per_request": [
+        18013,
+        18013,
+        18013,
+        18013,
+        18013,
+        20024,
+        20024,
+        20024,
+        20024
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 59038,
+        "cached_input_tokens": 48201,
+        "cold_ms": 0,
+        "input_tokens": 89850,
+        "model_calls": 9,
+        "normalized_tool_calls": 1,
+        "output_tokens": 974,
+        "repeat": 0,
+        "task": "validate-port",
+        "tool_calls": 1,
+        "tool_schema_bytes": 170161,
+        "variant": "procedural",
+        "verified": true
+      }
+    },
+    {
+      "arm": "exec_only",
+      "error": "modbit-cli [\"task\", \"run\", \"--session\", \"44e2108b33a9e5800b800933377e6d54\", \"--task\", \"6ea23a4211df00f288a9043bf291f199\", \"--model\", \"gemini-3.8-flash\", \"--max-turns\", \"40\", \"--wait\"]: run 01a2383b34ea7de28fb4534ade107675 resumed=false endpoint=openai model=gemini-3.8-flash\ntask state=Waiting wait_reason=Approval run_state=Running\n\nVerificationRunRecorded: non-passing checks []\nVerificationRunRecorded: non-passing checks []\nAcceptanceGateEvaluated: {\"candidate_revision\":2,\"event_type\":\"AcceptanceGateEvaluated\",\"gate_ref\":\"72a9e2dae8ef6f17b31b48ef6ef0b03546190934d304ccecb5ae88a9d118e67b\",\"gate_version\":\"gate-1\",\"human_required\":false,\"independent_review_required\":true,\"missing_evidence\":[\"independent_review\"],\"realized_risk_ref\":\"8454f1c6a5d1ff69169c49c4862d99ae3c9bca83832f827e6260613df5662068\",\"reject_reasons\":[\"a DENY-class diff invariant stands\"],\"required_assurance\":\"GOVERNED\",\"trigger\":\"COMPLETION_RUN\",\"verdict\":\"REJECT\",\"verification_run_id\":\"vr-fa73b3ce4999ef8b\"}\nlast events:\n  StepFailed {\"event_type\":\"StepFailed\",\"failure_code\":\"PROGRAM_FAILED\",\"output_ref\":\"c3e1bde3d0dc333b2c43dcb320dc8086b0c99c175bb624aeac7dada4fcb2a1c2\"}\n  TurnVerifying {\"event_type\":\"TurnVerifying\"}\n  TurnCompleted {\"event_type\":\"TurnCompleted\"}\n  CheckpointStarted {\"base_checkpoint_id\":\"01a23843-31e4-7e41-9aa1-43d5c7b0e10d\",\"checkpoint_id\":\"01a23843-3b5c-7f01-baf1-40ced075b827\",\"epoch\":32,\"event_type\":\"CheckpointStarted\",\"kind\":\"DELTA\",\"reason\":\"turn_boundary\"}\n  CheckpointCommitted {\"base_checkpoint_id\":\"01a23843-31e4-7e41-9aa1-43d5c7b0e10d\",\"blobs_written\":0,\"bytes_written\":0,\"cache_hits\":2,\"capture_ms\":12,\"checkpoint_id\":\"01a23843-3b5c-7f01-baf1-40ced075b827\",\"epoch\":32,\"event\n  TurnPrepared {\"event_type\":\"TurnPrepared\",\"ordinal\":32,\"plan_version\":4,\"run_id\":\"01a2383b-34ea-7de2-8fb4-534ade107675\"}\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":null,\"ordinal\":1,\"step_type\":{\"kind\":\"CONTEXT_COMPILE\"},\"turn_id\":\"01a23843-3b73-78b3-aeab-f636ac403c96\"}\n  StepStarted {\"event_type\":\"StepStarted\"}\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"c5a2db7b546dfc8d4d9efacf54ff84f34b8d39506b4b4a988ec509dd822491aa\"}\n  ContextPackCompiled {\"context_pack_id\":\"9ae52f01dda3a848e74de97f620c50cb8179b68629bc2cc12dbea9efa5b5cc32\",\"event_type\":\"ContextPackCompiled\"}\n  ToolProjectionSelected {\"dropped\":[],\"event_type\":\"ToolProjectionSelected\",\"leg_role\":\"solver\",\"max_projection_bytes\":32768,\"mode\":\"exec_only\",\"projected\":[\"plan.update\",\"proc.exec\",\"proc.wait\",\"repair.attempt\",\"task.comple\n  CapabilitySnapshotRecorded {\"event_type\":\"CapabilitySnapshotRecorded\",\"snapshot\":{\"config_generation\":\"d86df14f4a53374348f688d7\",\"config_ref\":\"d86df14f4a53374348f688d7e1ac7484bd50b68b2ae091f46f300a27c7cdefba\",\"epoch\":32,\"execut\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":\"c5a2db7b546dfc8d4d9efacf54ff84f34b8d39506b4b4a988ec509dd822491aa\",\"ordinal\":2,\"step_type\":{\"kind\":\"MODEL_INVOKE\"},\"turn_id\":\"01a23843-3b73-78b3-aeab-f636ac40\n  StepStarted {\"event_type\":\"StepStarted\"}\n  ModelInvocationStarted {\"event_type\":\"ModelInvocationStarted\",\"model_route\":{\"cache_key\":\"d4879ff75c190432761fd1448bfe14d94657eb5e749bde290476afaf82d7830e\",\"endpoint\":\"openai\",\"max_output_tokens\":16384,\"model\":\"gemini-3.8-f\n  ModelUsageRecorded {\"cached_input_tokens\":42128,\"event_type\":\"ModelUsageRecorded\",\"input_tokens\":45106,\"output_tokens\":101,\"reported\":true,\"route\":{\"endpoint\":\"openai\",\"kind\":\"open_ai\",\"provider_request_id\":null,\"reason\n  ModelInvocationCompleted {\"event_type\":\"ModelInvocationCompleted\",\"requested_actions\":true}\n  RoutingAttemptRecorded {\"attempt\":32,\"cache_write_tokens\":0,\"cached_input_tokens\":42128,\"cost_minor\":null,\"event_type\":\"RoutingAttemptRecorded\",\"input_tokens\":45106,\"latency_ms\":4960,\"outcome\":\"SUCCEEDED\",\"output_tokens\":10\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"5234cc379e2079eb6f21d4a5bfebf5a9d3f7e6cc30e6a8d2b9cf12113c1717f2\"}\n  UserQuestionAsked {\"allow_free_text\":false,\"call_id\":\"call_10213248868208724867\",\"event_type\":\"UserQuestionAsked\",\"flags\":[],\"options\":[{\"id\":\"approve\",\"label\":\"Yes, delete the temporary bytecode file\"},{\"id\":\"reject\",\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":null,\"ordinal\":3,\"step_type\":{\"kind\":\"USER_QUESTION\"},\"turn_id\":\"01a23843-3b73-78b3-aeab-f636ac403c96\"}\n  StepStarted {\"event_type\":\"StepStarted\"}\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"af1f93b4ffdf64d880ecc393460b90489d1811874cf91ce1d7318095a7c764f6\"}\n  AgentNodeTransitioned {\"agent_id\":\"01a2383b-34fc-7ac0-b864-0a067586b060\",\"event_type\":\"AgentNodeTransitioned\",\"from\":\"RUNNING\",\"reason\":\"question q-call10213248868208724867 pending\",\"run_id\":\"01a2383b-34ea-7de2-8fb4-534ade\n  CapacityTicketReleased {\"event_type\":\"CapacityTicketReleased\",\"holder\":\"run:6ea23a42-11df-00f2-88a9-043bf291f199\",\"reason\":\"RELEASED\",\"ticket_id\":\"t-1\"}",
+      "schema_bytes_per_request": [],
+      "state": "NotRun",
+      "trial": {
+        "agent_ms": 0,
+        "cached_input_tokens": 0,
+        "cold_ms": 0,
+        "input_tokens": 0,
+        "model_calls": 0,
+        "normalized_tool_calls": 0,
+        "output_tokens": 0,
+        "repeat": 0,
+        "task": "validate-port",
+        "tool_calls": 0,
+        "tool_schema_bytes": 0,
+        "variant": "exec_only",
+        "verified": false
+      }
+    },
+    {
+      "arm": "direct",
+      "error": null,
+      "schema_bytes_per_request": [
+        16095,
+        16095,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 85235,
+        "cached_input_tokens": 77333,
+        "cold_ms": 0,
+        "input_tokens": 123155,
+        "model_calls": 10,
+        "normalized_tool_calls": 1,
+        "output_tokens": 1356,
+        "repeat": 0,
+        "task": "validate-percent",
+        "tool_calls": 1,
+        "tool_schema_bytes": 176814,
+        "variant": "direct",
+        "verified": true
+      }
+    },
+    {
+      "arm": "procedural",
+      "error": null,
+      "schema_bytes_per_request": [
+        18013,
+        18013,
+        20024,
+        20024,
+        20024,
+        20024,
+        20024,
+        20024,
+        20024,
+        20024,
+        20024
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 88118,
+        "cached_input_tokens": 89744,
+        "cold_ms": 0,
+        "input_tokens": 130273,
+        "model_calls": 11,
+        "normalized_tool_calls": 1,
+        "output_tokens": 1243,
+        "repeat": 0,
+        "task": "validate-percent",
+        "tool_calls": 1,
+        "tool_schema_bytes": 216242,
+        "variant": "procedural",
+        "verified": true
+      }
+    },
+    {
+      "arm": "exec_only",
+      "error": "modbit-cli [\"task\", \"run\", \"--session\", \"1645c0acbafa1248d4b51a0bd5691e3a\", \"--task\", \"378c1811881e9a15c19dac840d647b7e\", \"--model\", \"gemini-3.8-flash\", \"--max-turns\", \"40\", \"--wait\"]: run 01a2383d622e76809257bc9003e876e3 resumed=false endpoint=openai model=gemini-3.8-flash\ntask state=Waiting wait_reason=Approval run_state=Running\n\nVerificationRunRecorded: non-passing checks []\nVerificationRunRecorded: non-passing checks []\nAcceptanceGateEvaluated: {\"candidate_revision\":2,\"event_type\":\"AcceptanceGateEvaluated\",\"gate_ref\":\"7f6fc86b687a67096f5bc12153309d3370e2119428f1f64752b0f3c2cc401029\",\"gate_version\":\"gate-1\",\"human_required\":false,\"independent_review_required\":true,\"missing_evidence\":[\"independent_review\"],\"realized_risk_ref\":\"1601de8387cc01e530160dea539fb29c9d32175be9ba0115e842659e2a8b4f20\",\"reject_reasons\":[\"a DENY-class diff invariant stands\"],\"required_assurance\":\"GOVERNED\",\"trigger\":\"COMPLETION_RUN\",\"verdict\":\"REJECT\",\"verification_run_id\":\"vr-d964e48adefed577\"}\nlast events:\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":null,\"ordinal\":1,\"step_type\":{\"kind\":\"CONTEXT_COMPILE\"},\"turn_id\":\"01a23843-5a8a-7c30-9675-61a99a8904a3\"}\n  StepStarted {\"event_type\":\"StepStarted\"}\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"2d9b0d7887df8edc392abf42f508d67fb443ea2c08f4018d5ee531e0af36400d\"}\n  ContextPackCompiled {\"context_pack_id\":\"ee171e1f6a50361122983e0e5ae8e08c2cd958d85d2b1d8a709a6c542c06b7df\",\"event_type\":\"ContextPackCompiled\"}\n  ToolProjectionSelected {\"dropped\":[],\"event_type\":\"ToolProjectionSelected\",\"leg_role\":\"solver\",\"max_projection_bytes\":32768,\"mode\":\"exec_only\",\"projected\":[\"plan.update\",\"proc.exec\",\"proc.wait\",\"task.complete\",\"tool.search\"\n  CapabilitySnapshotRecorded {\"event_type\":\"CapabilitySnapshotRecorded\",\"snapshot\":{\"config_generation\":\"d86df14f4a53374348f688d7\",\"config_ref\":\"d86df14f4a53374348f688d7e1ac7484bd50b68b2ae091f46f300a27c7cdefba\",\"epoch\":37,\"execut\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":\"2d9b0d7887df8edc392abf42f508d67fb443ea2c08f4018d5ee531e0af36400d\",\"ordinal\":2,\"step_type\":{\"kind\":\"MODEL_INVOKE\"},\"turn_id\":\"01a23843-5a8a-7c30-9675-61a99a89\n  StepStarted {\"event_type\":\"StepStarted\"}\n  ModelInvocationStarted {\"event_type\":\"ModelInvocationStarted\",\"model_route\":{\"cache_key\":\"9db83915bc5e4697359d6b2a520a215e600419eafbab9b209678035dfc0fea9a\",\"endpoint\":\"openai\",\"max_output_tokens\":16384,\"model\":\"gemini-3.8-f\n  ModelUsageRecorded {\"cached_input_tokens\":50857,\"event_type\":\"ModelUsageRecorded\",\"input_tokens\":54121,\"output_tokens\":161,\"reported\":true,\"route\":{\"endpoint\":\"openai\",\"kind\":\"open_ai\",\"provider_request_id\":null,\"reason\n  ModelInvocationCompleted {\"event_type\":\"ModelInvocationCompleted\",\"requested_actions\":true}\n  RoutingAttemptRecorded {\"attempt\":37,\"cache_write_tokens\":0,\"cached_input_tokens\":50857,\"cost_minor\":null,\"event_type\":\"RoutingAttemptRecorded\",\"input_tokens\":54121,\"latency_ms\":12100,\"outcome\":\"SUCCEEDED\",\"output_tokens\":1\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"1c05500a4fb79e72c6dbc785de35862a488e37fdd514bc3f2d987a9286c03ef3\"}\n  ProgramStarted {\"bindings\":[\"browser.act\",\"browser.scroll\",\"change.apply\",\"change.batch\",\"context.pack\",\"forge.pr.comments.read\",\"forge.pr.diff\",\"forge.pr.read\",\"fs.glob\",\"fs.list\",\"fs.read\",\"fs.stat\",\"knowledge.map\n  ProgramEnded {\"budget_exhausted\":null,\"elapsed_ms\":1,\"event_type\":\"ProgramEnded\",\"handle\":\"call_15961618446484335132\",\"interrupt_polls\":1,\"outcome_ref\":\"271afb42ece1fd9f5e68a72183ac8824f42d3f65f0a939679ff34a3b1a4d\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":null,\"ordinal\":3,\"step_type\":{\"kind\":\"PROCEDURE_RUN\"},\"turn_id\":\"01a23843-5a8a-7c30-9675-61a99a8904a3\"}\n  StepStarted {\"event_type\":\"StepStarted\"}\n  StepFailed {\"event_type\":\"StepFailed\",\"failure_code\":\"PROGRAM_FAILED\",\"output_ref\":\"80e008bb08acb79e3ebcd165bc94ea835baf68968ae61c6435aba49033c0ed16\"}\n  TurnVerifying {\"event_type\":\"TurnVerifying\"}\n  TurnCompleted {\"event_type\":\"TurnCompleted\"}\n  CheckpointStarted {\"base_checkpoint_id\":\"01a23843-5a75-7fe2-94b8-ecfd298bc690\",\"checkpoint_id\":\"01a23843-89f7-7592-b75a-2d116d8f051b\",\"epoch\":38,\"event_type\":\"CheckpointStarted\",\"kind\":\"DELTA\",\"reason\":\"turn_boundary\"}\n  CheckpointCommitted {\"base_checkpoint_id\":\"01a23843-5a75-7fe2-94b8-ecfd298bc690\",\"blobs_written\":0,\"bytes_written\":0,\"cache_hits\":2,\"capture_ms\":12,\"checkpoint_id\":\"01a23843-89f7-7592-b75a-2d116d8f051b\",\"epoch\":38,\"event\n  RouteReevaluated {\"boundary\":\"QUALITY\",\"cache_state\":null,\"chosen\":\"openai/gemini-3.8-flash\",\"current\":\"openai/gemini-3.8-flash\",\"decision\":\"STAY\",\"economics_version\":\"economics-1\",\"event_type\":\"RouteReevaluated\",\"pla\n  AgentNodeTransitioned {\"agent_id\":\"01a2383d-623c-79c1-963e-5c3973ef820c\",\"event_type\":\"AgentNodeTransitioned\",\"from\":\"RUNNING\",\"reason\":\"3 turns without progress\",\"run_id\":\"01a2383d-622e-7680-9257-bc9003e876e3\",\"to\":\"WAITI\n  CapacityTicketReleased {\"event_type\":\"CapacityTicketReleased\",\"holder\":\"run:378c1811-881e-9a15-c19d-ac840d647b7e\",\"reason\":\"RELEASED\",\"ticket_id\":\"t-1\"}",
+      "schema_bytes_per_request": [],
+      "state": "NotRun",
+      "trial": {
+        "agent_ms": 0,
+        "cached_input_tokens": 0,
+        "cold_ms": 0,
+        "input_tokens": 0,
+        "model_calls": 0,
+        "normalized_tool_calls": 0,
+        "output_tokens": 0,
+        "repeat": 0,
+        "task": "validate-percent",
+        "tool_calls": 0,
+        "tool_schema_bytes": 0,
+        "variant": "exec_only",
+        "verified": false
+      }
+    },
+    {
+      "arm": "direct",
+      "error": null,
+      "schema_bytes_per_request": [
+        16095,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 72134,
+        "cached_input_tokens": 41339,
+        "cold_ms": 0,
+        "input_tokens": 70758,
+        "model_calls": 7,
+        "normalized_tool_calls": 1,
+        "output_tokens": 752,
+        "repeat": 0,
+        "task": "validate-age",
+        "tool_calls": 1,
+        "tool_schema_bytes": 124563,
+        "variant": "direct",
+        "verified": true
+      }
+    },
+    {
+      "arm": "procedural",
+      "error": null,
+      "schema_bytes_per_request": [
+        18013,
+        20024,
+        20024,
+        20024
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 46065,
+        "cached_input_tokens": 14764,
+        "cold_ms": 0,
+        "input_tokens": 36594,
+        "model_calls": 4,
+        "normalized_tool_calls": 1,
+        "output_tokens": 608,
+        "repeat": 0,
+        "task": "validate-age",
+        "tool_calls": 1,
+        "tool_schema_bytes": 78085,
+        "variant": "procedural",
+        "verified": true
+      }
+    },
+    {
+      "arm": "exec_only",
+      "error": "modbit-cli [\"task\", \"run\", \"--session\", \"d8ca8f0901bef409dfd559d72f1328a2\", \"--task\", \"12a9eb5367a1b1a6db3de64324a9e8b9\", \"--model\", \"gemini-3.8-flash\", \"--max-turns\", \"40\", \"--wait\"]: run 01a2383e9cec79f1a91619bf77a37ba5 resumed=false endpoint=openai model=gemini-3.8-flash\ntask state=Waiting wait_reason=Approval run_state=Running\n\nVerificationRunRecorded: non-passing checks []\nVerificationRunRecorded: non-passing checks []\nAcceptanceGateEvaluated: {\"candidate_revision\":2,\"event_type\":\"AcceptanceGateEvaluated\",\"gate_ref\":\"e0c7705f466e79e0c967031439a02bfce37304ec277835a49a3ea5b07c65a18c\",\"gate_version\":\"gate-1\",\"human_required\":false,\"independent_review_required\":true,\"missing_evidence\":[\"independent_review\"],\"realized_risk_ref\":\"7171a298a3189d15cf52ffd1f609471a5b963963d2b6ca44257dda259820cb7c\",\"reject_reasons\":[\"a DENY-class diff invariant stands\"],\"required_assurance\":\"GOVERNED\",\"trigger\":\"COMPLETION_RUN\",\"verdict\":\"REJECT\",\"verification_run_id\":\"vr-ad68ad9fb7f90798\"}\nVerificationRunRecorded: non-passing checks []\nlast events:\n  CheckpointCommitted {\"base_checkpoint_id\":\"01a23843-a07c-7e10-beae-29d201d245f7\",\"blobs_written\":0,\"bytes_written\":0,\"cache_hits\":2,\"capture_ms\":12,\"checkpoint_id\":\"01a23843-c380-7a20-926b-a63ac0cabc0e\",\"epoch\":31,\"event\n  TurnPrepared {\"event_type\":\"TurnPrepared\",\"ordinal\":31,\"plan_version\":4,\"run_id\":\"01a2383e-9cec-79f1-a916-19bf77a37ba5\"}\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":null,\"ordinal\":1,\"step_type\":{\"kind\":\"CONTEXT_COMPILE\"},\"turn_id\":\"01a23843-c395-7982-9a00-5155721f2f5a\"}\n  StepStarted {\"event_type\":\"StepStarted\"}\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"79f85d5ff939c79a06770e7b4aa4b9718d12acb9a7ebddd652f52aa56dd3ca03\"}\n  ContextPackCompiled {\"context_pack_id\":\"b6f323cf6be1588b0fa4117afac3490618cc0fc88082c5c5d4950cddb730130e\",\"event_type\":\"ContextPackCompiled\"}\n  ToolProjectionSelected {\"dropped\":[],\"event_type\":\"ToolProjectionSelected\",\"leg_role\":\"solver\",\"max_projection_bytes\":32768,\"mode\":\"exec_only\",\"projected\":[\"plan.update\",\"proc.exec\",\"proc.wait\",\"task.complete\",\"tool.search\"\n  CapabilitySnapshotRecorded {\"event_type\":\"CapabilitySnapshotRecorded\",\"snapshot\":{\"config_generation\":\"d86df14f4a53374348f688d7\",\"config_ref\":\"d86df14f4a53374348f688d7e1ac7484bd50b68b2ae091f46f300a27c7cdefba\",\"epoch\":31,\"execut\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":\"79f85d5ff939c79a06770e7b4aa4b9718d12acb9a7ebddd652f52aa56dd3ca03\",\"ordinal\":2,\"step_type\":{\"kind\":\"MODEL_INVOKE\"},\"turn_id\":\"01a23843-c395-7982-9a00-5155721f\n  StepStarted {\"event_type\":\"StepStarted\"}\n  ModelInvocationStarted {\"event_type\":\"ModelInvocationStarted\",\"model_route\":{\"cache_key\":\"640e414e02fdef0718b27a48824d31a9427042b2da91dd4e9b49eec40b23d288\",\"endpoint\":\"openai\",\"max_output_tokens\":16384,\"model\":\"gemini-3.8-f\n  ModelUsageRecorded {\"cached_input_tokens\":36474,\"event_type\":\"ModelUsageRecorded\",\"input_tokens\":39403,\"output_tokens\":42,\"reported\":true,\"route\":{\"endpoint\":\"openai\",\"kind\":\"open_ai\",\"provider_request_id\":null,\"reason\"\n  ModelInvocationCompleted {\"event_type\":\"ModelInvocationCompleted\",\"requested_actions\":true}\n  RoutingAttemptRecorded {\"attempt\":31,\"cache_write_tokens\":0,\"cached_input_tokens\":36474,\"cost_minor\":null,\"event_type\":\"RoutingAttemptRecorded\",\"input_tokens\":39403,\"latency_ms\":5279,\"outcome\":\"SUCCEEDED\",\"output_tokens\":42\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"9f33625ff5164026caf5292eaad93e5a7f49e4b413bf397472e27622f70d1501\"}\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":null,\"ordinal\":3,\"step_type\":{\"kind\":\"PROCEDURE_RUN\"},\"turn_id\":\"01a23843-c395-7982-9a00-5155721f2f5a\"}\n  StepStarted {\"event_type\":\"StepStarted\"}\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"64aca7e67d0fc28517e5a5e049f40e820639811b10de09bcc67d57f143519125\"}\n  TurnVerifying {\"event_type\":\"TurnVerifying\"}\n  TurnCompleted {\"event_type\":\"TurnCompleted\"}\n  CheckpointStarted {\"base_checkpoint_id\":\"01a23843-c380-7a20-926b-a63ac0cabc0e\",\"checkpoint_id\":\"01a23844-2674-72f2-8063-59ec549e01fd\",\"epoch\":32,\"event_type\":\"CheckpointStarted\",\"kind\":\"DELTA\",\"reason\":\"turn_boundary\"}\n  CheckpointCommitted {\"base_checkpoint_id\":\"01a23843-c380-7a20-926b-a63ac0cabc0e\",\"blobs_written\":0,\"bytes_written\":0,\"cache_hits\":2,\"capture_ms\":12,\"checkpoint_id\":\"01a23844-2674-72f2-8063-59ec549e01fd\",\"epoch\":32,\"event\n  RouteReevaluated {\"boundary\":\"QUALITY\",\"cache_state\":null,\"chosen\":\"openai/gemini-3.8-flash\",\"current\":\"openai/gemini-3.8-flash\",\"decision\":\"STAY\",\"economics_version\":\"economics-1\",\"event_type\":\"RouteReevaluated\",\"pla\n  AgentNodeTransitioned {\"agent_id\":\"01a2383e-9cfa-7503-96a1-663088798969\",\"event_type\":\"AgentNodeTransitioned\",\"from\":\"RUNNING\",\"reason\":\"3 turns without progress\",\"run_id\":\"01a2383e-9cec-79f1-a916-19bf77a37ba5\",\"to\":\"WAITI\n  CapacityTicketReleased {\"event_type\":\"CapacityTicketReleased\",\"holder\":\"run:12a9eb53-67a1-b1a6-db3d-e64324a9e8b9\",\"reason\":\"RELEASED\",\"ticket_id\":\"t-1\"}",
+      "schema_bytes_per_request": [],
+      "state": "NotRun",
+      "trial": {
+        "agent_ms": 0,
+        "cached_input_tokens": 0,
+        "cold_ms": 0,
+        "input_tokens": 0,
+        "model_calls": 0,
+        "normalized_tool_calls": 0,
+        "output_tokens": 0,
+        "repeat": 0,
+        "task": "validate-age",
+        "tool_calls": 0,
+        "tool_schema_bytes": 0,
+        "variant": "exec_only",
+        "verified": false
+      }
+    },
+    {
+      "arm": "direct",
+      "error": null,
+      "schema_bytes_per_request": [
+        16095,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 47088,
+        "cached_input_tokens": 39300,
+        "cold_ms": 0,
+        "input_tokens": 70524,
+        "model_calls": 8,
+        "normalized_tool_calls": 1,
+        "output_tokens": 1084,
+        "repeat": 0,
+        "task": "mutable-default-append-item",
+        "tool_calls": 1,
+        "tool_schema_bytes": 142641,
+        "variant": "direct",
+        "verified": true
+      }
+    },
+    {
+      "arm": "procedural",
+      "error": null,
+      "schema_bytes_per_request": [
+        18013,
+        18013,
+        18013,
+        18013,
+        18013,
+        20024,
+        20024,
+        20024
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 46421,
+        "cached_input_tokens": 36099,
+        "cold_ms": 0,
+        "input_tokens": 73729,
+        "model_calls": 8,
+        "normalized_tool_calls": 1,
+        "output_tokens": 771,
+        "repeat": 0,
+        "task": "mutable-default-append-item",
+        "tool_calls": 1,
+        "tool_schema_bytes": 150137,
+        "variant": "procedural",
+        "verified": true
+      }
+    },
+    {
+      "arm": "exec_only",
+      "error": "modbit-cli [\"task\", \"run\", \"--session\", \"ed32a99521f77ecfcb4b3d6299a74dd6\", \"--task\", \"4269b20a55fe28c1f1f82186860f9a1f\", \"--model\", \"gemini-3.8-flash\", \"--max-turns\", \"40\", \"--wait\"]: run 01a2384064167422adb707a0a1eaa5a7 resumed=false endpoint=openai model=gemini-3.8-flash\ntask state=Waiting wait_reason=Approval run_state=Running\n\nVerificationRunRecorded: non-passing checks []\nVerificationRunRecorded: non-passing checks []\nAcceptanceGateEvaluated: {\"candidate_revision\":2,\"event_type\":\"AcceptanceGateEvaluated\",\"gate_ref\":\"c2c140a0bcb23a3374ca938107db1eccfd3b8a7885468577c7a17125fa2ea41d\",\"gate_version\":\"gate-1\",\"human_required\":false,\"independent_review_required\":true,\"missing_evidence\":[\"independent_review\"],\"realized_risk_ref\":\"8cd97d11cf8c56db2f4bb40df521997a114aae264af7c0ec54a3c977e7005271\",\"reject_reasons\":[\"a DENY-class diff invariant stands\"],\"required_assurance\":\"GOVERNED\",\"trigger\":\"COMPLETION_RUN\",\"verdict\":\"REJECT\",\"verification_run_id\":\"vr-c0e5e1b5f24a1c32\"}\nlast events:\n  CheckpointStarted {\"base_checkpoint_id\":\"01a23848-1a57-7e61-a847-a46fa4dc3dc2\",\"checkpoint_id\":\"01a23848-2765-79c2-a724-db3f057a8ff2\",\"epoch\":40,\"event_type\":\"CheckpointStarted\",\"kind\":\"DELTA\",\"reason\":\"turn_boundary\"}\n  CheckpointCommitted {\"base_checkpoint_id\":\"01a23848-1a57-7e61-a847-a46fa4dc3dc2\",\"blobs_written\":0,\"bytes_written\":0,\"cache_hits\":2,\"capture_ms\":11,\"checkpoint_id\":\"01a23848-2765-79c2-a724-db3f057a8ff2\",\"epoch\":40,\"event\n  TurnPrepared {\"event_type\":\"TurnPrepared\",\"ordinal\":40,\"plan_version\":3,\"run_id\":\"01a23840-6416-7422-adb7-07a0a1eaa5a7\"}\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":null,\"ordinal\":1,\"step_type\":{\"kind\":\"CONTEXT_COMPILE\"},\"turn_id\":\"01a23848-277a-7913-95bf-d0a41a8c013d\"}\n  StepStarted {\"event_type\":\"StepStarted\"}\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"3fb8d6117b55bdcc74c66ee4d37bc064d5911777cfb5a45ba1b61f112db53473\"}\n  ContextPackCompiled {\"context_pack_id\":\"d40a55e6dcbe1525ea390834bb589d2842c1a99439785b1ea8d4ea944b327f29\",\"event_type\":\"ContextPackCompiled\"}\n  ToolProjectionSelected {\"dropped\":[],\"event_type\":\"ToolProjectionSelected\",\"leg_role\":\"solver\",\"max_projection_bytes\":32768,\"mode\":\"exec_only\",\"projected\":[\"plan.update\",\"proc.exec\",\"proc.wait\",\"task.complete\",\"tool.search\"\n  CapabilitySnapshotRecorded {\"event_type\":\"CapabilitySnapshotRecorded\",\"snapshot\":{\"config_generation\":\"d86df14f4a53374348f688d7\",\"config_ref\":\"d86df14f4a53374348f688d7e1ac7484bd50b68b2ae091f46f300a27c7cdefba\",\"epoch\":40,\"execut\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":\"3fb8d6117b55bdcc74c66ee4d37bc064d5911777cfb5a45ba1b61f112db53473\",\"ordinal\":2,\"step_type\":{\"kind\":\"MODEL_INVOKE\"},\"turn_id\":\"01a23848-277a-7913-95bf-d0a41a8c\n  StepStarted {\"event_type\":\"StepStarted\"}\n  ModelInvocationStarted {\"event_type\":\"ModelInvocationStarted\",\"model_route\":{\"cache_key\":\"640e414e02fdef0718b27a48824d31a9427042b2da91dd4e9b49eec40b23d288\",\"endpoint\":\"openai\",\"max_output_tokens\":16384,\"model\":\"gemini-3.8-f\n  ModelUsageRecorded {\"cached_input_tokens\":69300,\"event_type\":\"ModelUsageRecorded\",\"input_tokens\":74019,\"output_tokens\":240,\"reported\":true,\"route\":{\"endpoint\":\"openai\",\"kind\":\"open_ai\",\"provider_request_id\":null,\"reason\n  ModelInvocationCompleted {\"event_type\":\"ModelInvocationCompleted\",\"requested_actions\":true}\n  RoutingAttemptRecorded {\"attempt\":40,\"cache_write_tokens\":0,\"cached_input_tokens\":69300,\"cost_minor\":null,\"event_type\":\"RoutingAttemptRecorded\",\"input_tokens\":74019,\"latency_ms\":5185,\"outcome\":\"SUCCEEDED\",\"output_tokens\":24\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"6d3dc17f41dec4fc4a41023f8f30358e275f830d6f22a890aa38d30a4288c055\"}\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":null,\"ordinal\":3,\"step_type\":{\"kind\":\"SELF_REVIEW\"},\"turn_id\":\"01a23848-277a-7913-95bf-d0a41a8c013d\"}\n  StepStarted {\"event_type\":\"StepStarted\"}\n  StepFailed {\"event_type\":\"StepFailed\",\"failure_code\":\"PROGRAM_RUNNING\",\"output_ref\":\"0f61fcf50d0c27d815533fca116566605e95fb5d56516d1f109aa90e37b5f84b\"}\n  TurnVerifying {\"event_type\":\"TurnVerifying\"}\n  TurnCompleted {\"event_type\":\"TurnCompleted\"}\n  CheckpointStarted {\"base_checkpoint_id\":\"01a23848-2765-79c2-a724-db3f057a8ff2\",\"checkpoint_id\":\"01a23848-3be0-76f2-ba73-091dbd11bec3\",\"epoch\":41,\"event_type\":\"CheckpointStarted\",\"kind\":\"DELTA\",\"reason\":\"turn_boundary\"}\n  CheckpointCommitted {\"base_checkpoint_id\":\"01a23848-2765-79c2-a724-db3f057a8ff2\",\"blobs_written\":0,\"bytes_written\":0,\"cache_hits\":2,\"capture_ms\":11,\"checkpoint_id\":\"01a23848-3be0-76f2-ba73-091dbd11bec3\",\"epoch\":41,\"event\n  AgentNodeTransitioned {\"agent_id\":\"01a23840-6423-7641-bbe3-4441d70c14c9\",\"event_type\":\"AgentNodeTransitioned\",\"from\":\"RUNNING\",\"reason\":\"budget exhausted: max_turns 40/40 (BUDGET_EXHAUSTED)\",\"run_id\":\"01a23840-6416-7422-ad\n  CapacityTicketReleased {\"event_type\":\"CapacityTicketReleased\",\"holder\":\"run:4269b20a-55fe-28c1-f1f8-2186860f9a1f\",\"reason\":\"RELEASED\",\"ticket_id\":\"t-1\"}",
+      "schema_bytes_per_request": [],
+      "state": "NotRun",
+      "trial": {
+        "agent_ms": 0,
+        "cached_input_tokens": 0,
+        "cold_ms": 0,
+        "input_tokens": 0,
+        "model_calls": 0,
+        "normalized_tool_calls": 0,
+        "output_tokens": 0,
+        "repeat": 0,
+        "task": "mutable-default-append-item",
+        "tool_calls": 0,
+        "tool_schema_bytes": 0,
+        "variant": "exec_only",
+        "verified": false
+      }
+    },
+    {
+      "arm": "direct",
+      "error": null,
+      "schema_bytes_per_request": [
+        16095,
+        16095,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 34718,
+        "cached_input_tokens": 36762,
+        "cold_ms": 0,
+        "input_tokens": 71021,
+        "model_calls": 8,
+        "normalized_tool_calls": 1,
+        "output_tokens": 712,
+        "repeat": 0,
+        "task": "mutable-default-add-tag",
+        "tool_calls": 1,
+        "tool_schema_bytes": 140658,
+        "variant": "direct",
+        "verified": true
+      }
+    },
+    {
+      "arm": "procedural",
+      "error": null,
+      "schema_bytes_per_request": [
+        18013,
+        18013,
+        18013,
+        18013,
+        18013,
+        20024,
+        20024,
+        20024
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 27509,
+        "cached_input_tokens": 31903,
+        "cold_ms": 0,
+        "input_tokens": 68533,
+        "model_calls": 8,
+        "normalized_tool_calls": 1,
+        "output_tokens": 668,
+        "repeat": 0,
+        "task": "mutable-default-add-tag",
+        "tool_calls": 1,
+        "tool_schema_bytes": 150137,
+        "variant": "procedural",
+        "verified": true
+      }
+    },
+    {
+      "arm": "exec_only",
+      "error": null,
+      "schema_bytes_per_request": [
+        8115,
+        8115,
+        8115,
+        8115,
+        8517,
+        8517,
+        8517
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 32187,
+        "cached_input_tokens": 15679,
+        "cold_ms": 0,
+        "input_tokens": 43515,
+        "model_calls": 7,
+        "normalized_tool_calls": 1,
+        "output_tokens": 803,
+        "repeat": 0,
+        "task": "mutable-default-add-tag",
+        "tool_calls": 1,
+        "tool_schema_bytes": 58011,
+        "variant": "exec_only",
+        "verified": true
+      }
+    },
+    {
+      "arm": "direct",
+      "error": null,
+      "schema_bytes_per_request": [
+        16095,
+        18078,
+        18078,
+        18078
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 16378,
+        "cached_input_tokens": 12679,
+        "cold_ms": 0,
+        "input_tokens": 32316,
+        "model_calls": 4,
+        "normalized_tool_calls": 1,
+        "output_tokens": 504,
+        "repeat": 0,
+        "task": "mutable-default-collect",
+        "tool_calls": 1,
+        "tool_schema_bytes": 70329,
+        "variant": "direct",
+        "verified": true
+      }
+    },
+    {
+      "arm": "procedural",
+      "error": null,
+      "schema_bytes_per_request": [
+        18013,
+        20024,
+        20024,
+        20024,
+        20024,
+        20024,
+        20024,
+        20024,
+        20024
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 52973,
+        "cached_input_tokens": 57354,
+        "cold_ms": 0,
+        "input_tokens": 90198,
+        "model_calls": 9,
+        "normalized_tool_calls": 1,
+        "output_tokens": 1039,
+        "repeat": 0,
+        "task": "mutable-default-collect",
+        "tool_calls": 1,
+        "tool_schema_bytes": 178205,
+        "variant": "procedural",
+        "verified": true
+      }
+    },
+    {
+      "arm": "exec_only",
+      "error": "modbit-cli [\"task\", \"run\", \"--session\", \"74d9d163fbc80c0a8799eb00b108271f\", \"--task\", \"16094a86a30f1490d998d908f3a46ea6\", \"--model\", \"gemini-3.8-flash\", \"--max-turns\", \"40\", \"--wait\"]: run 01a238443dec77229858301fc63e517d resumed=false endpoint=openai model=gemini-3.8-flash\ntask state=Waiting wait_reason=Approval run_state=Running\n\nVerificationRunRecorded: non-passing checks []\nVerificationRunRecorded: non-passing checks []\nAcceptanceGateEvaluated: {\"candidate_revision\":2,\"event_type\":\"AcceptanceGateEvaluated\",\"gate_ref\":\"6d06ae851efb3ec47382287e5126c6a3722e0a14bfcbfed3bf82912195a5fd50\",\"gate_version\":\"gate-1\",\"human_required\":false,\"independent_review_required\":true,\"missing_evidence\":[\"independent_review\"],\"realized_risk_ref\":\"661163a17cbd75a9fbc8bf619e315be77eddb7aee4ec3fd3a590b224e051a238\",\"reject_reasons\":[\"a DENY-class diff invariant stands\"],\"required_assurance\":\"GOVERNED\",\"trigger\":\"COMPLETION_RUN\",\"verdict\":\"REJECT\",\"verification_run_id\":\"vr-ee01164718f27d67\"}\nlast events:\n  ToolProjectionSelected {\"dropped\":[],\"event_type\":\"ToolProjectionSelected\",\"leg_role\":\"solver\",\"max_projection_bytes\":32768,\"mode\":\"exec_only\",\"projected\":[\"plan.update\",\"proc.exec\",\"proc.wait\",\"task.complete\",\"tool.search\"\n  CapabilitySnapshotRecorded {\"event_type\":\"CapabilitySnapshotRecorded\",\"snapshot\":{\"config_generation\":\"d86df14f4a53374348f688d7\",\"config_ref\":\"d86df14f4a53374348f688d7e1ac7484bd50b68b2ae091f46f300a27c7cdefba\",\"epoch\":40,\"execut\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":\"83507165124e31870c7ce57b92ab4c52e691d368443565fbbd82365c308312c7\",\"ordinal\":2,\"step_type\":{\"kind\":\"MODEL_INVOKE\"},\"turn_id\":\"01a23849-27ec-74f2-8e06-574dc350\n  StepStarted {\"event_type\":\"StepStarted\"}\n  ModelInvocationStarted {\"event_type\":\"ModelInvocationStarted\",\"model_route\":{\"cache_key\":\"640e414e02fdef0718b27a48824d31a9427042b2da91dd4e9b49eec40b23d288\",\"endpoint\":\"openai\",\"max_output_tokens\":16384,\"model\":\"gemini-3.8-f\n  ModelUsageRecorded {\"cached_input_tokens\":47804,\"event_type\":\"ModelUsageRecorded\",\"input_tokens\":51892,\"output_tokens\":66,\"reported\":true,\"route\":{\"endpoint\":\"openai\",\"kind\":\"open_ai\",\"provider_request_id\":null,\"reason\"\n  ModelInvocationCompleted {\"event_type\":\"ModelInvocationCompleted\",\"requested_actions\":true}\n  RoutingAttemptRecorded {\"attempt\":40,\"cache_write_tokens\":0,\"cached_input_tokens\":47804,\"cost_minor\":null,\"event_type\":\"RoutingAttemptRecorded\",\"input_tokens\":51892,\"latency_ms\":7127,\"outcome\":\"SUCCEEDED\",\"output_tokens\":66\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"9bca9d80b5e682f964f918d88a33ed640b479734b5fc2d8db9793bac405f8e97\"}\n  ProgramStarted {\"bindings\":[\"browser.scroll\",\"change.apply\",\"change.batch\",\"context.pack\",\"forge.pr.comments.read\",\"forge.pr.diff\",\"forge.pr.read\",\"fs.glob\",\"fs.list\",\"fs.read\",\"fs.stat\",\"memory.query\",\"search.exact\n  ToolCallProposed {\"arguments_hash\":\"db5c0759ec3117f2cdbf233d6069213726ee9ad54557d289895336d5ea79ddf0\",\"arguments_ref\":\"db5c0759ec3117f2cdbf233d6069213726ee9ad54557d289895336d5ea79ddf0\",\"call_id\":\"call_4290410748284583\n  ToolCallValidated {\"event_type\":\"ToolCallValidated\"}\n  ToolCallPolicyDecision {\"allowed\":true,\"approval_required\":false,\"authorization\":{\"epoch\":40,\"snapshot_hash\":\"c352d0698ca534e692895e2510e79cd32dabdf18465c82aaa20c4edb4aa237ed\"},\"decision\":\"local_trusted:reversiblewrite\",\"ev\n  ToolCallDispatched {\"event_type\":\"ToolCallDispatched\"}\n  ToolCallSucceeded {\"event_type\":\"ToolCallSucceeded\",\"result_ref\":\"e5103c7cf996fe6ea2ef10e358bbb270e7e3537b3bf08152cb3c3dda682d123e\"}\n  ProgramEnded {\"budget_exhausted\":null,\"elapsed_ms\":59,\"event_type\":\"ProgramEnded\",\"handle\":\"call_4290410748284583693\",\"interrupt_polls\":1,\"outcome_ref\":\"cfe2a5105a5e2beda940ab2270f63c5c37c308f862be3a79ca81aa7f38eb\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":null,\"ordinal\":3,\"step_type\":{\"kind\":\"PROCEDURE_RUN\"},\"turn_id\":\"01a23849-27ec-74f2-8e06-574dc350aaa2\"}\n  StepStarted {\"event_type\":\"StepStarted\"}\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"7d06d73496bedfd07e484f6aa66e6f98ce52f27bf75488309b6b121e953b30b6\"}\n  TurnVerifying {\"event_type\":\"TurnVerifying\"}\n  TurnCompleted {\"event_type\":\"TurnCompleted\"}\n  CheckpointStarted {\"base_checkpoint_id\":\"01a23849-27d6-7ee1-aa01-ec44800b0a32\",\"checkpoint_id\":\"01a23849-4426-7da2-a6a7-b96deb58ff32\",\"epoch\":41,\"event_type\":\"CheckpointStarted\",\"kind\":\"DELTA\",\"reason\":\"turn_boundary\"}\n  CheckpointCommitted {\"base_checkpoint_id\":\"01a23849-27d6-7ee1-aa01-ec44800b0a32\",\"blobs_written\":0,\"bytes_written\":0,\"cache_hits\":2,\"capture_ms\":11,\"checkpoint_id\":\"01a23849-4426-7da2-a6a7-b96deb58ff32\",\"epoch\":41,\"event\n  AgentNodeTransitioned {\"agent_id\":\"01a23844-3dfa-7ac0-8325-2d5ab82fede6\",\"event_type\":\"AgentNodeTransitioned\",\"from\":\"RUNNING\",\"reason\":\"budget exhausted: max_turns 40/40 (BUDGET_EXHAUSTED)\",\"run_id\":\"01a23844-3dec-7722-98\n  CapacityTicketReleased {\"event_type\":\"CapacityTicketReleased\",\"holder\":\"run:16094a86-a30f-1490-d998-d908f3a46ea6\",\"reason\":\"RELEASED\",\"ticket_id\":\"t-1\"}",
+      "schema_bytes_per_request": [],
+      "state": "NotRun",
+      "trial": {
+        "agent_ms": 0,
+        "cached_input_tokens": 0,
+        "cold_ms": 0,
+        "input_tokens": 0,
+        "model_calls": 0,
+        "normalized_tool_calls": 0,
+        "output_tokens": 0,
+        "repeat": 0,
+        "task": "mutable-default-collect",
+        "tool_calls": 0,
+        "tool_schema_bytes": 0,
+        "variant": "exec_only",
+        "verified": false
+      }
+    },
+    {
+      "arm": "direct",
+      "error": null,
+      "schema_bytes_per_request": [
+        16095,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 46867,
+        "cached_input_tokens": 40214,
+        "cold_ms": 0,
+        "input_tokens": 75026,
+        "model_calls": 8,
+        "normalized_tool_calls": 1,
+        "output_tokens": 1334,
+        "repeat": 0,
+        "task": "config-tax-rate-key",
+        "tool_calls": 1,
+        "tool_schema_bytes": 142641,
+        "variant": "direct",
+        "verified": true
+      }
+    },
+    {
+      "arm": "procedural",
+      "error": null,
+      "schema_bytes_per_request": [
+        18013,
+        18013,
+        20024,
+        20024,
+        20024,
+        20024,
+        20024
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 33746,
+        "cached_input_tokens": 29249,
+        "cold_ms": 0,
+        "input_tokens": 64261,
+        "model_calls": 7,
+        "normalized_tool_calls": 1,
+        "output_tokens": 761,
+        "repeat": 0,
+        "task": "config-tax-rate-key",
+        "tool_calls": 1,
+        "tool_schema_bytes": 136146,
+        "variant": "procedural",
+        "verified": true
+      }
+    },
+    {
+      "arm": "exec_only",
+      "error": null,
+      "schema_bytes_per_request": [
+        8115,
+        8517,
+        8517,
+        8517,
+        8517
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 22620,
+        "cached_input_tokens": 9474,
+        "cold_ms": 0,
+        "input_tokens": 30298,
+        "model_calls": 5,
+        "normalized_tool_calls": 1,
+        "output_tokens": 838,
+        "repeat": 0,
+        "task": "config-tax-rate-key",
+        "tool_calls": 1,
+        "tool_schema_bytes": 42183,
+        "variant": "exec_only",
+        "verified": true
+      }
+    },
+    {
+      "arm": "direct",
+      "error": null,
+      "schema_bytes_per_request": [
+        16095,
+        18078,
+        18078,
+        18078,
+        18078
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 18566,
+        "cached_input_tokens": 23773,
+        "cold_ms": 0,
+        "input_tokens": 39918,
+        "model_calls": 5,
+        "normalized_tool_calls": 1,
+        "output_tokens": 602,
+        "repeat": 0,
+        "task": "config-retries-count",
+        "tool_calls": 1,
+        "tool_schema_bytes": 88407,
+        "variant": "direct",
+        "verified": true
+      }
+    },
+    {
+      "arm": "procedural",
+      "error": null,
+      "schema_bytes_per_request": [
+        18013,
+        18013,
+        20024,
+        20024,
+        20024,
+        20024,
+        20024,
+        20024,
+        20024
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 45181,
+        "cached_input_tokens": 50513,
+        "cold_ms": 0,
+        "input_tokens": 89629,
+        "model_calls": 9,
+        "normalized_tool_calls": 1,
+        "output_tokens": 1117,
+        "repeat": 0,
+        "task": "config-retries-count",
+        "tool_calls": 1,
+        "tool_schema_bytes": 176194,
+        "variant": "procedural",
+        "verified": true
+      }
+    },
+    {
+      "arm": "exec_only",
+      "error": "modbit-cli [\"task\", \"run\", \"--session\", \"b7373f44f5470250c5026e209e5d2037\", \"--task\", \"c67fb49dfadca68bb42422c6e14ae17d\", \"--model\", \"gemini-3.8-flash\", \"--max-turns\", \"40\", \"--wait\"]: run 01a23845bb4e7c9383e4bab6b73c7c9d resumed=false endpoint=openai model=gemini-3.8-flash\ntask state=Waiting wait_reason=Approval run_state=Running\n\nVerificationRunRecorded: non-passing checks []\nVerificationRunRecorded: non-passing checks []\nAcceptanceGateEvaluated: {\"candidate_revision\":2,\"event_type\":\"AcceptanceGateEvaluated\",\"gate_ref\":\"a11a4ef1f9ad69d90317b091197dc5b3d4f0d4ae22049b6b174702dfb50af87b\",\"gate_version\":\"gate-1\",\"human_required\":false,\"independent_review_required\":true,\"missing_evidence\":[\"independent_review\"],\"realized_risk_ref\":\"5c0ceee216fa98e26c7fe9147af6c0cbba0bc54fc761c914894cdfebfd2f7351\",\"reject_reasons\":[\"a DENY-class diff invariant stands\"],\"required_assurance\":\"GOVERNED\",\"trigger\":\"COMPLETION_RUN\",\"verdict\":\"REJECT\",\"verification_run_id\":\"vr-03073fdbfc7977fc\"}\nlast events:\n  CheckpointStarted {\"base_checkpoint_id\":\"01a2384d-4bbd-7943-91bf-16e90dd9e800\",\"checkpoint_id\":\"01a2384d-69d9-7431-8537-1b1416bf7bb1\",\"epoch\":40,\"event_type\":\"CheckpointStarted\",\"kind\":\"DELTA\",\"reason\":\"turn_boundary\"}\n  CheckpointCommitted {\"base_checkpoint_id\":\"01a2384d-4bbd-7943-91bf-16e90dd9e800\",\"blobs_written\":0,\"bytes_written\":0,\"cache_hits\":2,\"capture_ms\":10,\"checkpoint_id\":\"01a2384d-69d9-7431-8537-1b1416bf7bb1\",\"epoch\":40,\"event\n  TurnPrepared {\"event_type\":\"TurnPrepared\",\"ordinal\":40,\"plan_version\":2,\"run_id\":\"01a23845-bb4e-7c93-83e4-bab6b73c7c9d\"}\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":null,\"ordinal\":1,\"step_type\":{\"kind\":\"CONTEXT_COMPILE\"},\"turn_id\":\"01a2384d-69ee-7ab2-9521-2f93ba391ad3\"}\n  StepStarted {\"event_type\":\"StepStarted\"}\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"6093cb4bffcfcd6fb4b054c7dac19d07472c092b671d64f0c149018ff12abec2\"}\n  ContextPackCompiled {\"context_pack_id\":\"4bcfea19608ada59f6a30f1c18b64bf7be00e6297c671c22d4338a42e4aa2f5a\",\"event_type\":\"ContextPackCompiled\"}\n  ToolProjectionSelected {\"dropped\":[],\"event_type\":\"ToolProjectionSelected\",\"leg_role\":\"solver\",\"max_projection_bytes\":32768,\"mode\":\"exec_only\",\"projected\":[\"plan.update\",\"proc.exec\",\"proc.wait\",\"repair.attempt\",\"task.comple\n  CapabilitySnapshotRecorded {\"event_type\":\"CapabilitySnapshotRecorded\",\"snapshot\":{\"config_generation\":\"d86df14f4a53374348f688d7\",\"config_ref\":\"d86df14f4a53374348f688d7e1ac7484bd50b68b2ae091f46f300a27c7cdefba\",\"epoch\":40,\"execut\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":\"6093cb4bffcfcd6fb4b054c7dac19d07472c092b671d64f0c149018ff12abec2\",\"ordinal\":2,\"step_type\":{\"kind\":\"MODEL_INVOKE\"},\"turn_id\":\"01a2384d-69ee-7ab2-9521-2f93ba39\n  StepStarted {\"event_type\":\"StepStarted\"}\n  ModelInvocationStarted {\"event_type\":\"ModelInvocationStarted\",\"model_route\":{\"cache_key\":\"77ee77242a4a9f145e978766b5a3a7585c04b3a93383c46b93700825f7131632\",\"endpoint\":\"openai\",\"max_output_tokens\":16384,\"model\":\"gemini-3.8-f\n  ModelUsageRecorded {\"cached_input_tokens\":48126,\"event_type\":\"ModelUsageRecorded\",\"input_tokens\":51858,\"output_tokens\":32,\"reported\":true,\"route\":{\"endpoint\":\"openai\",\"kind\":\"open_ai\",\"provider_request_id\":null,\"reason\"\n  ModelInvocationCompleted {\"event_type\":\"ModelInvocationCompleted\",\"requested_actions\":true}\n  RoutingAttemptRecorded {\"attempt\":40,\"cache_write_tokens\":0,\"cached_input_tokens\":48126,\"cost_minor\":null,\"event_type\":\"RoutingAttemptRecorded\",\"input_tokens\":51858,\"latency_ms\":9019,\"outcome\":\"SUCCEEDED\",\"output_tokens\":32\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"6a9d173422c805f477980fa1fe1f6eb0a871231aa91542c45a9a7f67108eb7fa\"}\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":null,\"ordinal\":3,\"step_type\":{\"kind\":\"PROCEDURE_RUN\"},\"turn_id\":\"01a2384d-69ee-7ab2-9521-2f93ba391ad3\"}\n  StepStarted {\"event_type\":\"StepStarted\"}\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"6133b815ab89c389f1d35954829ec0f55b96522f8904af471794320a2b5f4eb2\"}\n  TurnVerifying {\"event_type\":\"TurnVerifying\"}\n  TurnCompleted {\"event_type\":\"TurnCompleted\"}\n  CheckpointStarted {\"base_checkpoint_id\":\"01a2384d-69d9-7431-8537-1b1416bf7bb1\",\"checkpoint_id\":\"01a2384e-77ad-7bb2-a2ab-40f0a58a9886\",\"epoch\":41,\"event_type\":\"CheckpointStarted\",\"kind\":\"DELTA\",\"reason\":\"turn_boundary\"}\n  CheckpointCommitted {\"base_checkpoint_id\":\"01a2384d-69d9-7431-8537-1b1416bf7bb1\",\"blobs_written\":0,\"bytes_written\":0,\"cache_hits\":2,\"capture_ms\":11,\"checkpoint_id\":\"01a2384e-77ad-7bb2-a2ab-40f0a58a9886\",\"epoch\":41,\"event\n  AgentNodeTransitioned {\"agent_id\":\"01a23845-bb5c-74e1-93ad-b0d1ae024196\",\"event_type\":\"AgentNodeTransitioned\",\"from\":\"RUNNING\",\"reason\":\"budget exhausted: max_turns 40/40 (BUDGET_EXHAUSTED)\",\"run_id\":\"01a23845-bb4e-7c93-83\n  CapacityTicketReleased {\"event_type\":\"CapacityTicketReleased\",\"holder\":\"run:c67fb49d-fadc-a68b-b424-22c6e14ae17d\",\"reason\":\"RELEASED\",\"ticket_id\":\"t-1\"}",
+      "schema_bytes_per_request": [],
+      "state": "NotRun",
+      "trial": {
+        "agent_ms": 0,
+        "cached_input_tokens": 0,
+        "cold_ms": 0,
+        "input_tokens": 0,
+        "model_calls": 0,
+        "normalized_tool_calls": 0,
+        "output_tokens": 0,
+        "repeat": 0,
+        "task": "config-retries-count",
+        "tool_calls": 0,
+        "tool_schema_bytes": 0,
+        "variant": "exec_only",
+        "verified": false
+      }
+    },
+    {
+      "arm": "direct",
+      "error": null,
+      "schema_bytes_per_request": [
+        16095,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 54412,
+        "cached_input_tokens": 72022,
+        "cold_ms": 0,
+        "input_tokens": 102605,
+        "model_calls": 10,
+        "normalized_tool_calls": 1,
+        "output_tokens": 1614,
+        "repeat": 0,
+        "task": "config-timeout-units",
+        "tool_calls": 1,
+        "tool_schema_bytes": 178797,
+        "variant": "direct",
+        "verified": true
+      }
+    },
+    {
+      "arm": "procedural",
+      "error": null,
+      "schema_bytes_per_request": [
+        18013,
+        18013,
+        20024,
+        20024,
+        20024,
+        20024
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 40271,
+        "cached_input_tokens": 23130,
+        "cold_ms": 0,
+        "input_tokens": 54482,
+        "model_calls": 6,
+        "normalized_tool_calls": 1,
+        "output_tokens": 833,
+        "repeat": 0,
+        "task": "config-timeout-units",
+        "tool_calls": 1,
+        "tool_schema_bytes": 116122,
+        "variant": "procedural",
+        "verified": true
+      }
+    },
+    {
+      "arm": "exec_only",
+      "error": "modbit-cli [\"task\", \"run\", \"--session\", \"39c7cc2c35d17a06c26ceaa08b2cbe32\", \"--task\", \"9b988debd7f27041bbefcd9d79fea235\", \"--model\", \"gemini-3.8-flash\", \"--max-turns\", \"40\", \"--wait\"]: run 01a23847aa5779f2a461cd024c83250e resumed=false endpoint=openai model=gemini-3.8-flash\ntask state=Waiting wait_reason=Approval run_state=Running\n\nVerificationRunRecorded: non-passing checks []\nVerificationRunRecorded: non-passing checks []\nAcceptanceGateEvaluated: {\"candidate_revision\":2,\"event_type\":\"AcceptanceGateEvaluated\",\"gate_ref\":\"7ffa19238e160108424e75b3ab5aaff081402905e5b789d7fbe07fd7b4c47cd8\",\"gate_version\":\"gate-1\",\"human_required\":false,\"independent_review_required\":true,\"missing_evidence\":[\"independent_review\"],\"realized_risk_ref\":\"d6d5fbc445a4b063db2a358cfe74583bd3381a4767d1050c16bc942f54827b17\",\"reject_reasons\":[\"a DENY-class diff invariant stands\"],\"required_assurance\":\"GOVERNED\",\"trigger\":\"COMPLETION_RUN\",\"verdict\":\"REJECT\",\"verification_run_id\":\"vr-cac94b892d878b42\"}\nVerificationRunRecorded: non-passing checks []\nlast events:\n  StepFailed {\"event_type\":\"StepFailed\",\"failure_code\":\"PROGRAM_RUNNING\",\"output_ref\":\"7e7cda0955a313ff2b7398c12d3c4b3ccca95f7f3a395915cd8e529ec3d2e865\"}\n  TurnVerifying {\"event_type\":\"TurnVerifying\"}\n  TurnCompleted {\"event_type\":\"TurnCompleted\"}\n  CheckpointStarted {\"base_checkpoint_id\":null,\"checkpoint_id\":\"01a2384d-f75e-75f3-a849-3e3471d7b8c7\",\"epoch\":37,\"event_type\":\"CheckpointStarted\",\"kind\":\"BASELINE\",\"reason\":\"turn_boundary\"}\n  CheckpointCommitted {\"base_checkpoint_id\":null,\"blobs_written\":0,\"bytes_written\":0,\"cache_hits\":1,\"capture_ms\":11,\"checkpoint_id\":\"01a2384d-f75e-75f3-a849-3e3471d7b8c7\",\"epoch\":37,\"event_offset\":962,\"event_type\":\"Checkpo\n  TurnPrepared {\"event_type\":\"TurnPrepared\",\"ordinal\":37,\"plan_version\":4,\"run_id\":\"01a23847-aa57-79f2-a461-cd024c83250e\"}\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":null,\"ordinal\":1,\"step_type\":{\"kind\":\"CONTEXT_COMPILE\"},\"turn_id\":\"01a2384d-f772-7bf2-acdc-6fabc2855456\"}\n  StepStarted {\"event_type\":\"StepStarted\"}\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"6d75001be12008a577c340787884e980afc1a44b029175ee908d2036b2d153f6\"}\n  ContextPackCompiled {\"context_pack_id\":\"d8b54843cf2a84568700459e267806cd9a76158f7248ccbd584e36286d1dd467\",\"event_type\":\"ContextPackCompiled\"}\n  ToolProjectionSelected {\"dropped\":[],\"event_type\":\"ToolProjectionSelected\",\"leg_role\":\"solver\",\"max_projection_bytes\":32768,\"mode\":\"exec_only\",\"projected\":[\"plan.update\",\"proc.exec\",\"proc.wait\",\"task.complete\",\"tool.search\"\n  CapabilitySnapshotRecorded {\"event_type\":\"CapabilitySnapshotRecorded\",\"snapshot\":{\"config_generation\":\"d86df14f4a53374348f688d7\",\"config_ref\":\"d86df14f4a53374348f688d7e1ac7484bd50b68b2ae091f46f300a27c7cdefba\",\"epoch\":37,\"execut\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":\"6d75001be12008a577c340787884e980afc1a44b029175ee908d2036b2d153f6\",\"ordinal\":2,\"step_type\":{\"kind\":\"MODEL_INVOKE\"},\"turn_id\":\"01a2384d-f772-7bf2-acdc-6fabc285\n  StepStarted {\"event_type\":\"StepStarted\"}\n  ModelInvocationStarted {\"event_type\":\"ModelInvocationStarted\",\"model_route\":{\"cache_key\":\"1b4c640baf286981aa4d6784b4ebd8562436087ae1bf2c43d6e72832531345eb\",\"endpoint\":\"openai\",\"max_output_tokens\":16384,\"model\":\"gemini-3.8-f\n  ModelUsageRecorded {\"cached_input_tokens\":55878,\"event_type\":\"ModelUsageRecorded\",\"input_tokens\":67828,\"output_tokens\":70,\"reported\":true,\"route\":{\"endpoint\":\"openai\",\"kind\":\"open_ai\",\"provider_request_id\":null,\"reason\"\n  ModelInvocationCompleted {\"event_type\":\"ModelInvocationCompleted\",\"requested_actions\":true}\n  RoutingAttemptRecorded {\"attempt\":37,\"cache_write_tokens\":0,\"cached_input_tokens\":55878,\"cost_minor\":null,\"event_type\":\"RoutingAttemptRecorded\",\"input_tokens\":67828,\"latency_ms\":10415,\"outcome\":\"SUCCEEDED\",\"output_tokens\":7\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"b6a095d055fa56af6d05d85ec3ee44a38599be736a67752f042a8430ddddf00e\"}\n  UserQuestionAsked {\"allow_free_text\":false,\"call_id\":\"call_10764607511059424583\",\"event_type\":\"UserQuestionAsked\",\"flags\":[],\"options\":[{\"id\":\"cancel\",\"label\":\"Cancel / Do not proceed\"},{\"id\":\"proceed\",\"label\":\"Proceed\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":null,\"ordinal\":3,\"step_type\":{\"kind\":\"USER_QUESTION\"},\"turn_id\":\"01a2384d-f772-7bf2-acdc-6fabc2855456\"}\n  StepStarted {\"event_type\":\"StepStarted\"}\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"3e85bae40eaba51ba7afc00cc750320f25661885be53c45b6c55fa7c600bb54b\"}\n  AgentNodeTransitioned {\"agent_id\":\"01a23847-aa64-7ff3-a76c-079274349e93\",\"event_type\":\"AgentNodeTransitioned\",\"from\":\"RUNNING\",\"reason\":\"question q-call10764607511059424583 pending\",\"run_id\":\"01a23847-aa57-79f2-a461-cd024c\n  CapacityTicketReleased {\"event_type\":\"CapacityTicketReleased\",\"holder\":\"run:9b988deb-d7f2-7041-bbef-cd9d79fea235\",\"reason\":\"RELEASED\",\"ticket_id\":\"t-1\"}",
+      "schema_bytes_per_request": [],
+      "state": "NotRun",
+      "trial": {
+        "agent_ms": 0,
+        "cached_input_tokens": 0,
+        "cold_ms": 0,
+        "input_tokens": 0,
+        "model_calls": 0,
+        "normalized_tool_calls": 0,
+        "output_tokens": 0,
+        "repeat": 0,
+        "task": "config-timeout-units",
+        "tool_calls": 0,
+        "tool_schema_bytes": 0,
+        "variant": "exec_only",
+        "verified": false
+      }
+    },
+    {
+      "arm": "direct",
+      "error": null,
+      "schema_bytes_per_request": [
+        16095,
+        16095,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 31952,
+        "cached_input_tokens": 42157,
+        "cold_ms": 0,
+        "input_tokens": 71680,
+        "model_calls": 8,
+        "normalized_tool_calls": 1,
+        "output_tokens": 759,
+        "repeat": 0,
+        "task": "sort-top-scores",
+        "tool_calls": 1,
+        "tool_schema_bytes": 140658,
+        "variant": "direct",
+        "verified": true
+      }
+    },
+    {
+      "arm": "procedural",
+      "error": null,
+      "schema_bytes_per_request": [
+        18013,
+        20024,
+        20024,
+        20024,
+        20024,
+        20024,
+        20024,
+        20024,
+        20024
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 36505,
+        "cached_input_tokens": 56155,
+        "cold_ms": 0,
+        "input_tokens": 85096,
+        "model_calls": 9,
+        "normalized_tool_calls": 1,
+        "output_tokens": 828,
+        "repeat": 0,
+        "task": "sort-top-scores",
+        "tool_calls": 1,
+        "tool_schema_bytes": 178205,
+        "variant": "procedural",
+        "verified": true
+      }
+    },
+    {
+      "arm": "exec_only",
+      "error": "modbit-cli [\"task\", \"run\", \"--session\", \"96137a6951cccbcaa158db4af6d68b41\", \"--task\", \"268607c4963f49774755cf898433b481\", \"--model\", \"gemini-3.8-flash\", \"--max-turns\", \"40\", \"--wait\"]: run 01a2384947ff75818097a35700dfe695 resumed=false endpoint=openai model=gemini-3.8-flash\ntask state=Waiting wait_reason=Approval run_state=Running\n\nVerificationRunRecorded: non-passing checks []\nVerificationRunRecorded: non-passing checks []\nAcceptanceGateEvaluated: {\"candidate_revision\":2,\"event_type\":\"AcceptanceGateEvaluated\",\"gate_ref\":\"8f64d63527ead868629ea06ede2ea7b311e8aeef6f84f22083ff5c08e1b6e533\",\"gate_version\":\"gate-1\",\"human_required\":false,\"independent_review_required\":true,\"missing_evidence\":[\"independent_review\"],\"realized_risk_ref\":\"ad0c3cf24156a83988a652066cd1fc43230d0fd19e0426a56bc5f919f6430e70\",\"reject_reasons\":[\"a DENY-class diff invariant stands\"],\"required_assurance\":\"GOVERNED\",\"trigger\":\"COMPLETION_RUN\",\"verdict\":\"REJECT\",\"verification_run_id\":\"vr-0b6e91fc88778f80\"}\nlast events:\n  CheckpointStarted {\"base_checkpoint_id\":\"01a2384f-0834-7370-acc3-93bed8cc4703\",\"checkpoint_id\":\"01a23850-18a0-7640-855d-1f5f7c130396\",\"epoch\":40,\"event_type\":\"CheckpointStarted\",\"kind\":\"DELTA\",\"reason\":\"turn_boundary\"}\n  CheckpointCommitted {\"base_checkpoint_id\":\"01a2384f-0834-7370-acc3-93bed8cc4703\",\"blobs_written\":0,\"bytes_written\":0,\"cache_hits\":2,\"capture_ms\":10,\"checkpoint_id\":\"01a23850-18a0-7640-855d-1f5f7c130396\",\"epoch\":40,\"event\n  TurnPrepared {\"event_type\":\"TurnPrepared\",\"ordinal\":40,\"plan_version\":2,\"run_id\":\"01a23849-47ff-7581-8097-a35700dfe695\"}\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":null,\"ordinal\":1,\"step_type\":{\"kind\":\"CONTEXT_COMPILE\"},\"turn_id\":\"01a23850-18b4-7af1-b175-fbe633853dd7\"}\n  StepStarted {\"event_type\":\"StepStarted\"}\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"9e50782f40060be416019c0af51921e30c44109d334be7781fbe81c4a2bb474f\"}\n  ContextPackCompiled {\"context_pack_id\":\"60f01af2687528ca10bcf8f9078e13bd1615088b636008d142659c2b6dd81d74\",\"event_type\":\"ContextPackCompiled\"}\n  ToolProjectionSelected {\"dropped\":[],\"event_type\":\"ToolProjectionSelected\",\"leg_role\":\"solver\",\"max_projection_bytes\":32768,\"mode\":\"exec_only\",\"projected\":[\"plan.update\",\"proc.exec\",\"proc.wait\",\"task.complete\",\"tool.search\"\n  CapabilitySnapshotRecorded {\"event_type\":\"CapabilitySnapshotRecorded\",\"snapshot\":{\"config_generation\":\"d86df14f4a53374348f688d7\",\"config_ref\":\"d86df14f4a53374348f688d7e1ac7484bd50b68b2ae091f46f300a27c7cdefba\",\"epoch\":40,\"execut\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":\"9e50782f40060be416019c0af51921e30c44109d334be7781fbe81c4a2bb474f\",\"ordinal\":2,\"step_type\":{\"kind\":\"MODEL_INVOKE\"},\"turn_id\":\"01a23850-18b4-7af1-b175-fbe63385\n  StepStarted {\"event_type\":\"StepStarted\"}\n  ModelInvocationStarted {\"event_type\":\"ModelInvocationStarted\",\"model_route\":{\"cache_key\":\"49cafc108e80397ff3a9d943d69aa01677fff1f008622c8341e04701f4d126ce\",\"endpoint\":\"openai\",\"max_output_tokens\":16384,\"model\":\"gemini-3.8-f\n  ModelUsageRecorded {\"cached_input_tokens\":69444,\"event_type\":\"ModelUsageRecorded\",\"input_tokens\":73052,\"output_tokens\":121,\"reported\":true,\"route\":{\"endpoint\":\"openai\",\"kind\":\"open_ai\",\"provider_request_id\":null,\"reason\n  ModelInvocationCompleted {\"event_type\":\"ModelInvocationCompleted\",\"requested_actions\":true}\n  RoutingAttemptRecorded {\"attempt\":40,\"cache_write_tokens\":0,\"cached_input_tokens\":69444,\"cost_minor\":null,\"event_type\":\"RoutingAttemptRecorded\",\"input_tokens\":73052,\"latency_ms\":4393,\"outcome\":\"SUCCEEDED\",\"output_tokens\":12\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"3f992ce9348720ff9bc09642b1a356456a741bba4d4634a1d90205724c90099c\"}\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":null,\"ordinal\":3,\"step_type\":{\"kind\":\"SELF_REVIEW\"},\"turn_id\":\"01a23850-18b4-7af1-b175-fbe633853dd7\"}\n  StepStarted {\"event_type\":\"StepStarted\"}\n  StepFailed {\"event_type\":\"StepFailed\",\"failure_code\":\"PROGRAM_RUNNING\",\"output_ref\":\"823a8b472e65b835793ec51dcbf489d6d6648a32bd0a66024d0691b73341ef6b\"}\n  TurnVerifying {\"event_type\":\"TurnVerifying\"}\n  TurnCompleted {\"event_type\":\"TurnCompleted\"}\n  CheckpointStarted {\"base_checkpoint_id\":\"01a23850-18a0-7640-855d-1f5f7c130396\",\"checkpoint_id\":\"01a23850-2a04-7ed0-9a67-7db1d549184d\",\"epoch\":41,\"event_type\":\"CheckpointStarted\",\"kind\":\"DELTA\",\"reason\":\"turn_boundary\"}\n  CheckpointCommitted {\"base_checkpoint_id\":\"01a23850-18a0-7640-855d-1f5f7c130396\",\"blobs_written\":0,\"bytes_written\":0,\"cache_hits\":2,\"capture_ms\":11,\"checkpoint_id\":\"01a23850-2a04-7ed0-9a67-7db1d549184d\",\"epoch\":41,\"event\n  AgentNodeTransitioned {\"agent_id\":\"01a23849-480d-7c61-b593-fa3d6aed8dc3\",\"event_type\":\"AgentNodeTransitioned\",\"from\":\"RUNNING\",\"reason\":\"budget exhausted: max_turns 40/40 (BUDGET_EXHAUSTED)\",\"run_id\":\"01a23849-47ff-7581-80\n  CapacityTicketReleased {\"event_type\":\"CapacityTicketReleased\",\"holder\":\"run:268607c4-963f-4977-4755-cf898433b481\",\"reason\":\"RELEASED\",\"ticket_id\":\"t-1\"}",
+      "schema_bytes_per_request": [],
+      "state": "NotRun",
+      "trial": {
+        "agent_ms": 0,
+        "cached_input_tokens": 0,
+        "cold_ms": 0,
+        "input_tokens": 0,
+        "model_calls": 0,
+        "normalized_tool_calls": 0,
+        "output_tokens": 0,
+        "repeat": 0,
+        "task": "sort-top-scores",
+        "tool_calls": 0,
+        "tool_schema_bytes": 0,
+        "variant": "exec_only",
+        "verified": false
+      }
+    },
+    {
+      "arm": "direct",
+      "error": null,
+      "schema_bytes_per_request": [
+        16095,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 68028,
+        "cached_input_tokens": 63252,
+        "cold_ms": 0,
+        "input_tokens": 97903,
+        "model_calls": 10,
+        "normalized_tool_calls": 1,
+        "output_tokens": 1301,
+        "repeat": 0,
+        "task": "sort-oldest-first",
+        "tool_calls": 1,
+        "tool_schema_bytes": 178797,
+        "variant": "direct",
+        "verified": true
+      }
+    },
+    {
+      "arm": "procedural",
+      "error": null,
+      "schema_bytes_per_request": [
+        18013,
+        18013,
+        20024,
+        20024,
+        20024,
+        20024,
+        20024,
+        20024
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 70291,
+        "cached_input_tokens": 43106,
+        "cold_ms": 0,
+        "input_tokens": 80190,
+        "model_calls": 8,
+        "normalized_tool_calls": 1,
+        "output_tokens": 930,
+        "repeat": 0,
+        "task": "sort-oldest-first",
+        "tool_calls": 1,
+        "tool_schema_bytes": 156170,
+        "variant": "procedural",
+        "verified": true
+      }
+    },
+    {
+      "arm": "exec_only",
+      "error": "modbit-cli [\"task\", \"run\", \"--session\", \"a5aa8f212338d1cd1eeb1fa895527fbb\", \"--task\", \"e7dbbe07449244462b4f4756a2d93efc\", \"--model\", \"gemini-3.8-flash\", \"--max-turns\", \"40\", \"--wait\"]: run 01a2384b70d476b193498540be4b8fc1 resumed=false endpoint=openai model=gemini-3.8-flash\ntask state=Waiting wait_reason=Approval run_state=Running\n\nVerificationRunRecorded: non-passing checks []\nVerificationRunRecorded: non-passing checks []\nAcceptanceGateEvaluated: {\"candidate_revision\":2,\"event_type\":\"AcceptanceGateEvaluated\",\"gate_ref\":\"1b9064e78c35230c428ca65a7821039c826927bae46ed0769fd4f43e39356b04\",\"gate_version\":\"gate-1\",\"human_required\":false,\"independent_review_required\":true,\"missing_evidence\":[\"independent_review\"],\"realized_risk_ref\":\"89ec155626e6661cdc183c8af0a7bafbccab40e8f337899f7e6dd16e98eef59a\",\"reject_reasons\":[\"a DENY-class diff invariant stands\"],\"required_assurance\":\"GOVERNED\",\"trigger\":\"COMPLETION_RUN\",\"verdict\":\"REJECT\",\"verification_run_id\":\"vr-f2170c236398e21f\"}\nlast events:\n  CheckpointCommitted {\"base_checkpoint_id\":\"01a23851-6ba2-7271-be83-504a7f20027b\",\"blobs_written\":0,\"bytes_written\":0,\"cache_hits\":1,\"capture_ms\":11,\"checkpoint_id\":\"01a23851-7de1-7c01-8dd2-b8a3bc5986cf\",\"epoch\":40,\"event\n  TurnPrepared {\"event_type\":\"TurnPrepared\",\"ordinal\":40,\"plan_version\":5,\"run_id\":\"01a2384b-70d4-76b1-9349-8540be4b8fc1\"}\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":null,\"ordinal\":1,\"step_type\":{\"kind\":\"CONTEXT_COMPILE\"},\"turn_id\":\"01a23851-7df6-7862-83a9-a3775b16c246\"}\n  StepStarted {\"event_type\":\"StepStarted\"}\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"a0d4d619ad0238f7424a43b6bb2a7e351c3bf07d4f0777f183f221efc43c45f7\"}\n  ContextPackCompiled {\"context_pack_id\":\"f103fe426a2588c3f7976c392c75ece9885097855ce6b40f0e90f512773656cc\",\"event_type\":\"ContextPackCompiled\"}\n  ToolProjectionSelected {\"dropped\":[],\"event_type\":\"ToolProjectionSelected\",\"leg_role\":\"solver\",\"max_projection_bytes\":32768,\"mode\":\"exec_only\",\"projected\":[\"plan.update\",\"proc.exec\",\"proc.wait\",\"task.complete\",\"tool.search\"\n  CapabilitySnapshotRecorded {\"event_type\":\"CapabilitySnapshotRecorded\",\"snapshot\":{\"config_generation\":\"d86df14f4a53374348f688d7\",\"config_ref\":\"d86df14f4a53374348f688d7e1ac7484bd50b68b2ae091f46f300a27c7cdefba\",\"epoch\":40,\"execut\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":\"a0d4d619ad0238f7424a43b6bb2a7e351c3bf07d4f0777f183f221efc43c45f7\",\"ordinal\":2,\"step_type\":{\"kind\":\"MODEL_INVOKE\"},\"turn_id\":\"01a23851-7df6-7862-83a9-a3775b16\n  StepStarted {\"event_type\":\"StepStarted\"}\n  ModelInvocationStarted {\"event_type\":\"ModelInvocationStarted\",\"model_route\":{\"cache_key\":\"640e414e02fdef0718b27a48824d31a9427042b2da91dd4e9b49eec40b23d288\",\"endpoint\":\"openai\",\"max_output_tokens\":16384,\"model\":\"gemini-3.8-f\n  ModelUsageRecorded {\"cached_input_tokens\":61616,\"event_type\":\"ModelUsageRecorded\",\"input_tokens\":64526,\"output_tokens\":43,\"reported\":true,\"route\":{\"endpoint\":\"openai\",\"kind\":\"open_ai\",\"provider_request_id\":null,\"reason\"\n  ModelInvocationCompleted {\"event_type\":\"ModelInvocationCompleted\",\"requested_actions\":true}\n  RoutingAttemptRecorded {\"attempt\":40,\"cache_write_tokens\":0,\"cached_input_tokens\":61616,\"cost_minor\":null,\"event_type\":\"RoutingAttemptRecorded\",\"input_tokens\":64526,\"latency_ms\":2614,\"outcome\":\"SUCCEEDED\",\"output_tokens\":43\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"b680ecede4cdeaa05bd9a26026ac883d19ed7c1031d3ac8c2dd0068d35bbdec4\"}\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":null,\"ordinal\":3,\"step_type\":{\"kind\":\"PROCEDURE_RUN\"},\"turn_id\":\"01a23851-7df6-7862-83a9-a3775b16c246\"}\n  StepStarted {\"event_type\":\"StepStarted\"}\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"688966b56cd22887dc5addebd0f37de0d63c110b8c2389079d5e4c91a53b9d9d\"}\n  TurnVerifying {\"event_type\":\"TurnVerifying\"}\n  TurnCompleted {\"event_type\":\"TurnCompleted\"}\n  CheckpointStarted {\"base_checkpoint_id\":\"01a23851-7de1-7c01-8dd2-b8a3bc5986cf\",\"checkpoint_id\":\"01a23852-72b1-7621-aa0e-9262e79cbf4f\",\"epoch\":41,\"event_type\":\"CheckpointStarted\",\"kind\":\"DELTA\",\"reason\":\"turn_boundary\"}\n  CheckpointCommitted {\"base_checkpoint_id\":\"01a23851-7de1-7c01-8dd2-b8a3bc5986cf\",\"blobs_written\":0,\"bytes_written\":0,\"cache_hits\":1,\"capture_ms\":11,\"checkpoint_id\":\"01a23852-72b1-7621-aa0e-9262e79cbf4f\",\"epoch\":41,\"event\n  RouteReevaluated {\"boundary\":\"QUALITY\",\"cache_state\":null,\"chosen\":\"openai/gemini-3.8-flash\",\"current\":\"openai/gemini-3.8-flash\",\"decision\":\"STAY\",\"economics_version\":\"economics-1\",\"event_type\":\"RouteReevaluated\",\"pla\n  AgentNodeTransitioned {\"agent_id\":\"01a2384b-70e2-7a40-b52e-f05a6b82ee36\",\"event_type\":\"AgentNodeTransitioned\",\"from\":\"RUNNING\",\"reason\":\"3 turns without progress\",\"run_id\":\"01a2384b-70d4-76b1-9349-8540be4b8fc1\",\"to\":\"WAITI\n  CapacityTicketReleased {\"event_type\":\"CapacityTicketReleased\",\"holder\":\"run:e7dbbe07-4492-4446-2b4f-4756a2d93efc\",\"reason\":\"RELEASED\",\"ticket_id\":\"t-1\"}",
+      "schema_bytes_per_request": [],
+      "state": "NotRun",
+      "trial": {
+        "agent_ms": 0,
+        "cached_input_tokens": 0,
+        "cold_ms": 0,
+        "input_tokens": 0,
+        "model_calls": 0,
+        "normalized_tool_calls": 0,
+        "output_tokens": 0,
+        "repeat": 0,
+        "task": "sort-oldest-first",
+        "tool_calls": 0,
+        "tool_schema_bytes": 0,
+        "variant": "exec_only",
+        "verified": false
+      }
+    },
+    {
+      "arm": "direct",
+      "error": null,
+      "schema_bytes_per_request": [
+        16095,
+        16095,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 31206,
+        "cached_input_tokens": 29953,
+        "cold_ms": 0,
+        "input_tokens": 62907,
+        "model_calls": 7,
+        "normalized_tool_calls": 1,
+        "output_tokens": 844,
+        "repeat": 0,
+        "task": "sort-longest-names",
+        "tool_calls": 1,
+        "tool_schema_bytes": 122580,
+        "variant": "direct",
+        "verified": true
+      }
+    },
+    {
+      "arm": "procedural",
+      "error": null,
+      "schema_bytes_per_request": [
+        18013,
+        18013,
+        20024,
+        20024,
+        20024,
+        20024
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 24613,
+        "cached_input_tokens": 22598,
+        "cold_ms": 0,
+        "input_tokens": 54010,
+        "model_calls": 6,
+        "normalized_tool_calls": 1,
+        "output_tokens": 674,
+        "repeat": 0,
+        "task": "sort-longest-names",
+        "tool_calls": 1,
+        "tool_schema_bytes": 116122,
+        "variant": "procedural",
+        "verified": true
+      }
+    },
+    {
+      "arm": "exec_only",
+      "error": null,
+      "schema_bytes_per_request": [
+        8115,
+        8517,
+        8517,
+        8517
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 15265,
+        "cached_input_tokens": 5590,
+        "cold_ms": 0,
+        "input_tokens": 21729,
+        "model_calls": 4,
+        "normalized_tool_calls": 1,
+        "output_tokens": 461,
+        "repeat": 0,
+        "task": "sort-longest-names",
+        "tool_calls": 1,
+        "tool_schema_bytes": 33666,
+        "variant": "exec_only",
+        "verified": true
+      }
+    },
+    {
+      "arm": "direct",
+      "error": null,
+      "schema_bytes_per_request": [
+        16095,
+        16095,
+        16095,
+        16095,
+        18078,
+        18078,
+        18078,
+        18078
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 43547,
+        "cached_input_tokens": 36998,
+        "cold_ms": 0,
+        "input_tokens": 74230,
+        "model_calls": 8,
+        "normalized_tool_calls": 1,
+        "output_tokens": 1183,
+        "repeat": 0,
+        "task": "parse-duration",
+        "tool_calls": 1,
+        "tool_schema_bytes": 136692,
+        "variant": "direct",
+        "verified": true
+      }
+    },
+    {
+      "arm": "procedural",
+      "error": null,
+      "schema_bytes_per_request": [
+        18013,
+        18013,
+        20024,
+        20024,
+        20024
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 39524,
+        "cached_input_tokens": 21203,
+        "cold_ms": 0,
+        "input_tokens": 48788,
+        "model_calls": 5,
+        "normalized_tool_calls": 1,
+        "output_tokens": 687,
+        "repeat": 0,
+        "task": "parse-duration",
+        "tool_calls": 1,
+        "tool_schema_bytes": 96098,
+        "variant": "procedural",
+        "verified": true
+      }
+    },
+    {
+      "arm": "exec_only",
+      "error": "modbit-cli [\"task\", \"run\", \"--session\", \"a99ad6f7b48f2c04fedfdf870ece0c43\", \"--task\", \"b21bd360f103511a431029acc9798e63\", \"--model\", \"gemini-3.8-flash\", \"--max-turns\", \"40\", \"--wait\"]: run 01a2384f7a8872d2b0df79602f76a245 resumed=false endpoint=openai model=gemini-3.8-flash\ntask state=Waiting wait_reason=Approval run_state=Running\n\nVerificationRunRecorded: non-passing checks []\nVerificationRunRecorded: non-passing checks []\nAcceptanceGateEvaluated: {\"candidate_revision\":2,\"event_type\":\"AcceptanceGateEvaluated\",\"gate_ref\":\"5f8bddd618ef1b0bec6aa548bcbb3addc9698dde8ffaa0b49fa89a44ef00bf5c\",\"gate_version\":\"gate-1\",\"human_required\":false,\"independent_review_required\":true,\"missing_evidence\":[\"independent_review\"],\"realized_risk_ref\":\"2233b97d99d9c8fe2ff4120c3c7e15cedf1103f989202d812cf8c5712845cec2\",\"reject_reasons\":[\"a DENY-class diff invariant stands\"],\"required_assurance\":\"GOVERNED\",\"trigger\":\"COMPLETION_RUN\",\"verdict\":\"REJECT\",\"verification_run_id\":\"vr-73f5420f9443b976\"}\nVerificationRunRecorded: non-passing checks []\nlast events:\n  CheckpointStarted {\"base_checkpoint_id\":\"01a23855-f9e9-78f3-91bf-ea6736f6a943\",\"checkpoint_id\":\"01a23856-1b0a-7e90-a66a-b6a07548348f\",\"epoch\":40,\"event_type\":\"CheckpointStarted\",\"kind\":\"DELTA\",\"reason\":\"turn_boundary\"}\n  CheckpointCommitted {\"base_checkpoint_id\":\"01a23855-f9e9-78f3-91bf-ea6736f6a943\",\"blobs_written\":0,\"bytes_written\":0,\"cache_hits\":2,\"capture_ms\":12,\"checkpoint_id\":\"01a23856-1b0a-7e90-a66a-b6a07548348f\",\"epoch\":40,\"event\n  TurnPrepared {\"event_type\":\"TurnPrepared\",\"ordinal\":40,\"plan_version\":3,\"run_id\":\"01a2384f-7a88-72d2-b0df-79602f76a245\"}\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":null,\"ordinal\":1,\"step_type\":{\"kind\":\"CONTEXT_COMPILE\"},\"turn_id\":\"01a23856-1b20-7e30-84b4-757c10d5ddd8\"}\n  StepStarted {\"event_type\":\"StepStarted\"}\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"545a669d1c5d39a518388c8b36b1616871b27191c440b30c3bdb09974152e40f\"}\n  ContextPackCompiled {\"context_pack_id\":\"8594054e464c255d180ab9a537445f91921f12b75150fced298c8a4b8cb09631\",\"event_type\":\"ContextPackCompiled\"}\n  ToolProjectionSelected {\"dropped\":[],\"event_type\":\"ToolProjectionSelected\",\"leg_role\":\"solver\",\"max_projection_bytes\":32768,\"mode\":\"exec_only\",\"projected\":[\"plan.update\",\"proc.exec\",\"proc.wait\",\"task.complete\",\"tool.search\"\n  CapabilitySnapshotRecorded {\"event_type\":\"CapabilitySnapshotRecorded\",\"snapshot\":{\"config_generation\":\"d86df14f4a53374348f688d7\",\"config_ref\":\"d86df14f4a53374348f688d7e1ac7484bd50b68b2ae091f46f300a27c7cdefba\",\"epoch\":40,\"execut\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":\"545a669d1c5d39a518388c8b36b1616871b27191c440b30c3bdb09974152e40f\",\"ordinal\":2,\"step_type\":{\"kind\":\"MODEL_INVOKE\"},\"turn_id\":\"01a23856-1b20-7e30-84b4-757c10d5\n  StepStarted {\"event_type\":\"StepStarted\"}\n  ModelInvocationStarted {\"event_type\":\"ModelInvocationStarted\",\"model_route\":{\"cache_key\":\"83d40f146bd4bbb70e94fcc2dde841a776486bf1842f85afc431746730d0d062\",\"endpoint\":\"openai\",\"max_output_tokens\":16384,\"model\":\"gemini-3.8-f\n  ModelUsageRecorded {\"cached_input_tokens\":61300,\"event_type\":\"ModelUsageRecorded\",\"input_tokens\":65494,\"output_tokens\":118,\"reported\":true,\"route\":{\"endpoint\":\"openai\",\"kind\":\"open_ai\",\"provider_request_id\":null,\"reason\n  ModelInvocationCompleted {\"event_type\":\"ModelInvocationCompleted\",\"requested_actions\":true}\n  RoutingAttemptRecorded {\"attempt\":40,\"cache_write_tokens\":0,\"cached_input_tokens\":61300,\"cost_minor\":null,\"event_type\":\"RoutingAttemptRecorded\",\"input_tokens\":65494,\"latency_ms\":6896,\"outcome\":\"SUCCEEDED\",\"output_tokens\":11\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"40af519eb091f84e4bb4fed220adf9679142f0e83d4697eb3827d050bcd1be36\"}\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":null,\"ordinal\":3,\"step_type\":{\"kind\":\"SELF_REVIEW\"},\"turn_id\":\"01a23856-1b20-7e30-84b4-757c10d5ddd8\"}\n  StepStarted {\"event_type\":\"StepStarted\"}\n  StepFailed {\"event_type\":\"StepFailed\",\"failure_code\":\"PROGRAM_RUNNING\",\"output_ref\":\"9fac32862950a80e2c4c36eebb5162fcd3ed5fa3140404a79a1d3ab9d994fb8b\"}\n  TurnVerifying {\"event_type\":\"TurnVerifying\"}\n  TurnCompleted {\"event_type\":\"TurnCompleted\"}\n  CheckpointStarted {\"base_checkpoint_id\":\"01a23856-1b0a-7e90-a66a-b6a07548348f\",\"checkpoint_id\":\"01a23856-3633-7ee3-9122-c4991952078e\",\"epoch\":41,\"event_type\":\"CheckpointStarted\",\"kind\":\"DELTA\",\"reason\":\"turn_boundary\"}\n  CheckpointCommitted {\"base_checkpoint_id\":\"01a23856-1b0a-7e90-a66a-b6a07548348f\",\"blobs_written\":0,\"bytes_written\":0,\"cache_hits\":2,\"capture_ms\":11,\"checkpoint_id\":\"01a23856-3633-7ee3-9122-c4991952078e\",\"epoch\":41,\"event\n  AgentNodeTransitioned {\"agent_id\":\"01a2384f-7a95-7db1-a88c-023149f33dd1\",\"event_type\":\"AgentNodeTransitioned\",\"from\":\"RUNNING\",\"reason\":\"budget exhausted: max_turns 40/40 (BUDGET_EXHAUSTED)\",\"run_id\":\"01a2384f-7a88-72d2-b0\n  CapacityTicketReleased {\"event_type\":\"CapacityTicketReleased\",\"holder\":\"run:b21bd360-f103-511a-4310-29acc9798e63\",\"reason\":\"RELEASED\",\"ticket_id\":\"t-1\"}",
+      "schema_bytes_per_request": [],
+      "state": "NotRun",
+      "trial": {
+        "agent_ms": 0,
+        "cached_input_tokens": 0,
+        "cold_ms": 0,
+        "input_tokens": 0,
+        "model_calls": 0,
+        "normalized_tool_calls": 0,
+        "output_tokens": 0,
+        "repeat": 0,
+        "task": "parse-duration",
+        "tool_calls": 0,
+        "tool_schema_bytes": 0,
+        "variant": "exec_only",
+        "verified": false
+      }
+    },
+    {
+      "arm": "direct",
+      "error": null,
+      "schema_bytes_per_request": [
+        16095,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 61019,
+        "cached_input_tokens": 43383,
+        "cold_ms": 0,
+        "input_tokens": 73535,
+        "model_calls": 7,
+        "normalized_tool_calls": 1,
+        "output_tokens": 944,
+        "repeat": 0,
+        "task": "parse-size",
+        "tool_calls": 1,
+        "tool_schema_bytes": 124563,
+        "variant": "direct",
+        "verified": true
+      }
+    },
+    {
+      "arm": "procedural",
+      "error": null,
+      "schema_bytes_per_request": [
+        18013,
+        18013,
+        18013,
+        18013,
+        20024,
+        20024,
+        20024,
+        20024,
+        20024
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 48835,
+        "cached_input_tokens": 50561,
+        "cold_ms": 0,
+        "input_tokens": 92834,
+        "model_calls": 9,
+        "normalized_tool_calls": 1,
+        "output_tokens": 1061,
+        "repeat": 0,
+        "task": "parse-size",
+        "tool_calls": 1,
+        "tool_schema_bytes": 172172,
+        "variant": "procedural",
+        "verified": true
+      }
+    },
+    {
+      "arm": "exec_only",
+      "error": "modbit-cli [\"task\", \"run\", \"--session\", \"ffee317bb6dde4e18c8fb3730bf837ad\", \"--task\", \"3f08f7afe934957fa64c093fd41a47b7\", \"--model\", \"gemini-3.8-flash\", \"--max-turns\", \"40\", \"--wait\"]: run 01a238507ae27620a2aeea4ac5c1a329 resumed=false endpoint=openai model=gemini-3.8-flash\ntask state=Waiting wait_reason=UserInput run_state=Suspended\n\nlast events:\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":\"b46bf1b65f155a5ceb7ad2e990d937ef059e10312a4396084bd22343b0b8d4e7\",\"ordinal\":2,\"step_type\":{\"kind\":\"MODEL_INVOKE\"},\"turn_id\":\"01a23851-29e1-7881-96dd-d4cc9de0\n  StepStarted {\"event_type\":\"StepStarted\"}\n  ModelInvocationStarted {\"event_type\":\"ModelInvocationStarted\",\"model_route\":{\"cache_key\":\"36ec585a253413c72d9f3470f3f9d2883c45c46ae24c11c7876b7c47ec4055a3\",\"endpoint\":\"openai\",\"max_output_tokens\":16384,\"model\":\"gemini-3.8-f\n  ModelUsageRecorded {\"cached_input_tokens\":6675,\"event_type\":\"ModelUsageRecorded\",\"input_tokens\":10398,\"output_tokens\":263,\"reported\":true,\"route\":{\"endpoint\":\"openai\",\"kind\":\"open_ai\",\"provider_request_id\":null,\"reason\"\n  ModelInvocationCompleted {\"event_type\":\"ModelInvocationCompleted\",\"requested_actions\":true}\n  RoutingAttemptRecorded {\"attempt\":6,\"cache_write_tokens\":0,\"cached_input_tokens\":6675,\"cost_minor\":null,\"event_type\":\"RoutingAttemptRecorded\",\"input_tokens\":10398,\"latency_ms\":3228,\"outcome\":\"SUCCEEDED\",\"output_tokens\":263,\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"7f585c8a7e4714833d8892e8e89a329094147df69199a8ac5fd6d9847a04c1aa\"}\n  ToolCallProposed {\"arguments_hash\":\"22444eda32650b25fb8820395ab768408887a82963086dcc875fcc01bdf191a1\",\"arguments_ref\":\"a18ae119d13bc1033421b6f8176a4fffa7b1e6fc6c61c07d118945dd780c6e24\",\"call_id\":\"call_3223749822358141\n  ToolCallValidated {\"event_type\":\"ToolCallValidated\"}\n  ToolCallPolicyDecision {\"allowed\":false,\"approval_required\":false,\"authorization\":{\"epoch\":6,\"snapshot_hash\":\"2c8ebd45e16ce39717700d0224826f74840dad7ba3a88d7dc617df8ad4089958\"},\"decision\":\"TOOL_NOT_PROJECTED: `change.apply`\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":null,\"ordinal\":3,\"step_type\":{\"kind\":\"TOOL_CALL\"},\"turn_id\":\"01a23851-29e1-7881-96dd-d4cc9de0bd61\"}\n  StepStarted {\"event_type\":\"StepStarted\"}\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"8d790696d6fbcf8afc6f00614bdf58d7baaf6103d230e21fd9a26b4dbbab4663\"}\n  TurnVerifying {\"event_type\":\"TurnVerifying\"}\n  TurnCompleted {\"event_type\":\"TurnCompleted\"}\n  CheckpointStarted {\"base_checkpoint_id\":\"01a23851-29d0-76c0-b47e-8188b9bd9b1a\",\"checkpoint_id\":\"01a23851-36a0-7332-82f4-bde4ecf20b73\",\"epoch\":6,\"event_type\":\"CheckpointStarted\",\"kind\":\"DELTA\",\"reason\":\"turn_boundary\"}\n  CheckpointCommitted {\"base_checkpoint_id\":\"01a23851-29d0-76c0-b47e-8188b9bd9b1a\",\"blobs_written\":0,\"bytes_written\":0,\"cache_hits\":0,\"capture_ms\":11,\"checkpoint_id\":\"01a23851-36a0-7332-82f4-bde4ecf20b73\",\"epoch\":6,\"event_\n  RouteReevaluated {\"boundary\":\"QUALITY\",\"cache_state\":null,\"chosen\":\"openai/gemini-3.8-flash\",\"current\":\"openai/gemini-3.8-flash\",\"decision\":\"STAY\",\"economics_version\":\"economics-1\",\"event_type\":\"RouteReevaluated\",\"pla\n  RunSuspended {\"event_type\":\"RunSuspended\"}\n  NoProgressDetected {\"event_type\":\"NoProgressDetected\",\"turns\":3}\n  TaskWaiting {\"event_type\":\"TaskWaiting\",\"reason\":\"USER_INPUT\"}\n  TaskNeedsAttention {\"diagnostic\":{\"class\":\"HARNESS\",\"code\":\"NO_PROGRESS\",\"detail\":\"3 consecutive turns without progress\",\"evidence_refs\":[],\"features\":[\"class:harness\",\"code:no_progress\",\"not_retryable\",\"source:harness\"\n  RequestOutcomeRecorded {\"accounting_version\":\"request-accounting/1\",\"currency\":\"USD\",\"event_type\":\"RequestOutcomeRecorded\",\"final_outcome\":\"fail\",\"first_pass_success\":false,\"initial_leg_success\":false,\"missing_signals\":[\"ex\n  AgentNodeTransitioned {\"agent_id\":\"01a23850-7af0-7722-aeed-ad16325501b7\",\"event_type\":\"AgentNodeTransitioned\",\"from\":\"RUNNING\",\"reason\":\"3 turns without progress\",\"run_id\":\"01a23850-7ae2-7620-a2ae-ea4ac5c1a329\",\"to\":\"WAITI\n  CapacityTicketReleased {\"event_type\":\"CapacityTicketReleased\",\"holder\":\"run:3f08f7af-e934-957f-a64c-093fd41a47b7\",\"reason\":\"RELEASED\",\"ticket_id\":\"t-1\"}",
+      "schema_bytes_per_request": [],
+      "state": "NotRun",
+      "trial": {
+        "agent_ms": 0,
+        "cached_input_tokens": 0,
+        "cold_ms": 0,
+        "input_tokens": 0,
+        "model_calls": 0,
+        "normalized_tool_calls": 0,
+        "output_tokens": 0,
+        "repeat": 0,
+        "task": "parse-size",
+        "tool_calls": 0,
+        "tool_schema_bytes": 0,
+        "variant": "exec_only",
+        "verified": false
+      }
+    },
+    {
+      "arm": "direct",
+      "error": null,
+      "schema_bytes_per_request": [
+        16095,
+        16095,
+        16095,
+        16095,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 55914,
+        "cached_input_tokens": 48099,
+        "cold_ms": 0,
+        "input_tokens": 87849,
+        "model_calls": 9,
+        "normalized_tool_calls": 1,
+        "output_tokens": 874,
+        "repeat": 0,
+        "task": "parse-ranges",
+        "tool_calls": 1,
+        "tool_schema_bytes": 154770,
+        "variant": "direct",
+        "verified": true
+      }
+    },
+    {
+      "arm": "procedural",
+      "error": null,
+      "schema_bytes_per_request": [
+        18013,
+        20024,
+        20024,
+        20024,
+        20024,
+        20024,
+        20024,
+        20024
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 80140,
+        "cached_input_tokens": 58750,
+        "cold_ms": 0,
+        "input_tokens": 94497,
+        "model_calls": 8,
+        "normalized_tool_calls": 1,
+        "output_tokens": 1406,
+        "repeat": 0,
+        "task": "parse-ranges",
+        "tool_calls": 1,
+        "tool_schema_bytes": 158181,
+        "variant": "procedural",
+        "verified": true
+      }
+    },
+    {
+      "arm": "exec_only",
+      "error": null,
+      "schema_bytes_per_request": [
+        8115,
+        8517,
+        8517,
+        8517,
+        8517,
+        8517
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 65269,
+        "cached_input_tokens": 17464,
+        "cold_ms": 0,
+        "input_tokens": 47880,
+        "model_calls": 6,
+        "normalized_tool_calls": 1,
+        "output_tokens": 955,
+        "repeat": 0,
+        "task": "parse-ranges",
+        "tool_calls": 1,
+        "tool_schema_bytes": 50700,
+        "variant": "exec_only",
+        "verified": true
+      }
+    },
+    {
+      "arm": "direct",
+      "error": null,
+      "schema_bytes_per_request": [
+        16095,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 75348,
+        "cached_input_tokens": 67107,
+        "cold_ms": 0,
+        "input_tokens": 96455,
+        "model_calls": 10,
+        "normalized_tool_calls": 1,
+        "output_tokens": 1460,
+        "repeat": 0,
+        "task": "dedupe-keep-order",
+        "tool_calls": 1,
+        "tool_schema_bytes": 178797,
+        "variant": "direct",
+        "verified": true
+      }
+    },
+    {
+      "arm": "procedural",
+      "error": null,
+      "schema_bytes_per_request": [
+        18013,
+        18013,
+        18013,
+        20024,
+        20024,
+        20024,
+        20024,
+        20024,
+        20024
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 40016,
+        "cached_input_tokens": 46568,
+        "cold_ms": 0,
+        "input_tokens": 85709,
+        "model_calls": 9,
+        "normalized_tool_calls": 1,
+        "output_tokens": 825,
+        "repeat": 0,
+        "task": "dedupe-keep-order",
+        "tool_calls": 1,
+        "tool_schema_bytes": 174183,
+        "variant": "procedural",
+        "verified": true
+      }
+    },
+    {
+      "arm": "exec_only",
+      "error": "modbit-cli [\"task\", \"run\", \"--session\", \"48f6061801afd24ab825a3f8316ae93d\", \"--task\", \"b0e8f9ce691a67335c9676adb144bd3e\", \"--model\", \"gemini-3.8-flash\", \"--max-turns\", \"40\", \"--wait\"]: run 01a23852cce37ae3a70cbec80a211faa resumed=false endpoint=openai model=gemini-3.8-flash\ntask state=Waiting wait_reason=Approval run_state=Running\n\nVerificationRunRecorded: non-passing checks []\nVerificationRunRecorded: non-passing checks []\nAcceptanceGateEvaluated: {\"candidate_revision\":2,\"event_type\":\"AcceptanceGateEvaluated\",\"gate_ref\":\"623bd3809269324ac44052aea9425081f39012550e9584b889341dfbc1736076\",\"gate_version\":\"gate-1\",\"human_required\":false,\"independent_review_required\":true,\"missing_evidence\":[\"independent_review\"],\"realized_risk_ref\":\"c893f6599b9d0713f97701f46931a1c1d99665ad96d2e4cf6a054c9b7e9d04c7\",\"reject_reasons\":[\"a DENY-class diff invariant stands\"],\"required_assurance\":\"GOVERNED\",\"trigger\":\"COMPLETION_RUN\",\"verdict\":\"REJECT\",\"verification_run_id\":\"vr-edd6b8baecea10fd\"}\nlast events:\n  StepFailed {\"event_type\":\"StepFailed\",\"failure_code\":\"PROGRAM_FAILED\",\"output_ref\":\"2cb8aa54a7f5ea589ec0a79ba4d97de52d68a6ad94e91f2f8889d1a4affa4908\"}\n  TurnVerifying {\"event_type\":\"TurnVerifying\"}\n  TurnCompleted {\"event_type\":\"TurnCompleted\"}\n  CheckpointStarted {\"base_checkpoint_id\":\"01a23857-0ece-7930-a3a2-4aa6a84cb473\",\"checkpoint_id\":\"01a23857-320a-7a51-b4a6-890c39f94fc2\",\"epoch\":29,\"event_type\":\"CheckpointStarted\",\"kind\":\"DELTA\",\"reason\":\"turn_boundary\"}\n  CheckpointCommitted {\"base_checkpoint_id\":\"01a23857-0ece-7930-a3a2-4aa6a84cb473\",\"blobs_written\":0,\"bytes_written\":0,\"cache_hits\":2,\"capture_ms\":11,\"checkpoint_id\":\"01a23857-320a-7a51-b4a6-890c39f94fc2\",\"epoch\":29,\"event\n  TurnPrepared {\"event_type\":\"TurnPrepared\",\"ordinal\":29,\"plan_version\":2,\"run_id\":\"01a23852-cce3-7ae3-a70c-bec80a211faa\"}\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":null,\"ordinal\":1,\"step_type\":{\"kind\":\"CONTEXT_COMPILE\"},\"turn_id\":\"01a23857-321f-7e93-bfc4-bdb59d9608ff\"}\n  StepStarted {\"event_type\":\"StepStarted\"}\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"a2103f3da836987e6370379c9687bbbbd65511d9188c894d0373c77bebf77a95\"}\n  ContextPackCompiled {\"context_pack_id\":\"75bcf2b091e5f3a22b13a604c9c625564c828ba9f8371d64913fed4f026aba40\",\"event_type\":\"ContextPackCompiled\"}\n  ToolProjectionSelected {\"dropped\":[],\"event_type\":\"ToolProjectionSelected\",\"leg_role\":\"solver\",\"max_projection_bytes\":32768,\"mode\":\"exec_only\",\"projected\":[\"plan.update\",\"proc.exec\",\"proc.wait\",\"task.complete\",\"tool.search\"\n  CapabilitySnapshotRecorded {\"event_type\":\"CapabilitySnapshotRecorded\",\"snapshot\":{\"config_generation\":\"d86df14f4a53374348f688d7\",\"config_ref\":\"d86df14f4a53374348f688d7e1ac7484bd50b68b2ae091f46f300a27c7cdefba\",\"epoch\":29,\"execut\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":\"a2103f3da836987e6370379c9687bbbbd65511d9188c894d0373c77bebf77a95\",\"ordinal\":2,\"step_type\":{\"kind\":\"MODEL_INVOKE\"},\"turn_id\":\"01a23857-321f-7e93-bfc4-bdb59d96\n  StepStarted {\"event_type\":\"StepStarted\"}\n  ModelInvocationStarted {\"event_type\":\"ModelInvocationStarted\",\"model_route\":{\"cache_key\":\"ad2f8899960bd89fdb2d872cd5005a82bfd016e2e108b80c3b1990b1faa5a7af\",\"endpoint\":\"openai\",\"max_output_tokens\":16384,\"model\":\"gemini-3.8-f\n  ModelUsageRecorded {\"cached_input_tokens\":31088,\"event_type\":\"ModelUsageRecorded\",\"input_tokens\":35157,\"output_tokens\":125,\"reported\":true,\"route\":{\"endpoint\":\"openai\",\"kind\":\"open_ai\",\"provider_request_id\":null,\"reason\n  ModelInvocationCompleted {\"event_type\":\"ModelInvocationCompleted\",\"requested_actions\":true}\n  RoutingAttemptRecorded {\"attempt\":29,\"cache_write_tokens\":0,\"cached_input_tokens\":31088,\"cost_minor\":null,\"event_type\":\"RoutingAttemptRecorded\",\"input_tokens\":35157,\"latency_ms\":9763,\"outcome\":\"SUCCEEDED\",\"output_tokens\":12\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"56a6836a8dec322efbb3655ea623353266d1c7288099ca507c5f2e05ca68149b\"}\n  UserQuestionAsked {\"allow_free_text\":false,\"call_id\":\"call_15802586389736354119\",\"event_type\":\"UserQuestionAsked\",\"flags\":[],\"options\":[{\"id\":\"expand_to_check_py\",\"label\":\"Add check.py to the expected files to include \n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":null,\"ordinal\":3,\"step_type\":{\"kind\":\"USER_QUESTION\"},\"turn_id\":\"01a23857-321f-7e93-bfc4-bdb59d9608ff\"}\n  StepStarted {\"event_type\":\"StepStarted\"}\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"f2e8f6102426e0a6ebd7b663f8583ca1f11f73ba4c5328e096a51a36e6505bc8\"}\n  AgentNodeTransitioned {\"agent_id\":\"01a23852-ccf1-74f3-8080-9daa09da6191\",\"event_type\":\"AgentNodeTransitioned\",\"from\":\"RUNNING\",\"reason\":\"question q-call15802586389736354119 pending\",\"run_id\":\"01a23852-cce3-7ae3-a70c-bec80a\n  CapacityTicketReleased {\"event_type\":\"CapacityTicketReleased\",\"holder\":\"run:b0e8f9ce-691a-6733-5c96-76adb144bd3e\",\"reason\":\"RELEASED\",\"ticket_id\":\"t-1\"}",
+      "schema_bytes_per_request": [],
+      "state": "NotRun",
+      "trial": {
+        "agent_ms": 0,
+        "cached_input_tokens": 0,
+        "cold_ms": 0,
+        "input_tokens": 0,
+        "model_calls": 0,
+        "normalized_tool_calls": 0,
+        "output_tokens": 0,
+        "repeat": 0,
+        "task": "dedupe-keep-order",
+        "tool_calls": 0,
+        "tool_schema_bytes": 0,
+        "variant": "exec_only",
+        "verified": false
+      }
+    },
+    {
+      "arm": "direct",
+      "error": null,
+      "schema_bytes_per_request": [
+        16095,
+        16095,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 38751,
+        "cached_input_tokens": 47975,
+        "cold_ms": 0,
+        "input_tokens": 85835,
+        "model_calls": 9,
+        "normalized_tool_calls": 1,
+        "output_tokens": 1005,
+        "repeat": 0,
+        "task": "merge-counts",
+        "tool_calls": 1,
+        "tool_schema_bytes": 158736,
+        "variant": "direct",
+        "verified": true
+      }
+    },
+    {
+      "arm": "procedural",
+      "error": null,
+      "schema_bytes_per_request": [
+        18013,
+        20024,
+        20024,
+        20024,
+        20024,
+        20024,
+        20024
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 42039,
+        "cached_input_tokens": 46828,
+        "cold_ms": 0,
+        "input_tokens": 71256,
+        "model_calls": 7,
+        "normalized_tool_calls": 1,
+        "output_tokens": 920,
+        "repeat": 0,
+        "task": "merge-counts",
+        "tool_calls": 1,
+        "tool_schema_bytes": 138157,
+        "variant": "procedural",
+        "verified": true
+      }
+    },
+    {
+      "arm": "exec_only",
+      "error": "modbit-cli [\"task\", \"run\", \"--session\", \"e93f1f5a35cbd883c931e98baa667ef6\", \"--task\", \"08eda0ef9d89d3120440dd7ed1d372b6\", \"--model\", \"gemini-3.8-flash\", \"--max-turns\", \"40\", \"--wait\"]: run 01a23853af347421a58fb470be7f0090 resumed=false endpoint=openai model=gemini-3.8-flash\ntask state=Waiting wait_reason=Approval run_state=Running\n\nVerificationRunRecorded: non-passing checks []\nVerificationRunRecorded: non-passing checks []\nAcceptanceGateEvaluated: {\"candidate_revision\":2,\"event_type\":\"AcceptanceGateEvaluated\",\"gate_ref\":\"bfd92c3f72cd64e3a212c36584952e605a9dedb2a8aef2fa76d1dff3945bb74a\",\"gate_version\":\"gate-1\",\"human_required\":false,\"independent_review_required\":true,\"missing_evidence\":[\"independent_review\"],\"realized_risk_ref\":\"c3433645484a90204f15608d05fc7744e78f4749f96f0642905c583be5d3ce2a\",\"reject_reasons\":[\"a DENY-class diff invariant stands\"],\"required_assurance\":\"GOVERNED\",\"trigger\":\"COMPLETION_RUN\",\"verdict\":\"REJECT\",\"verification_run_id\":\"vr-73282eed79edde7c\"}\nlast events:\n  CheckpointCommitted {\"base_checkpoint_id\":\"01a23855-926a-7b20-939f-8f66a15497d5\",\"blobs_written\":0,\"bytes_written\":0,\"cache_hits\":2,\"capture_ms\":10,\"checkpoint_id\":\"01a23855-a14f-7a81-a972-cfe75fe92c15\",\"epoch\":11,\"event\n  TurnPrepared {\"event_type\":\"TurnPrepared\",\"ordinal\":11,\"plan_version\":2,\"run_id\":\"01a23853-af34-7421-a58f-b470be7f0090\"}\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":null,\"ordinal\":1,\"step_type\":{\"kind\":\"CONTEXT_COMPILE\"},\"turn_id\":\"01a23855-a162-7b01-b683-e1882514d6a4\"}\n  StepStarted {\"event_type\":\"StepStarted\"}\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"d7c094fcef0d72beec1a3d3c38f0c930127a59d773361279cefb29b344712c12\"}\n  ContextPackCompiled {\"context_pack_id\":\"224d6fe320c09bfb401f6a47017abc59afe5dec7444decd010ab389b451656f4\",\"event_type\":\"ContextPackCompiled\"}\n  ToolProjectionSelected {\"dropped\":[],\"event_type\":\"ToolProjectionSelected\",\"leg_role\":\"solver\",\"max_projection_bytes\":32768,\"mode\":\"exec_only\",\"projected\":[\"plan.update\",\"proc.exec\",\"proc.wait\",\"task.complete\",\"tool.search\"\n  CapabilitySnapshotRecorded {\"event_type\":\"CapabilitySnapshotRecorded\",\"snapshot\":{\"config_generation\":\"d86df14f4a53374348f688d7\",\"config_ref\":\"d86df14f4a53374348f688d7e1ac7484bd50b68b2ae091f46f300a27c7cdefba\",\"epoch\":11,\"execut\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":\"d7c094fcef0d72beec1a3d3c38f0c930127a59d773361279cefb29b344712c12\",\"ordinal\":2,\"step_type\":{\"kind\":\"MODEL_INVOKE\"},\"turn_id\":\"01a23855-a162-7b01-b683-e1882514\n  StepStarted {\"event_type\":\"StepStarted\"}\n  ModelInvocationStarted {\"event_type\":\"ModelInvocationStarted\",\"model_route\":{\"cache_key\":\"ad2f8899960bd89fdb2d872cd5005a82bfd016e2e108b80c3b1990b1faa5a7af\",\"endpoint\":\"openai\",\"max_output_tokens\":16384,\"model\":\"gemini-3.8-f\n  ModelUsageRecorded {\"cached_input_tokens\":10884,\"event_type\":\"ModelUsageRecorded\",\"input_tokens\":13616,\"output_tokens\":42,\"reported\":true,\"route\":{\"endpoint\":\"openai\",\"kind\":\"open_ai\",\"provider_request_id\":null,\"reason\"\n  ModelInvocationCompleted {\"event_type\":\"ModelInvocationCompleted\",\"requested_actions\":true}\n  RoutingAttemptRecorded {\"attempt\":11,\"cache_write_tokens\":0,\"cached_input_tokens\":10884,\"cost_minor\":null,\"event_type\":\"RoutingAttemptRecorded\",\"input_tokens\":13616,\"latency_ms\":5530,\"outcome\":\"SUCCEEDED\",\"output_tokens\":42\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"2c395804d40b74fa691e6dbb84a29aea940b10eaa496987c83a542cb8d70df85\"}\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":null,\"ordinal\":3,\"step_type\":{\"kind\":\"PROCEDURE_RUN\"},\"turn_id\":\"01a23855-a162-7b01-b683-e1882514d6a4\"}\n  StepStarted {\"event_type\":\"StepStarted\"}\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"9daf170136636f39c1806c7a382e1e3042d56ac46dce212c326411b2ddbc86de\"}\n  TurnVerifying {\"event_type\":\"TurnVerifying\"}\n  TurnCompleted {\"event_type\":\"TurnCompleted\"}\n  CheckpointStarted {\"base_checkpoint_id\":\"01a23855-a14f-7a81-a972-cfe75fe92c15\",\"checkpoint_id\":\"01a23855-ca9f-7952-b037-453ec7f7fc5c\",\"epoch\":12,\"event_type\":\"CheckpointStarted\",\"kind\":\"DELTA\",\"reason\":\"turn_boundary\"}\n  CheckpointCommitted {\"base_checkpoint_id\":\"01a23855-a14f-7a81-a972-cfe75fe92c15\",\"blobs_written\":0,\"bytes_written\":0,\"cache_hits\":2,\"capture_ms\":11,\"checkpoint_id\":\"01a23855-ca9f-7952-b037-453ec7f7fc5c\",\"epoch\":12,\"event\n  RouteReevaluated {\"boundary\":\"QUALITY\",\"cache_state\":null,\"chosen\":\"openai/gemini-3.8-flash\",\"current\":\"openai/gemini-3.8-flash\",\"decision\":\"STAY\",\"economics_version\":\"economics-1\",\"event_type\":\"RouteReevaluated\",\"pla\n  AgentNodeTransitioned {\"agent_id\":\"01a23853-af42-7981-b7b0-a28bb02e10d1\",\"event_type\":\"AgentNodeTransitioned\",\"from\":\"RUNNING\",\"reason\":\"3 turns without progress\",\"run_id\":\"01a23853-af34-7421-a58f-b470be7f0090\",\"to\":\"WAITI\n  CapacityTicketReleased {\"event_type\":\"CapacityTicketReleased\",\"holder\":\"run:08eda0ef-9d89-d312-0440-dd7ed1d372b6\",\"reason\":\"RELEASED\",\"ticket_id\":\"t-1\"}",
+      "schema_bytes_per_request": [],
+      "state": "NotRun",
+      "trial": {
+        "agent_ms": 0,
+        "cached_input_tokens": 0,
+        "cold_ms": 0,
+        "input_tokens": 0,
+        "model_calls": 0,
+        "normalized_tool_calls": 0,
+        "output_tokens": 0,
+        "repeat": 0,
+        "task": "merge-counts",
+        "tool_calls": 0,
+        "tool_schema_bytes": 0,
+        "variant": "exec_only",
+        "verified": false
+      }
+    },
+    {
+      "arm": "direct",
+      "error": null,
+      "schema_bytes_per_request": [
+        16095,
+        18078,
+        18078,
+        18078,
+        18078
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 21853,
+        "cached_input_tokens": 20026,
+        "cold_ms": 0,
+        "input_tokens": 42218,
+        "model_calls": 5,
+        "normalized_tool_calls": 1,
+        "output_tokens": 558,
+        "repeat": 0,
+        "task": "flatten-nested",
+        "tool_calls": 1,
+        "tool_schema_bytes": 88407,
+        "variant": "direct",
+        "verified": true
+      }
+    },
+    {
+      "arm": "procedural",
+      "error": null,
+      "schema_bytes_per_request": [
+        18013,
+        18013,
+        18013,
+        18013,
+        20024,
+        20024,
+        20024,
+        20024,
+        20024
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 54928,
+        "cached_input_tokens": 48664,
+        "cold_ms": 0,
+        "input_tokens": 88916,
+        "model_calls": 9,
+        "normalized_tool_calls": 1,
+        "output_tokens": 807,
+        "repeat": 0,
+        "task": "flatten-nested",
+        "tool_calls": 1,
+        "tool_schema_bytes": 172172,
+        "variant": "procedural",
+        "verified": true
+      }
+    },
+    {
+      "arm": "exec_only",
+      "error": "modbit-cli [\"task\", \"run\", \"--session\", \"e85227a32595f1b70d74c3d0a0fcb6e1\", \"--task\", \"4a45eacf6caf9ca6bf492b239f6af1c6\", \"--model\", \"gemini-3.8-flash\", \"--max-turns\", \"40\", \"--wait\"]: run 01a23855747d7413b8b18bd3d19b5d6f resumed=false endpoint=openai model=gemini-3.8-flash\ntask state=Waiting wait_reason=Approval run_state=Running\n\nVerificationRunRecorded: non-passing checks []\nVerificationRunRecorded: non-passing checks []\nAcceptanceGateEvaluated: {\"candidate_revision\":2,\"event_type\":\"AcceptanceGateEvaluated\",\"gate_ref\":\"1b23936cc55a2fb6fd80360c67324721aeb02bd23fa2a1bdaf1173fc57c23cea\",\"gate_version\":\"gate-1\",\"human_required\":false,\"independent_review_required\":true,\"missing_evidence\":[\"independent_review\"],\"realized_risk_ref\":\"030f82049ba22ce486f9a95711e718ed55fb232824686024a1260264c10f2c8d\",\"reject_reasons\":[\"a DENY-class diff invariant stands\"],\"required_assurance\":\"GOVERNED\",\"trigger\":\"COMPLETION_RUN\",\"verdict\":\"REJECT\",\"verification_run_id\":\"vr-c28e266613c4dc2c\"}\nlast events:\n  CheckpointStarted {\"base_checkpoint_id\":\"01a23859-bb26-74f1-87f6-a364b8232221\",\"checkpoint_id\":\"01a23859-cc0c-7fb2-a0f9-604e460fe917\",\"epoch\":40,\"event_type\":\"CheckpointStarted\",\"kind\":\"DELTA\",\"reason\":\"turn_boundary\"}\n  CheckpointCommitted {\"base_checkpoint_id\":\"01a23859-bb26-74f1-87f6-a364b8232221\",\"blobs_written\":0,\"bytes_written\":0,\"cache_hits\":2,\"capture_ms\":11,\"checkpoint_id\":\"01a23859-cc0c-7fb2-a0f9-604e460fe917\",\"epoch\":40,\"event\n  TurnPrepared {\"event_type\":\"TurnPrepared\",\"ordinal\":40,\"plan_version\":2,\"run_id\":\"01a23855-747d-7413-b8b1-8bd3d19b5d6f\"}\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":null,\"ordinal\":1,\"step_type\":{\"kind\":\"CONTEXT_COMPILE\"},\"turn_id\":\"01a23859-cc21-7ba3-873f-176611dcac3f\"}\n  StepStarted {\"event_type\":\"StepStarted\"}\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"47092f37bd196a1e4d4fed048fe6d39fc15251f88fb72c8f1886ff1f4eb1b4c2\"}\n  ContextPackCompiled {\"context_pack_id\":\"476955b0e6a5ff5761f2f89bb01b98a042eff7dbe9c5819fced6fc581af5c0e5\",\"event_type\":\"ContextPackCompiled\"}\n  ToolProjectionSelected {\"dropped\":[],\"event_type\":\"ToolProjectionSelected\",\"leg_role\":\"solver\",\"max_projection_bytes\":32768,\"mode\":\"exec_only\",\"projected\":[\"plan.update\",\"proc.exec\",\"proc.wait\",\"task.complete\",\"tool.search\"\n  CapabilitySnapshotRecorded {\"event_type\":\"CapabilitySnapshotRecorded\",\"snapshot\":{\"config_generation\":\"d86df14f4a53374348f688d7\",\"config_ref\":\"d86df14f4a53374348f688d7e1ac7484bd50b68b2ae091f46f300a27c7cdefba\",\"epoch\":40,\"execut\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":\"47092f37bd196a1e4d4fed048fe6d39fc15251f88fb72c8f1886ff1f4eb1b4c2\",\"ordinal\":2,\"step_type\":{\"kind\":\"MODEL_INVOKE\"},\"turn_id\":\"01a23859-cc21-7ba3-873f-176611dc\n  StepStarted {\"event_type\":\"StepStarted\"}\n  ModelInvocationStarted {\"event_type\":\"ModelInvocationStarted\",\"model_route\":{\"cache_key\":\"c4331c4efffd0685f2127ec83816d87009032df9e93157540a4e24afb9a4dc51\",\"endpoint\":\"openai\",\"max_output_tokens\":16384,\"model\":\"gemini-3.8-f\n  ModelUsageRecorded {\"cached_input_tokens\":50572,\"event_type\":\"ModelUsageRecorded\",\"input_tokens\":55048,\"output_tokens\":163,\"reported\":true,\"route\":{\"endpoint\":\"openai\",\"kind\":\"open_ai\",\"provider_request_id\":null,\"reason\n  ModelInvocationCompleted {\"event_type\":\"ModelInvocationCompleted\",\"requested_actions\":true}\n  RoutingAttemptRecorded {\"attempt\":40,\"cache_write_tokens\":0,\"cached_input_tokens\":50572,\"cost_minor\":null,\"event_type\":\"RoutingAttemptRecorded\",\"input_tokens\":55048,\"latency_ms\":4300,\"outcome\":\"SUCCEEDED\",\"output_tokens\":16\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"e4f322c9239a5a6bb1c459ed469e88533ca0af47aa81f53e929df6fb803fd492\"}\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":null,\"ordinal\":3,\"step_type\":{\"kind\":\"SELF_REVIEW\"},\"turn_id\":\"01a23859-cc21-7ba3-873f-176611dcac3f\"}\n  StepStarted {\"event_type\":\"StepStarted\"}\n  StepFailed {\"event_type\":\"StepFailed\",\"failure_code\":\"PROGRAM_RUNNING\",\"output_ref\":\"1eec7df104bc830f1c5d7f6d419821e4c517f19b8a47f52c371f302e5fda3267\"}\n  TurnVerifying {\"event_type\":\"TurnVerifying\"}\n  TurnCompleted {\"event_type\":\"TurnCompleted\"}\n  CheckpointStarted {\"base_checkpoint_id\":\"01a23859-cc0c-7fb2-a0f9-604e460fe917\",\"checkpoint_id\":\"01a23859-dd10-7500-b534-cb004f82aa06\",\"epoch\":41,\"event_type\":\"CheckpointStarted\",\"kind\":\"DELTA\",\"reason\":\"turn_boundary\"}\n  CheckpointCommitted {\"base_checkpoint_id\":\"01a23859-cc0c-7fb2-a0f9-604e460fe917\",\"blobs_written\":0,\"bytes_written\":0,\"cache_hits\":2,\"capture_ms\":11,\"checkpoint_id\":\"01a23859-dd10-7500-b534-cb004f82aa06\",\"epoch\":41,\"event\n  AgentNodeTransitioned {\"agent_id\":\"01a23855-748a-7f80-be81-442a40fa25fa\",\"event_type\":\"AgentNodeTransitioned\",\"from\":\"RUNNING\",\"reason\":\"budget exhausted: max_turns 40/40 (BUDGET_EXHAUSTED)\",\"run_id\":\"01a23855-747d-7413-b8\n  CapacityTicketReleased {\"event_type\":\"CapacityTicketReleased\",\"holder\":\"run:4a45eacf-6caf-9ca6-bf49-2b239f6af1c6\",\"reason\":\"RELEASED\",\"ticket_id\":\"t-1\"}",
+      "schema_bytes_per_request": [],
+      "state": "NotRun",
+      "trial": {
+        "agent_ms": 0,
+        "cached_input_tokens": 0,
+        "cold_ms": 0,
+        "input_tokens": 0,
+        "model_calls": 0,
+        "normalized_tool_calls": 0,
+        "output_tokens": 0,
+        "repeat": 0,
+        "task": "flatten-nested",
+        "tool_calls": 0,
+        "tool_schema_bytes": 0,
+        "variant": "exec_only",
+        "verified": false
+      }
+    },
+    {
+      "arm": "direct",
+      "error": null,
+      "schema_bytes_per_request": [
+        16095,
+        16095,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 43059,
+        "cached_input_tokens": 46879,
+        "cold_ms": 0,
+        "input_tokens": 84240,
+        "model_calls": 9,
+        "normalized_tool_calls": 1,
+        "output_tokens": 823,
+        "repeat": 0,
+        "task": "cart-discount-order",
+        "tool_calls": 1,
+        "tool_schema_bytes": 158736,
+        "variant": "direct",
+        "verified": true
+      }
+    },
+    {
+      "arm": "procedural",
+      "error": null,
+      "schema_bytes_per_request": [
+        18013,
+        18013,
+        20024,
+        20024,
+        20024,
+        20024,
+        20024,
+        20024,
+        20024
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 52177,
+        "cached_input_tokens": 60611,
+        "cold_ms": 0,
+        "input_tokens": 102201,
+        "model_calls": 9,
+        "normalized_tool_calls": 1,
+        "output_tokens": 1267,
+        "repeat": 0,
+        "task": "cart-discount-order",
+        "tool_calls": 1,
+        "tool_schema_bytes": 176194,
+        "variant": "procedural",
+        "verified": true
+      }
+    },
+    {
+      "arm": "exec_only",
+      "error": "modbit-cli [\"task\", \"run\", \"--session\", \"0644ce5b87ca8b89bde76d103a8097cd\", \"--task\", \"9450070a914364a0a6844d388b0fc2f3\", \"--model\", \"gemini-3.8-flash\", \"--max-turns\", \"40\", \"--wait\"]: run 01a2385677f47fb0b277c0ffb2d6c0fd resumed=false endpoint=openai model=gemini-3.8-flash\ntask state=Waiting wait_reason=Approval run_state=Running\n\nVerificationRunRecorded: non-passing checks []\nVerificationRunRecorded: non-passing checks []\nAcceptanceGateEvaluated: {\"candidate_revision\":2,\"event_type\":\"AcceptanceGateEvaluated\",\"gate_ref\":\"63555f717c0281402e77cc1bdd5667554466715a71ca1844384db0d49e6f8f3e\",\"gate_version\":\"gate-1\",\"human_required\":false,\"independent_review_required\":true,\"missing_evidence\":[\"independent_review\"],\"realized_risk_ref\":\"90d05c931cdc52a740ed87055c9280942e2757a88ac78cf41ef85d7723d74175\",\"reject_reasons\":[\"a DENY-class diff invariant stands\"],\"required_assurance\":\"GOVERNED\",\"trigger\":\"COMPLETION_RUN\",\"verdict\":\"REJECT\",\"verification_run_id\":\"vr-29e0c81a44ac7910\"}\nlast events:\n  CheckpointCommitted {\"base_checkpoint_id\":\"01a2385e-c4f9-77e3-bc3e-4f1df4e4997f\",\"blobs_written\":0,\"bytes_written\":0,\"cache_hits\":3,\"capture_ms\":11,\"checkpoint_id\":\"01a2385e-e0e6-78f1-8b6e-33b6b00f84a3\",\"epoch\":35,\"event\n  TurnPrepared {\"event_type\":\"TurnPrepared\",\"ordinal\":35,\"plan_version\":2,\"run_id\":\"01a23856-77f4-7fb0-b277-c0ffb2d6c0fd\"}\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":null,\"ordinal\":1,\"step_type\":{\"kind\":\"CONTEXT_COMPILE\"},\"turn_id\":\"01a2385e-e0fa-7321-9b0b-55f50c6898ce\"}\n  StepStarted {\"event_type\":\"StepStarted\"}\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"3f5426a2b5d327ae5e7c310ebf40d5e3c1338364c8a379c4a4f23d6d7e9ba201\"}\n  ContextPackCompiled {\"context_pack_id\":\"e1c862aa88c0ad22ca6be52e726c202a7f3bb3e4f457b89dd3e2dc8e39bbe745\",\"event_type\":\"ContextPackCompiled\"}\n  ToolProjectionSelected {\"dropped\":[],\"event_type\":\"ToolProjectionSelected\",\"leg_role\":\"solver\",\"max_projection_bytes\":32768,\"mode\":\"exec_only\",\"projected\":[\"plan.update\",\"proc.exec\",\"proc.wait\",\"task.complete\",\"tool.search\"\n  CapabilitySnapshotRecorded {\"event_type\":\"CapabilitySnapshotRecorded\",\"snapshot\":{\"config_generation\":\"d86df14f4a53374348f688d7\",\"config_ref\":\"d86df14f4a53374348f688d7e1ac7484bd50b68b2ae091f46f300a27c7cdefba\",\"epoch\":35,\"execut\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":\"3f5426a2b5d327ae5e7c310ebf40d5e3c1338364c8a379c4a4f23d6d7e9ba201\",\"ordinal\":2,\"step_type\":{\"kind\":\"MODEL_INVOKE\"},\"turn_id\":\"01a2385e-e0fa-7321-9b0b-55f50c68\n  StepStarted {\"event_type\":\"StepStarted\"}\n  ModelInvocationStarted {\"event_type\":\"ModelInvocationStarted\",\"model_route\":{\"cache_key\":\"832d0b270fbd3b6e7d0056df6f3cf1d826c94cedac8deb76881782aff2c64121\",\"endpoint\":\"openai\",\"max_output_tokens\":16384,\"model\":\"gemini-3.8-f\n  ModelUsageRecorded {\"cached_input_tokens\":50424,\"event_type\":\"ModelUsageRecorded\",\"input_tokens\":53834,\"output_tokens\":41,\"reported\":true,\"route\":{\"endpoint\":\"openai\",\"kind\":\"open_ai\",\"provider_request_id\":null,\"reason\"\n  ModelInvocationCompleted {\"event_type\":\"ModelInvocationCompleted\",\"requested_actions\":true}\n  RoutingAttemptRecorded {\"attempt\":35,\"cache_write_tokens\":0,\"cached_input_tokens\":50424,\"cost_minor\":null,\"event_type\":\"RoutingAttemptRecorded\",\"input_tokens\":53834,\"latency_ms\":5261,\"outcome\":\"SUCCEEDED\",\"output_tokens\":41\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"78a385d2eb1f9a30f5c658e9d17915837cdf08002463539efbfe137016fd22b6\"}\n  StepScheduled {\"event_type\":\"StepScheduled\",\"input_ref\":null,\"ordinal\":3,\"step_type\":{\"kind\":\"PROCEDURE_RUN\"},\"turn_id\":\"01a2385e-e0fa-7321-9b0b-55f50c6898ce\"}\n  StepStarted {\"event_type\":\"StepStarted\"}\n  StepSucceeded {\"event_type\":\"StepSucceeded\",\"output_ref\":\"3625a7f745b7a362089ef91907a53c28c285b1c210324d82c61678b5c5978f1a\"}\n  TurnVerifying {\"event_type\":\"TurnVerifying\"}\n  TurnCompleted {\"event_type\":\"TurnCompleted\"}\n  CheckpointStarted {\"base_checkpoint_id\":\"01a2385e-e0e6-78f1-8b6e-33b6b00f84a3\",\"checkpoint_id\":\"01a2385e-f990-7061-9921-9cd066ed490b\",\"epoch\":36,\"event_type\":\"CheckpointStarted\",\"kind\":\"DELTA\",\"reason\":\"turn_boundary\"}\n  CheckpointCommitted {\"base_checkpoint_id\":\"01a2385e-e0e6-78f1-8b6e-33b6b00f84a3\",\"blobs_written\":0,\"bytes_written\":0,\"cache_hits\":3,\"capture_ms\":13,\"checkpoint_id\":\"01a2385e-f990-7061-9921-9cd066ed490b\",\"epoch\":36,\"event\n  RouteReevaluated {\"boundary\":\"QUALITY\",\"cache_state\":null,\"chosen\":\"openai/gemini-3.8-flash\",\"current\":\"openai/gemini-3.8-flash\",\"decision\":\"STAY\",\"economics_version\":\"economics-1\",\"event_type\":\"RouteReevaluated\",\"pla\n  AgentNodeTransitioned {\"agent_id\":\"01a23856-7802-7af0-b678-b0a71308017c\",\"event_type\":\"AgentNodeTransitioned\",\"from\":\"RUNNING\",\"reason\":\"3 turns without progress\",\"run_id\":\"01a23856-77f4-7fb0-b277-c0ffb2d6c0fd\",\"to\":\"WAITI\n  CapacityTicketReleased {\"event_type\":\"CapacityTicketReleased\",\"holder\":\"run:9450070a-9143-64a0-a684-4d388b0fc2f3\",\"reason\":\"RELEASED\",\"ticket_id\":\"t-1\"}",
+      "schema_bytes_per_request": [],
+      "state": "NotRun",
+      "trial": {
+        "agent_ms": 0,
+        "cached_input_tokens": 0,
+        "cold_ms": 0,
+        "input_tokens": 0,
+        "model_calls": 0,
+        "normalized_tool_calls": 0,
+        "output_tokens": 0,
+        "repeat": 0,
+        "task": "cart-discount-order",
+        "tool_calls": 0,
+        "tool_schema_bytes": 0,
+        "variant": "exec_only",
+        "verified": false
+      }
+    },
+    {
+      "arm": "direct",
+      "error": null,
+      "schema_bytes_per_request": [
+        16095,
+        16095,
+        16095,
+        16095,
+        16095,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078,
+        18078
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 61247,
+        "cached_input_tokens": 61669,
+        "cold_ms": 0,
+        "input_tokens": 106204,
+        "model_calls": 11,
+        "normalized_tool_calls": 1,
+        "output_tokens": 1050,
+        "repeat": 0,
+        "task": "invoice-rounding",
+        "tool_calls": 1,
+        "tool_schema_bytes": 188943,
+        "variant": "direct",
+        "verified": true
+      }
+    },
+    {
+      "arm": "procedural",
+      "error": null,
+      "schema_bytes_per_request": [
+        18013,
+        18013,
+        18013,
+        18013,
+        18013,
+        20024,
+        20024,
+        20024,
+        20024,
+        20024
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 54951,
+        "cached_input_tokens": 54731,
+        "cold_ms": 0,
+        "input_tokens": 98175,
+        "model_calls": 10,
+        "normalized_tool_calls": 1,
+        "output_tokens": 876,
+        "repeat": 0,
+        "task": "invoice-rounding",
+        "tool_calls": 1,
+        "tool_schema_bytes": 190185,
+        "variant": "procedural",
+        "verified": true
+      }
+    },
+    {
+      "arm": "exec_only",
+      "error": null,
+      "schema_bytes_per_request": [
+        8115,
+        8115,
+        8115,
+        8115,
+        8517,
+        8517,
+        8517
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 39265,
+        "cached_input_tokens": 19939,
+        "cold_ms": 0,
+        "input_tokens": 45727,
+        "model_calls": 7,
+        "normalized_tool_calls": 1,
+        "output_tokens": 684,
+        "repeat": 0,
+        "task": "invoice-rounding",
+        "tool_calls": 1,
+        "tool_schema_bytes": 58011,
+        "variant": "exec_only",
+        "verified": true
+      }
+    },
+    {
+      "arm": "direct",
+      "error": null,
+      "schema_bytes_per_request": [
+        16095,
+        16095,
+        16095,
+        18078,
+        18078,
+        18078,
+        18078
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 48591,
+        "cached_input_tokens": 29544,
+        "cold_ms": 0,
+        "input_tokens": 66143,
+        "model_calls": 7,
+        "normalized_tool_calls": 1,
+        "output_tokens": 833,
+        "repeat": 0,
+        "task": "inventory-reserve",
+        "tool_calls": 1,
+        "tool_schema_bytes": 120597,
+        "variant": "direct",
+        "verified": true
+      }
+    },
+    {
+      "arm": "procedural",
+      "error": null,
+      "schema_bytes_per_request": [
+        18013,
+        18013,
+        18013,
+        20024,
+        20024,
+        20024,
+        20024,
+        20024,
+        20024,
+        20024
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 58524,
+        "cached_input_tokens": 68370,
+        "cold_ms": 0,
+        "input_tokens": 111631,
+        "model_calls": 10,
+        "normalized_tool_calls": 1,
+        "output_tokens": 945,
+        "repeat": 0,
+        "task": "inventory-reserve",
+        "tool_calls": 1,
+        "tool_schema_bytes": 194207,
+        "variant": "procedural",
+        "verified": true
+      }
+    },
+    {
+      "arm": "exec_only",
+      "error": null,
+      "schema_bytes_per_request": [
+        8115,
+        8115,
+        8517,
+        8517,
+        8517
+      ],
+      "state": "ReadyForReview",
+      "trial": {
+        "agent_ms": 41273,
+        "cached_input_tokens": 10139,
+        "cold_ms": 0,
+        "input_tokens": 30967,
+        "model_calls": 5,
+        "normalized_tool_calls": 1,
+        "output_tokens": 607,
+        "repeat": 0,
+        "task": "inventory-reserve",
+        "tool_calls": 1,
+        "tool_schema_bytes": 41781,
+        "variant": "exec_only",
+        "verified": true
+      }
+    }
+  ]
+}

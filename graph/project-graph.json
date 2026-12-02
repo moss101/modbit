@@ -38662,7 +38662,15 @@
     "run:38990216920",
     "test:services/modbit-core/tests/px_114_projection.rs::qual_px_114_exec_only_shows_the_small_surface_and_programs_do_the_work_through_the_pipeline",
     "test:services/modbit-core/tests/px_114_projection.rs::qual_px_114_the_schema_budget_drops_the_lowest_priority_tools_first_and_records_it",
-    "test:services/modbit-core/tests/px_114_projection.rs::qual_px_114_a_hidden_tool_called_directly_is_refused_and_a_program_still_reaches_it"
+    "test:services/modbit-core/tests/px_114_projection.rs::qual_px_114_a_hidden_tool_called_directly_is_refused_and_a_program_still_reaches_it",
+    "run:gha-46947924846",
+    "artifact:benchmarks/live-results/live-core/46947924846/px114-report.json",
+    "artifact:benchmarks/live-results/live-core/46947924846/README.md",
+    "artifact:evidence/m10/PX-114/TASK_CARD.md",
+    "artifact:evidence/m10/PX-114/unread-usage-estimate-2026-12-02.txt",
+    "artifact:evidence/m10/PX-114/harness-tests-2026-12-02.txt",
+    "artifact:evidence/m10/PX-114/live-core-run-46947924846.json",
+    "test:services/modbit-core/tests/px_114_trial.rs::a_run_that_stops_before_it_ends_is_still_measured_and_charged"
    ],
    "notes": [
     {
@@ -38670,10 +38678,16 @@
      "from": "WIRED",
      "to": "REAL_TESTING",
      "note": "graph integration 2026-10-17 on main dbe83fc9: Exec-only projection, schema-bytes budget with recorded degradation, kernel-gated deferred tools and per-task/per-model selection are proven; the live paired trial over at least thirty tasks has never run (the harness reports NOT_EVALUATED) Open: live paired trial (>= 30 tasks, both arms, intervals, recorded verdict) not run; there is no live-evals job fo"
+    },
+    {
+     "at": "2026-12-02T20:18:55Z",
+     "from": "REAL_TESTING",
+     "to": "REAL_TESTING",
+     "note": "Live paired trial ran 2026-12-02 (live-core 46947924846, main ac245287, gemini-3.8-flash): 90 runs; exec_only vs procedural accuracy -0.733 [-0.867,-0.567] WORSE, default stays. Its token figures and spend account are invalid: 22 exec_only runs that did not end cleanly were reported with 0 tokens and charged nothing (harness returned before reading economics; est. true spend 9.8-22 USD vs cap 10). Harness fixed (read every run, held reserves). Needs a re-run at an owner-set cap."
     }
    ],
    "owner_agent": "graph-integrator",
-   "status_changed_on": "2026-10-17T06:34:57Z"
+   "status_changed_on": "2026-12-02T20:18:55Z"
   },
   {
    "id": "PX-115",

@@ -7,7 +7,7 @@
   "scope_rule": "docs/*.md, root *.md except MANIFEST.md, docs/decisions/*.md, graph JSON/Markdown, tools/*.py, evidence payloads; manifests exclude themselves and transient caches",
   "counts": {
     "docs": 97,
-    "root_and_tooling": 2597,
+    "root_and_tooling": 2601,
     "docs_bytes": 2419619
   },
   "sections": [
@@ -3207,6 +3207,26 @@
       "path": "evidence/m10/PX-113/evidence.json",
       "bytes": 1948,
       "sha256": "f3482faec71e1074ab11e7eac875490685d6ff66e9de12019708ca173efa1ed9"
+    },
+    {
+      "path": "evidence/m10/PX-114/TASK_CARD.md",
+      "bytes": 5428,
+      "sha256": "e192a11d237eb1774b154bca2dc0fbc0adc284fed4853fd58b45d4b42000a0f6"
+    },
+    {
+      "path": "evidence/m10/PX-114/harness-tests-2026-12-02.txt",
+      "bytes": 1845,
+      "sha256": "d47956d19a359318fbe4b92de1a7b6dc8b7b93f6c5b6d98411704934c79e6525"
+    },
+    {
+      "path": "evidence/m10/PX-114/live-core-run-46947924846.json",
+      "bytes": 3540,
+      "sha256": "59fa48ab889cc87feb227fc210607c2a7e3379b08e23af0ddcfbd32396b67558"
+    },
+    {
+      "path": "evidence/m10/PX-114/unread-usage-estimate-2026-12-02.txt",
+      "bytes": 3248,
+      "sha256": "33b22050f83e4fdab6182cc22b19f444419c16fe2d4d28f5ac644b452c12b253"
     },
     {
       "path": "evidence/m10/PX-115/ci-run-40576148614.json",
@@ -13855,8 +13875,8 @@
     },
     {
       "path": "graph/project-graph.json",
-      "bytes": 2658931,
-      "sha256": "64ee849bc9eec98e4f2b945dfa6fc486e0af03dd080d31ef4f94219f27e0a659"
+      "bytes": 2660085,
+      "sha256": "8b3340781a6fa3cb4939cb56c98ddd34ee72f0293beaa2223f8a7701a3e11aae"
     },
     {
       "path": "tools/build_graph.py",
