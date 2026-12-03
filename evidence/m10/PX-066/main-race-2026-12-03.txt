@@ -1,0 +1,23 @@
+# PX-066 test race on main (2026-12-03): qual_px_066_an_external_sigkill_while_the_apply_is_writing_recovers_whole
+
+## main run 47001844278 on e9bf518b, rust CI_COMPATIBLE (macos-latest), attempt 1
+  test qual_px_066_an_external_sigkill_while_the_apply_is_writing_recovers_whole ... FAILED
+  ---- qual_px_066_an_external_sigkill_while_the_apply_is_writing_recovers_whole stdout ----
+  thread 'qual_px_066_an_external_sigkill_while_the_apply_is_writing_recovers_whole' (1353954) panicked at services/modbit-core/tests/worktrees_px.rs:1412:9:
+    left: Some("af1f7e7f5d20fc911898689b9504e90ca1deaba3d03d83752addfc69bfbc17a4")
+   right: Some("af1f7e7f5d20fc911898689b9504e90ca1deaba3d03d83752addfc69bfbc17a4")
+      qual_px_066_an_external_sigkill_while_the_apply_is_writing_recovers_whole
+  test result: FAILED. 41 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 60.00s
+
+## cause (test, not product)
+The test polls the checkout until it differs from before the apply, then asserts a.txt was written. crates/git/src/apply.rs write_atomic writes <name>.modbit-apply-<id>.tmp and then renames it into place, and tree_hashes lists the temp file: a poll between the write and the rename broke the loop with a.txt unchanged. The product held the apply mid-write as designed.
+
+## fix
+The loop ignores .modbit-apply-* temp files: the checkout counts as written once a path itself changed. The assertions after it are unchanged.
+
+## local, macOS arm64, branch fix/px-066-px-076-test-races (main e9bf518b + the fix)
+  px066 run 1: test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 41 filtered out; finished in 5.91s
+  px066 run 2: test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 41 filtered out; finished in 5.57s
+  px066 run 3: test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 41 filtered out; finished in 5.43s
+  px066 run 4: test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 41 filtered out; finished in 5.30s
+  px066 run 5: test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 41 filtered out; finished in 5.37s

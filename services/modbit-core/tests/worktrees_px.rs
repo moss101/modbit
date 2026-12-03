@@ -1400,7 +1400,15 @@ async fn qual_px_066_an_external_sigkill_while_the_apply_is_writing_recovers_who
                 r = &mut call => panic!("the apply returned while it should be held mid-write: {r:?}"),
                 _ = tokio::time::sleep(Duration::from_millis(50)) => {}
             }
-            if tree_hashes(&root) != before {
+            // A file is written atomically: its temp file (`<name>.modbit-apply-
+            // <id>.tmp`) appears before the rename puts it in place, and a poll
+            // can land between the two (main run 47001844278, macOS). The
+            // checkout counts as written once a path itself has changed.
+            let written: BTreeMap<String, String> = tree_hashes(&root)
+                .into_iter()
+                .filter(|(p, _)| !p.contains(".modbit-apply-"))
+                .collect();
+            if written != before {
                 break;
             }
             assert!(

@@ -2589,7 +2589,12 @@ async fn qual_px_076_the_audit_of_a_session_holds_counts_and_no_content_and_fram
     steps.push(fx(call("computer.release", json!({}))));
     let opts = Opts {
         env: vec![
-            ("MODBIT_COMPUTER_RETENTION_SECS", "10".into()),
+            // Long enough for the twelve approved inputs to read the tree they
+            // name their elements from: at 10 s a slow runner saw the tree
+            // removed under retention mid-script (main run 47001844278,
+            // Windows); the frame's removal is still awaited below, well inside
+            // WAIT_SECS.
+            ("MODBIT_COMPUTER_RETENTION_SECS", "45".into()),
             // The person pressing a key parks the controller; keep the cooldown short.
             ("MODBIT_COMPUTER_HUMAN_COOLDOWN_MS", "200".into()),
         ],
