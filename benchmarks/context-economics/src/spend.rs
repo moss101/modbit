@@ -95,6 +95,9 @@ impl std::error::Error for CapReached {}
 #[derive(Debug, Default)]
 struct Inner {
     spent_usd: f64,
+    /// Reserves of work in flight ([`SpendMeter::hold`]): not spent yet, but
+    /// no further work may count on them.
+    held_usd: f64,
     calls: u64,
     input_tokens: u64,
     output_tokens: u64,
@@ -177,27 +180,68 @@ impl SpendMeter {
         i.unknown_usage_calls += 1;
     }
 
-    /// May a call that could cost up to `reserve_usd` start? On refusal the
-    /// meter remembers that the cap ended the run.
+    /// May a call that could cost up to `reserve_usd` start? Reserves held by
+    /// work still in flight count against the cap. On refusal the meter
+    /// remembers that the cap ended the run.
     ///
     /// # Errors
     /// The cap would be exceeded.
     pub fn admit(&self, reserve_usd: f64) -> Result<(), CapReached> {
         let mut i = self.lock();
-        if i.spent_usd + reserve_usd.max(0.0) > self.cap_usd || i.spent_usd >= self.cap_usd {
+        Self::admit_locked(&mut i, self.cap_usd, reserve_usd)
+    }
+
+    fn admit_locked(i: &mut Inner, cap_usd: f64, reserve_usd: f64) -> Result<(), CapReached> {
+        let committed = i.spent_usd + i.held_usd;
+        if committed + reserve_usd.max(0.0) > cap_usd || i.spent_usd >= cap_usd {
             i.stopped_by_cap = true;
             return Err(CapReached {
-                cap_usd: self.cap_usd,
+                cap_usd,
                 spent_usd: i.spent_usd,
             });
         }
         Ok(())
     }
 
-    /// Dollars left before the cap.
+    /// Admit work that may cost up to `reserve_usd` and hold that much until
+    /// it is settled, so work running in parallel can never together pass
+    /// the cap: each must fit beside what the others hold.
+    ///
+    /// # Errors
+    /// The cap would be exceeded.
+    pub fn hold(&self, reserve_usd: f64) -> Result<(), CapReached> {
+        let mut i = self.lock();
+        Self::admit_locked(&mut i, self.cap_usd, reserve_usd)?;
+        i.held_usd += reserve_usd.max(0.0);
+        Ok(())
+    }
+
+    /// Settle work admitted by [`SpendMeter::hold`]: its reserve is released
+    /// and what it used is charged. Work whose usage could not be read is
+    /// charged its whole reserve and counted as unknown: an unread cost is
+    /// never free.
+    pub fn settle(&self, reserve_usd: f64, used: Option<(Price, u64, u64)>) {
+        let mut i = self.lock();
+        i.held_usd = (i.held_usd - reserve_usd.max(0.0)).max(0.0);
+        i.calls += 1;
+        match used {
+            Some((price, input_tokens, output_tokens)) => {
+                i.spent_usd += price.cost_usd(input_tokens, output_tokens).max(0.0);
+                i.input_tokens += input_tokens;
+                i.output_tokens += output_tokens;
+            }
+            None => {
+                i.spent_usd += reserve_usd.max(0.0);
+                i.unknown_usage_calls += 1;
+            }
+        }
+    }
+
+    /// Dollars left before the cap, less what work in flight holds.
     #[must_use]
     pub fn remaining_usd(&self) -> f64 {
-        (self.cap_usd - self.lock().spent_usd).max(0.0)
+        let i = self.lock();
+        (self.cap_usd - i.spent_usd - i.held_usd).max(0.0)
     }
 
     /// The account so far.
@@ -280,5 +324,33 @@ mod tests {
         assert!(SpendMeter::new(0.0).is_err() && SpendMeter::new(f64::NAN).is_err());
         let s = LiveStatus::new("px999", vec![], r);
         assert!(!s.complete && s.missing.len() == 1, "{s:?}");
+    }
+
+    #[test]
+    fn held_reserves_keep_parallel_work_inside_the_cap_and_an_unread_cost_is_charged_whole() {
+        let m = SpendMeter::new(1.0).unwrap();
+        let p = Price {
+            input_per_mtok_usd: 1.0,
+            output_per_mtok_usd: 1.0,
+        };
+        // Three runs that may each cost 0.4: the third does not fit beside the
+        // two in flight, although nothing is spent yet.
+        assert!(m.hold(0.4).is_ok());
+        assert!(m.hold(0.4).is_ok());
+        assert!(m.hold(0.4).is_err(), "0.8 held + 0.4 would pass the cap");
+        assert!((m.remaining_usd() - 0.2).abs() < 1e-9);
+        // One settles cheaply: its reserve is released, its usage charged.
+        m.settle(0.4, Some((p, 50_000, 50_000)));
+        assert!((m.record().spent_usd - 0.1).abs() < 1e-9);
+        assert!(m.hold(0.4).is_ok(), "0.1 spent + 0.8 held fits");
+        // One whose usage could not be read is charged its whole reserve.
+        m.settle(0.4, None);
+        let r = m.record();
+        assert!((r.spent_usd - 0.5).abs() < 1e-9, "{r:?}");
+        assert_eq!((r.calls, r.unknown_usage_calls), (2, 1));
+        assert_eq!(r.input_tokens, 50_000);
+        // A meter that never holds behaves as before.
+        let plain = SpendMeter::new(1.0).unwrap();
+        assert!(plain.admit(1.0).is_ok() && plain.admit(1.01).is_err());
     }
 }

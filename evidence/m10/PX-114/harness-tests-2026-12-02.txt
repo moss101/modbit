@@ -1,0 +1,22 @@
+# PX-114 trial harness tests, local macOS arm64, real modbit-core, modbit-cli and modbit-execd at branch px-114-trial-spend-accounting (main 90b573b5 + this change), scripted provider, 2026-12-02
+
+## services/modbit-core/tests/px_114_trial.rs
+test the_capped_matrix_stops_when_the_cap_refuses_and_charges_what_the_runs_used ... ok
+test a_run_that_stops_before_it_ends_is_still_measured_and_charged ... ok
+test the_trial_harness_runs_three_arms_through_the_real_core_and_reports_every_run ... ok
+test the_trial_harness_is_unchanged_when_every_program_outlives_the_inline_grace ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 28.26s
+
+## spend meter unit tests (benchmarks/context-economics, lib)
+  3 passed (the two before and held_reserves_keep_parallel_work_inside_the_cap_and_an_unread_cost_is_charged_whole)
+
+## mutation: run_trial returns before measuring a run that did not end cleanly (the behaviour of live-core 46947924846), then restored and rebuilt
+  thread 'a_run_that_stops_before_it_ends_is_still_measured_and_charged' (8290245) panicked at services/modbit-core/tests/px_114_trial.rs:345:5:
+  its model calls and tokens were read from the Core: Trial { variant: "exec_only", task: "range-sum-inclusive", repeat: 0, input_tokens: 0, output_tokens: 0, cached_input_tokens: 0, tool_calls: 0, normalized_tool_calls: 0, model_calls: 0, agent_ms: 614, cold_ms: 0, verified: false, tool_schema_bytes: 0 }
+  test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3 filtered out; finished in 5.98s
+
+## fmt and clippy
+cargo fmt --all -- --check: exit 0
+cargo clippy --locked -p modbit-bench-context-economics --all-targets -- -D warnings: exit 0
+cargo clippy --locked -p modbit-core --test px_114_trial -- -D warnings: exit 0
+cargo test -p modbit-bench-context-economics: every suite ok

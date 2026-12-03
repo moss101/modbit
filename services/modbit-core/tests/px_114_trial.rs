@@ -272,3 +272,94 @@ async fn the_capped_matrix_stops_when_the_cap_refuses_and_charges_what_the_runs_
         "a partial matrix must not validate"
     );
 }
+
+/// A run that does not end cleanly is still measured and charged (live-core
+/// 46947924846: 22 runs that stopped waiting on a person or their turn budget
+/// were reported with zero tokens and charged nothing, so the report's token
+/// figures and the spend cap could not see them). Here the exec-only arm's
+/// model only talks, so its run stalls and ends waiting for a person: the
+/// harness still reads its model calls and tokens from the Core, counts it as
+/// not verified, and the meter charges what it used; no run's usage is
+/// unknown.
+#[tokio::test(flavor = "multi_thread")]
+async fn a_run_that_stops_before_it_ends_is_still_measured_and_charged() {
+    let tasks: Vec<TrialTask> = builtin_suite().into_iter().take(1).collect();
+    let suite = Arc::new(tasks.clone());
+    let reply_suite = Arc::clone(&suite);
+    let (base, _seen) = scripted_model_fn(Arc::new(move |body, _results| {
+        let arm = arm_of(body);
+        let task = task_of(body, &reply_suite);
+        if arm == Arm::ExecOnly {
+            return json!({"text": "Let me think about how to approach this."});
+        }
+        if let Some(wait) = program_wait_reply(body) {
+            return wait;
+        }
+        solve_script(task, arm, false)
+            .get(script_steps_done(body))
+            .cloned()
+            .unwrap_or_else(|| json!({"text": "nothing further"}))
+    }))
+    .await;
+    let core_bin = std::path::PathBuf::from(env!("CARGO_BIN_EXE_modbit-core"));
+    let cli = core_bin.with_file_name(if cfg!(windows) {
+        "modbit-cli.exe"
+    } else {
+        "modbit-cli"
+    });
+    assert!(cli.exists(), "build modbit-cli first: {}", cli.display());
+    let cfg = RunConfig {
+        cli,
+        core: core_bin,
+        model: "gpt-5-mini".into(),
+        env: model_env(&base),
+        max_turns: 10,
+        live: false,
+    };
+    let price = Price {
+        input_per_mtok_usd: 10.0,
+        output_per_mtok_usd: 10.0,
+    };
+    let meter = SpendMeter::new(5.0).unwrap();
+    let capped = tokio::task::spawn_blocking({
+        let cfg = cfg.clone();
+        let tasks = tasks.clone();
+        move || {
+            let c = run_matrix_capped(&cfg, &tasks, 1, 1, &meter, price, 0.5);
+            (c, meter.remaining_usd())
+        }
+    })
+    .await
+    .unwrap();
+    let (capped, remaining) = capped;
+    assert_eq!(capped.runs.len(), 3, "1 task x 1 repeat x 3 arms");
+    let stalled = capped.runs.iter().find(|r| r.arm == Arm::ExecOnly).unwrap();
+    assert!(
+        stalled.error.is_some(),
+        "the talking run did not end cleanly: {stalled:?}"
+    );
+    assert!(
+        stalled.trial.model_calls >= 2 && stalled.trial.input_tokens > 0,
+        "its model calls and tokens were read from the Core: {:?}",
+        stalled.trial
+    );
+    assert!(!stalled.trial.verified, "not ended cleanly is not solved");
+    assert!(
+        !stalled.schema_bytes_per_request.is_empty(),
+        "its requests were measured too"
+    );
+    for r in capped.runs.iter().filter(|r| r.arm != Arm::ExecOnly) {
+        assert!(r.error.is_none() && r.trial.verified, "{r:?}");
+    }
+    // The meter charged every run what it used, the stalled one included.
+    let input: u64 = capped.runs.iter().map(|r| r.trial.input_tokens).sum();
+    assert_eq!(capped.spend.input_tokens, input, "{:?}", capped.spend);
+    assert_eq!(capped.spend.unknown_usage_calls, 0, "{:?}", capped.spend);
+    assert_eq!(capped.spend.calls, 3);
+    // Nothing is still held once every run has settled.
+    assert!(
+        (remaining - (5.0 - capped.spend.spent_usd)).abs() < 1e-9,
+        "{remaining} {:?}",
+        capped.spend
+    );
+}

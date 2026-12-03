@@ -1,0 +1,14 @@
+{
+  "row": "px114",
+  "complete": true,
+  "missing": [],
+  "spend": {
+    "cap_usd": 10.0,
+    "spent_usd": 4.11099,
+    "calls": 90,
+    "input_tokens": 5166540,
+    "output_tokens": 62956,
+    "unknown_usage_calls": 22,
+    "stopped_by_cap": false
+  }
+}

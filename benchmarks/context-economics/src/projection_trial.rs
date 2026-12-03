@@ -252,7 +252,7 @@ pub fn run_trial(cfg: &RunConfig, arm: Arm, task: &TrialTask, repeat: u32) -> Ru
         )?;
         let tid = word_after(&created, "task").ok_or("no task id")?.to_owned();
         let turns = cfg.max_turns.to_string();
-        if let Err(e) = cli(
+        let ran = cli(
             cfg,
             arm,
             data.path(),
@@ -269,74 +269,34 @@ pub fn run_trial(cfg: &RunConfig, arm: Arm, task: &TrialTask, repeat: u32) -> Ru
                 &turns,
                 "--wait",
             ],
-        ) {
-            // A run that did not end cleanly is reported with the Core's own
-            // account of why: the gate verdicts and every non-passing check.
-            return Err(format!(
-                "{e}\n{}",
-                why_not_done(cfg, arm, data.path(), &session)
-            ));
-        }
+        );
         rec.trial.agent_ms = u64::try_from(started.elapsed().as_millis()).unwrap_or(u64::MAX);
-        let status = cli(cfg, arm, data.path(), &["task", "status", "--task", &tid])?;
-        rec.state = field(&status, "state").unwrap_or("unknown").to_owned();
-        let econ = cli(
+        // A run that did not end cleanly (it waits on a person, ran out of
+        // turns, or its gate refused it) still made model calls: its account
+        // is read from the Core either way, so the report and the spend cap
+        // see what it used instead of a zero.
+        let measured = measure(
             cfg,
             arm,
             data.path(),
-            &["task", "economics", "--task", &tid],
-        )?;
-        rec.trial.verified = field(&econ, "verified") == Some("true");
-        rec.trial.model_calls = u32::try_from(num(&econ, "calls")).unwrap_or(u32::MAX);
-        rec.trial.input_tokens = num(&econ, "input_tokens");
-        rec.trial.output_tokens = num(&econ, "output_tokens");
-        rec.trial.cached_input_tokens = num(&econ, "cached_input");
-        let events = cli(
-            cfg,
-            arm,
-            data.path(),
-            &[
-                "events",
-                "tail",
-                "--session",
-                &session,
-                "--count",
-                "100000",
-                "--json",
-            ],
-        )?;
-        let mut calls = std::collections::BTreeSet::new();
-        for line in events.lines() {
-            let Ok(v) = serde_json::from_str::<serde_json::Value>(line) else {
-                continue;
-            };
-            match v["event_type"].as_str() {
-                Some("ToolProjectionSelected") => {
-                    rec.schema_bytes_per_request
-                        .push(v["payload"]["projected_bytes"].as_u64().unwrap_or(0));
-                }
-                Some("ToolCallSucceeded" | "ToolCallFailed") => {
-                    calls.insert(v["payload"]["tool_call_id"].to_string());
-                }
-                // How long a program ran: `proc.exec` hands back a handle after
-                // 2 s, which a scripted model must then wait on. With
-                // `MODBIT_TRIAL_TRACE` set the figure is printed for every run.
-                Some("ProgramEnded") if std::env::var_os("MODBIT_TRIAL_TRACE").is_some() => {
-                    eprintln!(
-                        "PX114_PROGRAM_ENDED arm={} task={} repeat={repeat} elapsed_ms={} tool_calls={}",
-                        arm.label(),
-                        task.id,
-                        v["payload"]["elapsed_ms"],
-                        v["payload"]["tool_calls"],
-                    );
-                }
-                _ => {}
-            }
+            &session,
+            &tid,
+            task,
+            repeat,
+            &mut rec,
+        );
+        if let Err(e) = ran {
+            // Not ended cleanly is not solved, whatever its checks said.
+            rec.trial.verified = false;
+            // ... reported with the Core's own account of why: the gate
+            // verdicts and every non-passing check.
+            let why = why_not_done(cfg, arm, data.path(), &session);
+            return Err(match measured {
+                Ok(()) => format!("{e}\n{why}"),
+                Err(m) => format!("{e}\n{why}\n(its usage could not be read: {m})"),
+            });
         }
-        rec.trial.tool_schema_bytes = rec.schema_bytes_per_request.iter().sum();
-        // The log counts a program's calls too; a protocol call is not work.
-        rec.trial.tool_calls = u32::try_from(calls.len()).unwrap_or(u32::MAX);
-        rec.trial.normalized_tool_calls = rec.trial.tool_calls;
+        measured?;
         drop(repo);
         Ok(())
     })();
@@ -344,6 +304,77 @@ pub fn run_trial(cfg: &RunConfig, arm: Arm, task: &TrialTask, repeat: u32) -> Ru
         rec.error = Some(e);
     }
     rec
+}
+
+/// Read one run's account from its Core: the task's state, the economics view
+/// (model calls, tokens, whether it verified) and, from the event log, the
+/// schema bytes of each request and the tool calls made.
+#[allow(clippy::too_many_arguments)]
+fn measure(
+    cfg: &RunConfig,
+    arm: Arm,
+    data: &std::path::Path,
+    session: &str,
+    tid: &str,
+    task: &TrialTask,
+    repeat: u32,
+    rec: &mut RunRecord,
+) -> Result<(), String> {
+    let status = cli(cfg, arm, data, &["task", "status", "--task", tid])?;
+    rec.state = field(&status, "state").unwrap_or("unknown").to_owned();
+    let econ = cli(cfg, arm, data, &["task", "economics", "--task", tid])?;
+    rec.trial.verified = field(&econ, "verified") == Some("true");
+    rec.trial.model_calls = u32::try_from(num(&econ, "calls")).unwrap_or(u32::MAX);
+    rec.trial.input_tokens = num(&econ, "input_tokens");
+    rec.trial.output_tokens = num(&econ, "output_tokens");
+    rec.trial.cached_input_tokens = num(&econ, "cached_input");
+    let events = cli(
+        cfg,
+        arm,
+        data,
+        &[
+            "events",
+            "tail",
+            "--session",
+            session,
+            "--count",
+            "100000",
+            "--json",
+        ],
+    )?;
+    let mut calls = std::collections::BTreeSet::new();
+    for line in events.lines() {
+        let Ok(v) = serde_json::from_str::<serde_json::Value>(line) else {
+            continue;
+        };
+        match v["event_type"].as_str() {
+            Some("ToolProjectionSelected") => {
+                rec.schema_bytes_per_request
+                    .push(v["payload"]["projected_bytes"].as_u64().unwrap_or(0));
+            }
+            Some("ToolCallSucceeded" | "ToolCallFailed") => {
+                calls.insert(v["payload"]["tool_call_id"].to_string());
+            }
+            // How long a program ran: `proc.exec` hands back a handle after
+            // 2 s, which a scripted model must then wait on. With
+            // `MODBIT_TRIAL_TRACE` set the figure is printed for every run.
+            Some("ProgramEnded") if std::env::var_os("MODBIT_TRIAL_TRACE").is_some() => {
+                eprintln!(
+                    "PX114_PROGRAM_ENDED arm={} task={} repeat={repeat} elapsed_ms={} tool_calls={}",
+                    arm.label(),
+                    task.id,
+                    v["payload"]["elapsed_ms"],
+                    v["payload"]["tool_calls"],
+                );
+            }
+            _ => {}
+        }
+    }
+    rec.trial.tool_schema_bytes = rec.schema_bytes_per_request.iter().sum();
+    // The log counts a program's calls too; a protocol call is not work.
+    rec.trial.tool_calls = u32::try_from(calls.len()).unwrap_or(u32::MAX);
+    rec.trial.normalized_tool_calls = rec.trial.tool_calls;
+    Ok(())
 }
 
 /// Run every arm of every task `repeats` times. Arms are interleaved per
@@ -374,11 +405,12 @@ pub struct CappedMatrix {
 }
 
 /// [`run_matrix`] under the spend cap of the live workflow, on `parallel`
-/// threads. Before each run starts the meter must admit `reserve_usd`; once it
-/// refuses, no further run starts and the matrix is reported as partial. Each
-/// finished run is charged from the usage the gateway returned (the Core's
-/// economics view), never from an estimate; a run that returned no usage is
-/// counted as unknown, not as free.
+/// threads. Before each run starts the meter must admit and hold
+/// `reserve_usd` beside what the runs in flight hold; once it refuses, no
+/// further run starts and the matrix is reported as partial. Each finished
+/// run, ended cleanly or not, is charged from the usage the gateway returned
+/// (the Core's economics view); a run whose usage could not be read is charged
+/// its whole reserve and counted as unknown, never as free.
 ///
 /// Runs are taken in the order `run_matrix` makes them, so arms of one
 /// (task, repeat) run close together.
@@ -415,16 +447,18 @@ pub fn run_matrix_capped(
                     let Some((task, repeat, arm)) = jobs.get(i).copied() else {
                         return;
                     };
-                    if meter.admit(reserve_usd).is_err() {
+                    // The reserve is held while the run is in flight, so the
+                    // runs in parallel can never together pass the cap.
+                    if meter.hold(reserve_usd).is_err() {
                         stop.store(true, std::sync::atomic::Ordering::SeqCst);
                         return;
                     }
                     let rec = run_trial(cfg, arm, task, repeat);
-                    if rec.trial.input_tokens == 0 && rec.trial.output_tokens == 0 {
-                        meter.charge_unknown();
-                    } else {
-                        meter.charge(price, rec.trial.input_tokens, rec.trial.output_tokens);
-                    }
+                    let used = (rec.trial.model_calls > 0
+                        || rec.trial.input_tokens > 0
+                        || rec.trial.output_tokens > 0)
+                        .then_some((price, rec.trial.input_tokens, rec.trial.output_tokens));
+                    meter.settle(reserve_usd, used);
                     done.lock()
                         .unwrap_or_else(std::sync::PoisonError::into_inner)
                         .push((i, rec));

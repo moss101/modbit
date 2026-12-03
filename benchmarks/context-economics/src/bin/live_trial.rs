@@ -14,13 +14,27 @@ use modbit_bench_context_economics::live::live_config;
 use modbit_bench_context_economics::projection_trial::{
     report, run_matrix, run_matrix_capped, validate,
 };
-use modbit_bench_context_economics::spend::{LiveStatus, SpendMeter, price_from_catalog};
+use modbit_bench_context_economics::spend::{LiveStatus, Price, SpendMeter, price_from_catalog};
 use modbit_bench_context_economics::suite::builtin_suite;
 
-/// What one run may cost before the meter admits it: well above what a
-/// 40-turn run on this gateway spends, so the cap is never overshot by more
-/// than the runs already in flight.
-const RESERVE_PER_RUN_USD: f64 = 0.08;
+/// The most input one model call of a trial run is assumed to send. The live
+/// run of 2026-12-02 (live-core 46947924846) peaked at 77 000 tokens on its
+/// 40th call; a run's reserve prices every one of its turns at this size.
+const CALL_INPUT_CEILING_TOKENS: u64 = 100_000;
+/// The most output one call is assumed to return (the same run: under 200).
+const CALL_OUTPUT_CEILING_TOKENS: u64 = 2_000;
+
+/// What one run may cost at most, held by the meter while it is in flight:
+/// every turn at the call ceilings, at the model's catalog price. A fixed
+/// reserve (8 cents until 2026-12-02) let parallel runs on a dearer model pass
+/// the cap unseen.
+fn reserve_per_run_usd(price: Price, max_turns: u32) -> f64 {
+    let turns = u64::from(max_turns.max(1));
+    price.cost_usd(
+        turns * CALL_INPUT_CEILING_TOKENS,
+        turns * CALL_OUTPUT_CEILING_TOKENS,
+    )
+}
 
 fn main() -> std::process::ExitCode {
     let cfg = match live_config(&|k| std::env::var(k).ok()) {
@@ -68,6 +82,18 @@ fn main() -> std::process::ExitCode {
         .and_then(|v| v.trim().parse::<usize>().ok())
         .filter(|n| *n >= 1)
         .unwrap_or(1);
+    let reserve = reserve_per_run_usd(price, cfg.run.max_turns);
+    if reserve > cap {
+        eprintln!(
+            "LIVE: NOT RUN (one run may cost up to ${reserve:.2} at {} turns, more than the ${cap:.2} cap)",
+            cfg.run.max_turns
+        );
+        return std::process::ExitCode::from(2);
+    }
+    eprintln!(
+        "spend cap ${cap:.2}; each run holds up to ${reserve:.2} while it is in flight ({} turns at {CALL_INPUT_CEILING_TOKENS} input and {CALL_OUTPUT_CEILING_TOKENS} output tokens a call)",
+        cfg.run.max_turns
+    );
     let capped = run_matrix_capped(
         &cfg.run,
         &tasks,
@@ -75,7 +101,7 @@ fn main() -> std::process::ExitCode {
         parallel,
         &meter,
         price,
-        RESERVE_PER_RUN_USD,
+        reserve,
     );
     let _ = repeats;
     finish(
