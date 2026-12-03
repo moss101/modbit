@@ -2,12 +2,12 @@
   "product": "Modbit",
   "edition": "V3.3 EPR v1.1",
   "authority_date": "2026-09-05",
-  "generated_on": "2026-12-02",
+  "generated_on": "2026-12-03",
   "hash_algorithm": "sha256",
   "scope_rule": "docs/*.md, root *.md except MANIFEST.md, docs/decisions/*.md, graph JSON/Markdown, tools/*.py, evidence payloads; manifests exclude themselves and transient caches",
   "counts": {
     "docs": 97,
-    "root_and_tooling": 2601,
+    "root_and_tooling": 2603,
     "docs_bytes": 2419619
   },
   "sections": [
@@ -2724,6 +2724,11 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
+      "path": "evidence/m10/PX-066/main-race-2026-12-03.txt",
+      "bytes": 2075,
+      "sha256": "e542edd4dd4f00ee187162434ecbcbf9fec03b0b82a55fd1cd6745472c18d3e2"
+    },
+    {
       "path": "evidence/m10/PX-066/mutation-check-sigkill.txt",
       "bytes": 1202,
       "sha256": "8e1bb60a2d03cb221cb82da271718251de8b8865ec3587f217b6b8872db5092b"
@@ -2842,6 +2847,11 @@
       "path": "evidence/m10/PX-076/evidence.json",
       "bytes": 2625,
       "sha256": "ef7f5911c9296edc8e5d175184e8d6ee8abb3456f6a5031249087a6702273712"
+    },
+    {
+      "path": "evidence/m10/PX-076/main-race-2026-12-03.txt",
+      "bytes": 2097,
+      "sha256": "41dbf7634afc21d60351a79794bc9cf83b4ecf32944a2616e82a48f7bc3f565e"
     },
     {
       "path": "evidence/m10/PX-076/mutation-checks-2026-11-23.txt",
@@ -13871,12 +13881,12 @@
     {
       "path": "graph/PROJECT_GRAPH.md",
       "bytes": 47982,
-      "sha256": "6ba04f149c02e21eb9f5b5e751b684ed66ac7cd1a382d510bef45663e8b9b17d"
+      "sha256": "2cdb0cc7930a69db89d3098993b6a89a56810b5893158585f530b0a1827f6f06"
     },
     {
       "path": "graph/project-graph.json",
       "bytes": 2660085,
-      "sha256": "8b3340781a6fa3cb4939cb56c98ddd34ee72f0293beaa2223f8a7701a3e11aae"
+      "sha256": "a748ea6b41b225790ccd0bfcd38e8d55784b261d9f34bff82ead565bed0358ca"
     },
     {
       "path": "tools/build_graph.py",

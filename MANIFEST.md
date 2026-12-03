@@ -1,7 +1,7 @@
 # Modbit Dossier Manifest — V3.3 EPR v1.1
 
 > **Authority date:** 2026-09-05  
-> **Generated:** 2026-12-02 by `tools/build_manifest.py`  
+> **Generated:** 2026-12-03 by `tools/build_manifest.py`  
 > **Scope:** every specification file in `docs/` plus the root governing files and tooling. The previous `99_MANIFEST.md` covered only 39 Part 2 files; this manifest covers all 97 docs.
 > **Machine-readable twin:** `manifest.json` (same content, same hashes).
 
@@ -488,6 +488,7 @@ A dossier package is valid only if every path below exists with the listed SHA-2
 | `evidence/m10/PX-066/TASK_CARD.md` | retained evidence | 9154 | `4643d9f98409218211b037a8a818d849fa67e03806b69cecaffbe20516b6d6c5` |
 | `evidence/m10/PX-066/ci-run-46283566160.json` | retained evidence | 65329 | `e58999d986253b94cf5a518d70a2634268161b7176963893e864ebf0a229bff8` |
 | `evidence/m10/PX-066/clippy-2026-11-25.log` | retained evidence | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `evidence/m10/PX-066/main-race-2026-12-03.txt` | retained evidence | 2075 | `e542edd4dd4f00ee187162434ecbcbf9fec03b0b82a55fd1cd6745472c18d3e2` |
 | `evidence/m10/PX-066/mutation-check-sigkill.txt` | retained evidence | 1202 | `8e1bb60a2d03cb221cb82da271718251de8b8865ec3587f217b6b8872db5092b` |
 | `evidence/m10/PX-066/mutation-check.txt` | retained evidence | 1910 | `da403e81046bb6f5ba2ff99201f5b13be1d2b9f169ac6d5c5ccb5180b669bf9f` |
 | `evidence/m10/PX-066/tests-2026-11-25.log` | retained evidence | 8820 | `534e86aadf96edeb775e99b6c2176b5bc6ee6ebb4718341b2176b93e8eb12cec` |
@@ -512,6 +513,7 @@ A dossier package is valid only if every path below exists with the listed SHA-2
 | `evidence/m10/PX-076/ci-run-45226116588.json` | retained evidence | 65329 | `552f8cb65cb64a529ef117911fd68033a69eea49b803ccdd88f24f292437e51d` |
 | `evidence/m10/PX-076/clippy.log` | retained evidence | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `evidence/m10/PX-076/evidence.json` | retained evidence | 2625 | `ef7f5911c9296edc8e5d175184e8d6ee8abb3456f6a5031249087a6702273712` |
+| `evidence/m10/PX-076/main-race-2026-12-03.txt` | retained evidence | 2097 | `41dbf7634afc21d60351a79794bc9cf83b4ecf32944a2616e82a48f7bc3f565e` |
 | `evidence/m10/PX-076/mutation-checks-2026-11-23.txt` | retained evidence | 1120 | `01b7948e662e236c77a0ef8fecd973d305e8e67ab6132d2e68c3aaffc4edbcfc` |
 | `evidence/m10/PX-076/real-helper-ax-tests.log` | retained evidence | 7431 | `a58403c137657e45d978cb3f0589fe06bcbea7f3791b2087894c1317bf3c5f87` |
 | `evidence/m10/PX-076/tests.log` | retained evidence | 11996 | `a6e175e1ffa9641001579f894ec44b422c06f6c047fd9c2004ec2cba6dc93859` |
@@ -2717,8 +2719,8 @@ A dossier package is valid only if every path below exists with the listed SHA-2
 | `evidence/zcode-ui/reference/zcode-colors-rgba.json` | retained evidence | 18690 | `76372c3edbcd50fe596d5e4b7fcd7991adab9686588ddc578a728afa24b4f028` |
 | `evidence/zcode-ui/reference/zcode-computed.json` | retained evidence | 718674 | `9ae8821ce72aa0fff3be44aacd0f4c9d995465c54bad7f17d1a81f92841d1c2d` |
 | `evidence/zcode-ui/reference/zcode-tokens-resolved.json` | retained evidence | 30635 | `066725c00059a05d073fbcdac9a8d965eab05f05c1f5df16e654854ff3e22b91` |
-| `graph/PROJECT_GRAPH.md` | human view of the graph | 47982 | `6ba04f149c02e21eb9f5b5e751b684ed66ac7cd1a382d510bef45663e8b9b17d` |
-| `graph/project-graph.json` | project driver graph with live status | 2660085 | `8b3340781a6fa3cb4939cb56c98ddd34ee72f0293beaa2223f8a7701a3e11aae` |
+| `graph/PROJECT_GRAPH.md` | human view of the graph | 47982 | `2cdb0cc7930a69db89d3098993b6a89a56810b5893158585f530b0a1827f6f06` |
+| `graph/project-graph.json` | project driver graph with live status | 2660085 | `a748ea6b41b225790ccd0bfcd38e8d55784b261d9f34bff82ead565bed0358ca` |
 | `tools/build_graph.py` | regenerates graph structure from docs | 69551 | `75bcc309c03df0b898705f3bf58a8c289431dc60cbaf52e1c38f4c5d41d06dd7` |
 | `tools/build_manifest.py` | regenerates this manifest | 14871 | `b35f87f995ebea778ef5002f42c4dcb2f195f303ae121d7b4d73070d95d665b7` |
 | `tools/check_dossier.py` | integrity gate | 18887 | `1bd2634078a0c20b34a565ccf0f6d9061e83bd0945b7bf719ac137611e3fcf35` |
